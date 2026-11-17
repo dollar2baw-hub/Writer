@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BookProject, AppLanguage, AppThemeMode, MaturityRating } from '../types/story';
 import { getTranslation } from '../i18n/translations';
+import { useBackHandler } from '../native/backButton';
 
 interface SidebarLeftProps {
   isOpen: boolean;
@@ -41,6 +42,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
 }) => {
   const t = getTranslation(lang);
   const isLight = themeMode === 'light';
+  useBackHandler(isOpen, onClose);
 
   const getMaturityBadgeStyle = (rating: MaturityRating) => {
     switch (rating) {
@@ -83,7 +85,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
 
       {/* Main Slide Drawer */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 w-[85vw] max-w-xs sm:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pb-safe ${
+        className={`fixed top-0 left-0 bottom-0 z-50 w-[85vw] max-w-xs sm:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pt-safe pb-safe pl-safe ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${
           isLight
@@ -93,7 +95,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
       >
         {/* Header with Title & Close button */}
         <div
-          className={`h-14 sm:h-16 px-4 flex items-center justify-between border-b shrink-0 pt-safe ${
+          className={`h-14 sm:h-16 px-4 flex items-center justify-between border-b shrink-0 ${
             isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-950'
           }`}
         >

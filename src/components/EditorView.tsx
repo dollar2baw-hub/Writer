@@ -214,14 +214,14 @@ export const EditorView: React.FC<EditorViewProps> = ({
       */}
       {!isFullscreen && (
         <div
-          className={`border-b select-none transition-colors z-20 shrink-0 px-2 sm:px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar ${
+          className={`border-b select-none transition-colors z-20 shrink-0 px-2 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 ${
             isLight
               ? 'bg-neutral-50/95 border-neutral-200 text-neutral-800'
               : 'bg-neutral-900/95 border-neutral-800 text-neutral-200'
           }`}
         >
           {/* Bên trái của thanh: hiển thị số chữ, kí tự của chương */}
-          <div className="flex items-center gap-2 text-xs font-mono shrink-0">
+          <div className="order-1 flex-1 min-w-0 truncate text-xs font-mono space-x-2">
             <span className="font-bold text-amber-600 dark:text-amber-400">
               {wordCount.toLocaleString()} {lang === 'vi' ? 'từ' : 'words'}
             </span>
@@ -232,7 +232,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
           </div>
 
           {/* Sát bên phải lần lượt là các tính năng theo đúng thứ tự yêu cầu */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0">
             {/* Quick Scene Gen trigger button */}
             {onOpenSceneGen && (
               <button
@@ -242,7 +242,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 title={lang === 'vi' ? 'Tạo cảnh với AI' : 'Generate Scene with AI'}
               >
                 <Clapperboard className="w-3.5 h-3.5 text-amber-500" />
-                <span className="hidden xs:inline">{lang === 'vi' ? 'Tạo cảnh' : 'Scene Gen'}</span>
+                <span className="hidden min-[360px]:inline">{lang === 'vi' ? 'Tạo cảnh' : 'Scene Gen'}</span>
               </button>
             )}
 
@@ -313,7 +313,9 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 Mono
               </button>
             </div>
+          </div>
 
+          <div className="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* [hoàn tác/ làm lại] */}
             <div
               className={`flex items-center rounded-xl p-0.5 border ${
@@ -389,7 +391,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
         <button
           type="button"
           onClick={onToggleFullscreen}
-          className={`fixed top-3 right-3 z-50 p-2.5 rounded-full border shadow-2xl backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold ${
+          className={`fixed float-safe-tr z-50 p-2.5 rounded-full border shadow-2xl backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold ${
             isLight
               ? 'bg-white/90 border-neutral-300 text-neutral-800 hover:bg-white'
               : 'bg-neutral-900/90 border-neutral-700 text-neutral-100 hover:bg-neutral-800'
@@ -426,7 +428,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             onChange={(e) => pushToHistory(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={lang === 'vi' ? 'Bắt đầu viết nội dung chương...' : 'Start writing chapter content...'}
-            className={`w-full flex-1 min-h-[500px] resize-none bg-transparent outline-none border-none leading-relaxed transition-all tracking-normal ${getFontFamilyClass()}`}
+            className={`w-full flex-1 min-h-[45dvh] resize-none bg-transparent outline-none border-none leading-relaxed transition-all tracking-normal ${getFontFamilyClass()}`}
             style={{
               fontSize: `${fontSize}px`,
               lineHeight: 1.85,

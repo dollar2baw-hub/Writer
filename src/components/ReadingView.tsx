@@ -87,24 +87,24 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       {/* Top Reading Sub-bar */}
       {!isFullscreen && (
         <div
-          className={`border-b select-none transition-colors z-20 shrink-0 px-4 py-2 flex items-center justify-between gap-2 ${
+          className={`border-b select-none transition-colors z-20 shrink-0 px-2.5 sm:px-4 py-2 flex items-center justify-between gap-2 ${
             isLight
               ? 'bg-neutral-50/95 border-neutral-200 text-neutral-800'
               : 'bg-neutral-900/95 border-neutral-800 text-neutral-200'
           }`}
         >
           {/* Stats info */}
-          <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
+          <div className="flex-1 min-w-0 truncate space-x-1.5 text-xs font-mono text-neutral-500">
             <span className="font-bold text-amber-600 dark:text-amber-400">
               {wordCount.toLocaleString()} {lang === 'vi' ? 'từ' : 'words'}
             </span>
             <span>•</span>
             <span>{charCount.toLocaleString()} {lang === 'vi' ? 'kí tự' : 'chars'}</span>
-            <span>•</span>
-            <span>~{readTimeMinutes} {lang === 'vi' ? 'phút đọc' : 'min'}</span>
+            <span className="hidden min-[440px]:inline">•</span>
+            <span className="hidden min-[440px]:inline">~{readTimeMinutes} {lang === 'vi' ? 'phút đọc' : 'min'}</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
             {/* Download button */}
             {onOpenDownloadModal && (
               <button
@@ -118,7 +118,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                 title={lang === 'vi' ? 'Tải truyện về máy (TXT / DOCX)' : 'Download Manuscript (TXT / DOCX)'}
               >
                 <Download className="w-3.5 h-3.5 text-amber-500" />
-                <span className="hidden xs:inline">{lang === 'vi' ? 'Tải xuống' : 'Download'}</span>
+                <span className="hidden min-[440px]:inline">{lang === 'vi' ? 'Tải xuống' : 'Download'}</span>
               </button>
             )}
 
@@ -155,7 +155,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         <button
           type="button"
           onClick={onToggleFullscreen}
-          className={`fixed top-3 right-3 z-50 p-2.5 rounded-full border shadow-2xl backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold ${
+          className={`fixed float-safe-tr z-50 p-2.5 rounded-full border shadow-2xl backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold ${
             isLight
               ? 'bg-white/90 border-neutral-300 text-neutral-800 hover:bg-white'
               : 'bg-neutral-900/90 border-neutral-700 text-neutral-100 hover:bg-neutral-800'

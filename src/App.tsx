@@ -29,6 +29,8 @@ import { SceneGenModal } from './components/SceneGenModal';
 import { DownloadModal } from './components/DownloadModal';
 import { getTranslation } from './i18n/translations';
 import { apiFetch } from './utils/apiKey';
+import { initBackButton, useBackHandler } from './native/backButton';
+import { syncSystemBars } from './native/systemBars';
 
 const STORAGE_KEY = 'inkbound_studio_books_v4';
 const ACTIVE_BOOK_KEY = 'inkbound_studio_active_book_v4';
@@ -70,7 +72,12 @@ export default function App() {
       document.body.classList.remove('bg-neutral-950', 'text-neutral-100');
       document.body.classList.add('bg-neutral-100', 'text-neutral-900');
     }
+    syncSystemBars(themeMode === 'light' ? 'light' : 'dark');
   }, [themeMode]);
+
+  React.useEffect(() => {
+    initBackButton();
+  }, []);
 
   const handleChangeLanguage = (newLang: AppLanguage) => {
     setLang(newLang);
@@ -90,9 +97,11 @@ export default function App() {
 
   // Toast feedback state
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
+  const toastTimer = React.useRef<number | undefined>(undefined);
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToastMessage(null), 3000);
   };
 
   // Books repository in localStorage
@@ -170,6 +179,9 @@ export default function App() {
   const [targetSetupBook, setTargetSetupBook] = React.useState<BookProject | null>(null);
   const [isSceneGenOpen, setIsSceneGenOpen] = React.useState(false);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = React.useState(false);
+
+  // Android back leaves fullscreen first (sheets and the drawer register themselves)
+  useBackHandler(isFullscreen, () => setIsFullscreen(false));
 
   // AI loading state
   const [isGeneratingAi, setIsGeneratingAi] = React.useState(false);
@@ -486,7 +498,7 @@ export default function App() {
 
   return (
     <div
-      className={`flex flex-col h-screen h-[100dvh] w-screen overflow-hidden font-sans transition-colors ${
+      className={`app-shell ${isFullscreen ? 'is-fullscreen' : ''} flex flex-col overflow-hidden font-sans transition-colors ${
         isLight ? 'bg-neutral-100 text-neutral-900' : 'bg-neutral-950 text-neutral-100'
       }`}
     >
@@ -498,7 +510,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="fixed bottom-6 right-6 z-60 bg-neutral-900/95 border border-amber-500/50 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md"
+            className="fixed toast-safe z-60 bg-neutral-900/95 border border-amber-500/50 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md"
           >
             <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{toastMessage}</span>
@@ -688,6 +700,7 @@ export default function App() {
         <DownloadModal
           isOpen={isDownloadModalOpen}
           onClose={() => setIsDownloadModalOpen(false)}
+          onExported={showToast}
           currentBook={currentBook}
           lang={lang}
           themeMode={themeMode}

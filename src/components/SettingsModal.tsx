@@ -19,7 +19,8 @@ import {
 } from 'lucide-react';
 import { AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
-import { getCustomApiKey, setCustomApiKey, clearCustomApiKey } from '../utils/apiKey';
+import { getCustomApiKey, setCustomApiKey, clearCustomApiKey, apiFetch } from '../utils/apiKey';
+import { useBackHandler } from '../native/backButton';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -61,6 +62,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     }
   }, [isOpen]);
 
+  useBackHandler(isOpen, onClose);
+
   if (!isOpen) return null;
 
   const handleSaveKey = () => {
@@ -91,7 +94,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setVerifyError(null);
 
     try {
-      const res = await fetch('/api/verify-api-key', {
+      const res = await apiFetch('/api/verify-api-key', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -116,9 +119,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const hasCustomKey = Boolean(savedKey);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] transition-colors pb-safe ${
+        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'

@@ -17,6 +17,7 @@ import {
 import { BookProject, Character, MaturityRating, AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
+import { useBackHandler } from '../native/backButton';
 
 interface StorySetupModalProps {
   isOpen: boolean;
@@ -99,6 +100,9 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
     setCharTraits('');
     setCharCustomNotes(['']);
   };
+
+  useBackHandler(isOpen, onClose);
+  useBackHandler(isOpen && showDeleteConfirm, () => setShowDeleteConfirm(false));
 
   if (!isOpen) return null;
 
@@ -223,9 +227,9 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
         <div
-          className={`relative w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh] transition-colors pb-safe ${
+          className={`relative w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
             isLight
               ? 'bg-white text-neutral-900 border-neutral-300'
               : 'bg-neutral-900 text-neutral-100 border-neutral-800'

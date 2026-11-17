@@ -26,9 +26,9 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-60 flex items-center justify-center overlay-safe-center bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full max-w-sm rounded-2xl shadow-2xl border p-5 transition-colors ${
+        className={`relative w-full max-w-sm max-h-full overflow-y-auto rounded-2xl shadow-2xl border p-5 transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'

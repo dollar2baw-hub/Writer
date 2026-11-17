@@ -1,36 +1,66 @@
-import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
-import mammoth from 'mammoth';
+import { app, type ApiRequest } from './router';
 
-dotenv.config();
+/**
+ * On-device API layer.
+ *
+ * These handlers used to run on an Express server. The Android app has no
+ * backend, so they now run inside the WebView and talk to Gemini directly with
+ * the API key the user saved in Settings. `app.post` only registers the handler
+ * in an in-memory route table (see ./router.ts).
+ */
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+export class MissingApiKeyError extends Error {
+  constructor() {
+    super('MISSING_API_KEY');
+    this.name = 'MissingApiKeyError';
+  }
+}
 
-const app = express();
-app.use(express.json({ limit: '25mb' }));
-
-// Helper to create GoogleGenAI client (prioritizes user's custom API key over default process.env.GEMINI_API_KEY)
-function getAiClient(req?: express.Request): GoogleGenAI {
-  const headerKey = req ? (req.headers['x-gemini-api-key'] as string) : undefined;
+// Helper to create GoogleGenAI client from the user's own API key
+function getAiClient(req?: ApiRequest): GoogleGenAI {
+  const headerKey = req ? req.headers['x-gemini-api-key'] : undefined;
   const bodyKey = req?.body?.customApiKey as string | undefined;
   const rawKey = headerKey || bodyKey;
-  const effectiveKey = (rawKey && typeof rawKey === 'string' && rawKey.trim())
-    ? rawKey.trim()
-    : (process.env.GEMINI_API_KEY || '');
+  const effectiveKey = rawKey && typeof rawKey === 'string' ? rawKey.trim() : '';
 
-  return new GoogleGenAI({
-    apiKey: effectiveKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  if (!effectiveKey) {
+    throw new MissingApiKeyError();
+  }
+
+  return new GoogleGenAI({ apiKey: effectiveKey });
+}
+
+function base64ToBytes(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function bytesToUtf8(bytes: Uint8Array): string {
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+async function extractPdfText(bytes: Uint8Array): Promise<string> {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const workerUrl = (await import('pdfjs-dist/legacy/build/pdf.worker.mjs?url')).default;
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  const loadingTask = pdfjs.getDocument({ data: bytes });
+  const doc = await loadingTask.promise;
+  const pages: string[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    let text = '';
+    for (const item of content.items as any[]) {
+      if (typeof item.str !== 'string') continue;
+      text += item.str + (item.hasEOL ? '\n' : '');
+    }
+    pages.push(text);
+  }
+  await loadingTask.destroy();
+  return pages.join('\n\n');
 }
 
 // 0. Verify / Test Gemini API Key
@@ -1103,7 +1133,7 @@ app.post('/api/parse-story-file', async (req, res) => {
     );
 
     if (fileBase64 && !extractedText) {
-      const buffer = Buffer.from(fileBase64, 'base64');
+      const buffer = base64ToBytes(fileBase64);
 
       if (isImage) {
         // Image multimedia processing using Gemini Vision
@@ -1136,26 +1166,25 @@ app.post('/api/parse-story-file', async (req, res) => {
       ) {
         // Word documents (.docx or .doc)
         try {
-          const mammothResult = await mammoth.extractRawText({ buffer });
+          const mammoth = (await import('mammoth/mammoth.browser')).default;
+          const arrayBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+          const mammothResult = await mammoth.extractRawText({ arrayBuffer });
           extractedText = mammothResult.value;
         } catch (wordErr: any) {
           console.warn('Mammoth extraction notice:', wordErr);
-          extractedText = buffer.toString('utf-8');
+          extractedText = bytesToUtf8(buffer);
         }
       } else if (lowerName.endsWith('.pdf') || mimeType === 'application/pdf') {
         // PDF documents
         try {
-          const pdfParseModule = await import('pdf-parse');
-          const pdfParse = (pdfParseModule as any).default || (pdfParseModule as any);
-          const pdfData = await pdfParse(buffer);
-          extractedText = pdfData.text;
+          extractedText = await extractPdfText(buffer.slice());
         } catch (pdfErr: any) {
           console.warn('PDF parse notice:', pdfErr);
-          extractedText = buffer.toString('utf-8');
+          extractedText = bytesToUtf8(buffer);
         }
       } else {
         // Plain text / markdown / rtf fallback
-        extractedText = buffer.toString('utf-8');
+        extractedText = bytesToUtf8(buffer);
       }
     }
 
@@ -1514,28 +1543,3 @@ Demonstrate the trained author voice and response directives adhering strictly t
     res.status(500).json({ error: error.message || 'Failed to test style training' });
   }
 });
-
-// Setup Vite middleware in dev or static serving in prod
-async function startServer() {
-  const isProd = process.env.NODE_ENV === 'production';
-  const PORT = 3000;
-
-  if (!isProd) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    app.use(express.static(path.resolve(__dirname, 'dist')));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
-    });
-  }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server listening on http://0.0.0.0:${PORT}`);
-  });
-}
-
-startServer();

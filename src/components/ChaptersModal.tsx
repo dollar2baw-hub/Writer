@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Chapter, AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
+import { useBackHandler } from '../native/backButton';
 
 interface ChaptersModalProps {
   isOpen: boolean;
@@ -42,6 +43,8 @@ export const ChaptersModal: React.FC<ChaptersModalProps> = ({
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [editingTitle, setEditingTitle] = React.useState('');
 
+  useBackHandler(isOpen, onClose);
+
   if (!isOpen) return null;
 
   const handleStartRename = (ch: Chapter, e: React.MouseEvent) => {
@@ -58,9 +61,9 @@ export const ChaptersModal: React.FC<ChaptersModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] transition-colors pb-safe ${
+        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'

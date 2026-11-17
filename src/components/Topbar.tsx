@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Chapter, MaturityRating, AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
+import { useBackHandler } from '../native/backButton';
 
 interface TopbarProps {
   currentChapter?: Chapter;
@@ -54,6 +55,7 @@ export const Topbar: React.FC<TopbarProps> = ({
   const isLight = themeMode === 'light';
 
   const [showMaturityDropdown, setShowMaturityDropdown] = React.useState(false);
+  useBackHandler(showMaturityDropdown, () => setShowMaturityDropdown(false));
 
   const getMaturityBadgeStyle = (rating: MaturityRating) => {
     switch (rating) {
@@ -157,7 +159,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={onOpenChaptersModal}
-              className={`flex flex-col items-center justify-center max-w-[160px] xs:max-w-[220px] sm:max-w-xs px-2.5 sm:px-3.5 py-1 rounded-xl border transition-all cursor-pointer min-h-[44px] truncate active:scale-98 ${
+              className={`flex flex-col items-center justify-center w-full sm:w-auto sm:max-w-xs px-2 sm:px-3.5 min-w-0 py-1 rounded-xl border transition-all cursor-pointer min-h-[44px] truncate active:scale-98 ${
                 isLight
                   ? 'bg-neutral-100 hover:bg-neutral-200 border-neutral-300 text-neutral-900 shadow-2xs'
                   : 'bg-neutral-900 hover:bg-neutral-850 border-neutral-800 text-neutral-100 shadow-2xs'
@@ -186,7 +188,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={() => onChangeMode('write')}
-              className={`flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] active:scale-95 ${
+              className={`flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] min-w-[42px] active:scale-95 ${
                 activeMode === 'write'
                   ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs'
                   : isLight
@@ -194,9 +196,10 @@ export const Topbar: React.FC<TopbarProps> = ({
                   : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 text-neutral-300'
               }`}
               title={lang === 'vi' ? 'Chế độ viết (biên tập nội dung)' : 'Write Mode (edit chapter)'}
+              aria-label={lang === 'vi' ? 'Chế độ viết' : 'Write Mode'}
             >
               <Edit3 className="w-3.5 h-3.5" />
-              <span className="text-[11px] sm:text-xs">{lang === 'vi' ? 'Viết' : 'Write'}</span>
+              <span className="text-[11px] sm:text-xs hidden min-[400px]:inline">{lang === 'vi' ? 'Viết' : 'Write'}</span>
             </button>
 
             {/* 4. [CHẾ ĐỘ ĐỌC] - khi đang ở chế độ đọc, bấm tiếp 1 lần nữa sẽ hiện giao diện Tải xuống (txt, docx) */}
@@ -211,7 +214,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                   onChangeMode('read');
                 }
               }}
-              className={`flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] active:scale-95 ${
+              className={`flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] min-w-[42px] active:scale-95 ${
                 activeMode === 'read'
                   ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs'
                   : isLight
@@ -225,7 +228,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               }
             >
               <Eye className="w-3.5 h-3.5" />
-              <span className="text-[11px] sm:text-xs">{lang === 'vi' ? 'Đọc' : 'Read'}</span>
+              <span className="text-[11px] sm:text-xs hidden min-[400px]:inline">{lang === 'vi' ? 'Đọc' : 'Read'}</span>
               {activeMode === 'read' && (
                 <span className="text-[9px] bg-neutral-950/20 text-neutral-950 px-1 py-0.2 rounded font-extrabold uppercase ml-0.5">
                   ↓
@@ -267,7 +270,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <button
           type="button"
           onClick={onToggleVisibility}
-          className={`fixed top-2 right-3 z-30 p-2 rounded-full border shadow-lg backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold ${
+          className={`fixed float-safe-tr z-30 p-2 rounded-full border shadow-lg backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold ${
             isLight
               ? 'bg-white/90 border-neutral-300 text-neutral-800 hover:bg-white'
               : 'bg-neutral-900/90 border-neutral-700 text-neutral-200 hover:bg-neutral-800'
@@ -281,9 +284,9 @@ export const Topbar: React.FC<TopbarProps> = ({
 
       {/* MODAL THÔNG TIN CÁC MỨC ĐỘ ĐỘ TUỔI */}
       {showMaturityDropdown && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
           <div
-            className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] transition-colors pb-safe ${
+            className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
               isLight
                 ? 'bg-white text-neutral-900 border-neutral-300'
                 : 'bg-neutral-900 text-neutral-100 border-neutral-800'

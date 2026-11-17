@@ -1,37 +1,109 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/crimson-pro/wght.css";
+@import "@fontsource-variable/crimson-pro/wght-italic.css";
+@import "@fontsource-variable/lora/wght.css";
+@import "@fontsource-variable/lora/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Fonts ship inside the app (no network needed), and the Tailwind font utilities use them. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Crimson Pro Variable', 'Lora Variable', Georgia, Cambria, serif;
+  --font-mono: 'JetBrains Mono Variable', Menlo, Monaco, Consolas, monospace;
+}
 
 @layer base {
   html, body {
     height: 100%;
-    height: 100dvh;
-    overscroll-behavior-y: none;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     transition: background-color 0.2s ease, color 0.2s ease;
     touch-action: manipulation;
   }
-
-  .font-serif {
-    font-family: 'Crimson Pro', 'Lora', Georgia, Cambria, serif;
-  }
-
-  .font-mono {
-    font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
-  }
 }
 
-/* Safe area insets for mobile devices with notch / dynamic island / home bar */
-.pb-safe {
-  padding-bottom: max(1rem, env(safe-area-inset-bottom, 16px));
+/*
+ * Safe areas (status bar, display cutout, navigation bar).
+ * Capacitor publishes the real insets as --safe-area-inset-* on <html>; env() covers
+ * browsers and older WebViews. Every screen edge in the app is padded from these.
+ */
+:root {
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
+html.light body {
+  background-color: #f5f5f5;
+  color: #171717;
+}
+
+/* Root of the app: exactly the visible window, never wider or taller. */
+.app-shell {
+  position: fixed;
+  inset: 0;
+  padding: 0 var(--sar) var(--sab) var(--sal);
+}
+.app-shell.is-fullscreen {
+  padding-top: var(--sat);
 }
 
 .pt-safe {
-  padding-top: max(0.5rem, env(safe-area-inset-top, 8px));
+  padding-top: var(--sat);
+}
+.pb-safe {
+  padding-bottom: var(--sab);
+}
+.pl-safe {
+  padding-left: var(--sal);
+}
+
+/* Full-screen dimmed layer behind bottom sheets / dialogs. */
+.overlay-safe {
+  padding: calc(var(--sat) + 0.5rem) var(--sar) 0 var(--sal);
+}
+/* The sheet itself: can never grow past the space left under the status bar. */
+.sheet-safe {
+  max-height: 100%;
+  padding-bottom: var(--sab);
+}
+@media (min-width: 40rem) {
+  .overlay-safe {
+    padding: calc(var(--sat) + 1rem) calc(var(--sar) + 1rem) calc(var(--sab) + 1rem) calc(var(--sal) + 1rem);
+  }
+  .sheet-safe {
+    padding-bottom: 0;
+  }
+}
+.overlay-safe-center {
+  padding: calc(var(--sat) + 1rem) calc(var(--sar) + 1rem) calc(var(--sab) + 1rem) calc(var(--sal) + 1rem);
+}
+
+/* Floating round buttons (exit fullscreen, show top bar). */
+.float-safe-tr {
+  top: calc(var(--sat) + 0.75rem);
+  right: calc(var(--sar) + 0.75rem);
+}
+
+.toast-safe {
+  left: calc(var(--sal) + 1rem);
+  right: calc(var(--sar) + 1rem);
+  bottom: calc(var(--sab) + 1.25rem);
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 28rem;
 }
 
 /* Hide scrollbar for mobile horizontal carousels */

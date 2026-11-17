@@ -56,23 +56,34 @@ export function getApiHeaders(additionalHeaders?: HeadersInit): HeadersInit {
 }
 
 /**
- * Safe fetch wrapper for all `/api/*` requests that automatically includes
- * the user's custom Google Gemini API key if configured.
- * Does not mutate window.fetch to avoid read-only getter errors.
+ * Drop-in replacement for `fetch('/api/...')`.
+ *
+ * The app has no backend: every `/api/*` call is executed on-device by the
+ * handlers in `src/api`, which call Gemini directly with the user's own key.
+ * The returned object is a real `Response`, so callers use `.ok` / `.json()` as before.
  */
 export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  const customKey = getCustomApiKey();
-  const initObj = init ? { ...init } : {};
-  const headers = new Headers(initObj.headers || {});
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.pathname : input.url;
+  const path = url.replace(/^https?:\/\/[^/]+/, '').split('?')[0];
 
-  if (!headers.has('Content-Type') && (!initObj.body || typeof initObj.body === 'string')) {
-    headers.set('Content-Type', 'application/json');
+  const headers: Record<string, string> = {};
+  new Headers(init?.headers || {}).forEach((value, key) => {
+    headers[key.toLowerCase()] = value;
+  });
+  if (!headers['x-gemini-api-key']) {
+    const customKey = getCustomApiKey();
+    if (customKey) headers['x-gemini-api-key'] = customKey;
   }
 
-  if (customKey && !headers.has('x-gemini-api-key')) {
-    headers.set('x-gemini-api-key', customKey);
+  let body: any = {};
+  if (typeof init?.body === 'string' && init.body) {
+    try {
+      body = JSON.parse(init.body);
+    } catch {
+      body = {};
+    }
   }
 
-  initObj.headers = headers;
-  return fetch(input, initObj);
+  const { dispatchApiRequest } = await import('../api/router');
+  return dispatchApiRequest(path, headers, body);
 }
