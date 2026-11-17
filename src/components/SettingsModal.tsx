@@ -1,0 +1,423 @@
+import React from 'react';
+import {
+  X,
+  Settings,
+  Key,
+  Eye,
+  EyeOff,
+  Check,
+  Save,
+  Trash2,
+  ExternalLink,
+  ShieldCheck,
+  AlertCircle,
+  Sparkles,
+  Sun,
+  Moon,
+  Languages,
+  CheckCircle2,
+} from 'lucide-react';
+import { AppLanguage, AppThemeMode } from '../types/story';
+import { getTranslation } from '../i18n/translations';
+import { getCustomApiKey, setCustomApiKey, clearCustomApiKey } from '../utils/apiKey';
+
+interface SettingsModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  lang: AppLanguage;
+  onChangeLanguage: (newLang: AppLanguage) => void;
+  themeMode: AppThemeMode;
+  onChangeThemeMode: (newMode: AppThemeMode) => void;
+}
+
+export const SettingsModal: React.FC<SettingsModalProps> = ({
+  isOpen,
+  onClose,
+  lang,
+  onChangeLanguage,
+  themeMode,
+  onChangeThemeMode,
+}) => {
+  const t = getTranslation(lang);
+  const isLight = themeMode === 'light';
+
+  const [apiKeyInput, setApiKeyInput] = React.useState('');
+  const [showKeyText, setShowKeyText] = React.useState(false);
+  const [savedKey, setSavedKey] = React.useState('');
+  const [saveSuccess, setSaveSuccess] = React.useState(false);
+  const [isVerifying, setIsVerifying] = React.useState(false);
+  const [verifyStatus, setVerifyStatus] = React.useState<'idle' | 'success' | 'error'>('idle');
+  const [verifyError, setVerifyError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (isOpen) {
+      const stored = getCustomApiKey();
+      setSavedKey(stored);
+      setApiKeyInput(stored);
+      setSaveSuccess(false);
+      setVerifyStatus('idle');
+      setVerifyError(null);
+      setShowKeyText(false);
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handleSaveKey = () => {
+    const trimmed = apiKeyInput.trim();
+    setCustomApiKey(trimmed);
+    setSavedKey(trimmed);
+    setSaveSuccess(true);
+    setVerifyStatus('idle');
+    setVerifyError(null);
+    setTimeout(() => setSaveSuccess(false), 2200);
+  };
+
+  const handleClearKey = () => {
+    clearCustomApiKey();
+    setSavedKey('');
+    setApiKeyInput('');
+    setSaveSuccess(false);
+    setVerifyStatus('idle');
+    setVerifyError(null);
+  };
+
+  const handleTestKey = async () => {
+    const keyToTest = apiKeyInput.trim() || savedKey;
+    if (!keyToTest) return;
+
+    setIsVerifying(true);
+    setVerifyStatus('idle');
+    setVerifyError(null);
+
+    try {
+      const res = await fetch('/api/verify-api-key', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-gemini-api-key': keyToTest,
+        },
+        body: JSON.stringify({ customApiKey: keyToTest }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || (lang === 'vi' ? 'Khóa API không hợp lệ' : 'Invalid API key'));
+      }
+      setVerifyStatus('success');
+    } catch (err: any) {
+      setVerifyStatus('error');
+      setVerifyError(err.message || 'Key verification failed');
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
+  const hasCustomKey = Boolean(savedKey);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+      <div
+        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] transition-colors pb-safe ${
+          isLight
+            ? 'bg-white text-neutral-900 border-neutral-300'
+            : 'bg-neutral-900 text-neutral-100 border-neutral-800'
+        }`}
+      >
+        {/* Mobile handle indicator */}
+        <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+
+        {/* Modal Header */}
+        <div
+          className={`flex items-center justify-between px-5 py-4 border-b shrink-0 ${
+            isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
+              <Settings className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold">{t.settingsTitle}</h2>
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                {lang === 'vi' ? 'Tùy chỉnh giao diện, ngôn ngữ & API cá nhân' : 'Theme, language & personal API'}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+            aria-label="Close"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Modal Content */}
+        <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+          {/* 1. Giao diện: Sáng / Tối */}
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                {isLight ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-amber-500" />}
+                <span>{lang === 'vi' ? '1. Giao diện' : '1. Appearance Theme'}</span>
+              </div>
+              <span className="text-[11px] font-semibold text-amber-500">
+                {themeMode === 'light' ? t.lightMode : t.darkMode}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => onChangeThemeMode('light')}
+                className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] ${
+                  themeMode === 'light'
+                    ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
+                    : isLight
+                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:bg-neutral-800'
+                }`}
+              >
+                <Sun className="w-4 h-4" />
+                <span>{t.lightMode}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeThemeMode('dark')}
+                className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] ${
+                  themeMode === 'dark'
+                    ? 'bg-neutral-800 text-amber-400 border-amber-500 font-bold shadow-sm'
+                    : isLight
+                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:bg-neutral-800'
+                }`}
+              >
+                <Moon className="w-4 h-4" />
+                <span>{t.darkMode}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* 2. Ngôn ngữ: Tiếng Anh / Tiếng Việt */}
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <Languages className="w-4 h-4 text-amber-500" />
+                <span>{lang === 'vi' ? '2. Ngôn ngữ' : '2. Language'}</span>
+              </div>
+              <span className="text-[11px] font-semibold text-amber-500">
+                {lang === 'vi' ? 'Tiếng Việt' : 'English'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => onChangeLanguage('vi')}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] ${
+                  lang === 'vi'
+                    ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
+                    : isLight
+                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:bg-neutral-800'
+                }`}
+              >
+                Tiếng Việt
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeLanguage('en')}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] ${
+                  lang === 'en'
+                    ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
+                    : isLight
+                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:bg-neutral-800'
+                }`}
+              >
+                English
+              </button>
+            </div>
+          </div>
+
+          {/* 3. API cá nhân: Nhập API riêng, lưu localStorage, dùng hạn mức riêng */}
+          <div
+            className={`p-4 rounded-2xl border space-y-3 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <Key className="w-4 h-4 text-amber-500" />
+                <span>{lang === 'vi' ? '3. API cá nhân' : '3. Personal API Key'}</span>
+              </div>
+              <span
+                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                  hasCustomKey
+                    ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
+                    : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-500 border-neutral-300 dark:border-neutral-700'
+                }`}
+              >
+                {hasCustomKey
+                  ? (lang === 'vi' ? 'Đã lưu API riêng' : 'Custom Key Active')
+                  : (lang === 'vi' ? 'Chưa cài đặt' : 'Not configured')}
+              </span>
+            </div>
+
+            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
+              {lang === 'vi'
+                ? 'Nhập Google Gemini API Key riêng của bạn. Khóa được lưu trực tiếp vào local storage của trình duyệt và sử dụng hạn mức riêng của bạn.'
+                : 'Enter your custom Google Gemini API Key. Stored safely in local storage and uses your personal quota.'}
+            </p>
+
+            <div className="relative flex items-center">
+              <input
+                type={showKeyText ? 'text' : 'password'}
+                value={apiKeyInput}
+                onChange={(e) => setApiKeyInput(e.target.value)}
+                placeholder={lang === 'vi' ? 'Dán khóa API Gemini của bạn (AIzaSy...)' : 'Paste your Gemini API key (AIzaSy...)'}
+                autoComplete="off"
+                spellCheck="false"
+                className={`w-full py-2.5 pl-3 pr-20 rounded-xl border text-xs font-mono outline-none transition-colors ${
+                  isLight
+                    ? 'bg-white border-neutral-300 text-neutral-900 focus:border-amber-500'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-100 focus:border-amber-500'
+                }`}
+              />
+              <div className="absolute right-2 flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setShowKeyText(!showKeyText)}
+                  className="p-1.5 text-neutral-400 hover:text-neutral-200 rounded transition-colors cursor-pointer"
+                  title={showKeyText ? 'Hide' : 'Show'}
+                >
+                  {showKeyText ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+                {apiKeyInput && (
+                  <button
+                    type="button"
+                    onClick={() => setApiKeyInput('')}
+                    className="p-1.5 text-neutral-400 hover:text-rose-500 rounded transition-colors cursor-pointer"
+                    title="Clear"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Buttons: Save, Test, Clear */}
+            <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSaveKey}
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer min-h-[38px] active:scale-95 ${
+                    saveSuccess
+                      ? 'bg-emerald-500 text-neutral-950 font-bold'
+                      : 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold'
+                  }`}
+                >
+                  {saveSuccess ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      <span>{lang === 'vi' ? 'Đã lưu vào bộ nhớ' : 'Saved'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Save className="w-3.5 h-3.5" />
+                      <span>{lang === 'vi' ? 'Lưu API' : 'Save API Key'}</span>
+                    </>
+                  )}
+                </button>
+
+                {(apiKeyInput.trim() || savedKey) && (
+                  <button
+                    type="button"
+                    onClick={handleTestKey}
+                    disabled={isVerifying}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[38px] ${
+                      isLight
+                        ? 'bg-white hover:bg-neutral-100 text-neutral-700 border-neutral-300'
+                        : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700'
+                    }`}
+                  >
+                    <Sparkles className={`w-3.5 h-3.5 text-amber-500 ${isVerifying ? 'animate-spin' : ''}`} />
+                    <span>{isVerifying ? (lang === 'vi' ? 'Đang kiểm tra...' : 'Testing...') : (lang === 'vi' ? 'Kiểm tra' : 'Test')}</span>
+                  </button>
+                )}
+              </div>
+
+              {hasCustomKey && (
+                <button
+                  type="button"
+                  onClick={handleClearKey}
+                  className="flex items-center gap-1 text-[11px] text-neutral-400 hover:text-rose-500 transition-colors p-1 cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>{lang === 'vi' ? 'Xóa API' : 'Remove'}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Test Status feedback */}
+            {verifyStatus === 'success' && (
+              <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 flex items-center gap-2 animate-in fade-in">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span className="text-[11px] font-medium">
+                  {lang === 'vi' ? 'Khóa API hoạt động chính xác!' : 'API key verified and working!'}
+                </span>
+              </div>
+            )}
+
+            {verifyStatus === 'error' && (
+              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 flex items-start gap-2 animate-in fade-in">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <div className="text-[11px] leading-relaxed">
+                  <span className="font-bold">{lang === 'vi' ? 'Lỗi kiểm tra: ' : 'Error: '}</span>
+                  <span>{verifyError}</span>
+                </div>
+              </div>
+            )}
+
+            <div className="pt-1 text-[10px] text-neutral-400">
+              <a
+                href="https://aistudio.google.com/apikey"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1 text-amber-500 hover:underline"
+              >
+                <span>{lang === 'vi' ? 'Lấy khóa API miễn phí từ Google AI Studio' : 'Get a free API key at Google AI Studio'}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Modal Footer */}
+        <div
+          className={`p-4 border-t flex items-center justify-end shrink-0 ${
+            isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs transition-colors cursor-pointer min-h-[40px]"
+          >
+            {t.close}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

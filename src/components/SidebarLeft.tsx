@@ -1,0 +1,247 @@
+import React from 'react';
+import {
+  Settings,
+  PlusCircle,
+  BookOpen,
+  X,
+  ChevronRight,
+  Flame,
+  ShieldAlert,
+  Shield,
+  Sparkles,
+  Edit3
+} from 'lucide-react';
+import { BookProject, AppLanguage, AppThemeMode, MaturityRating } from '../types/story';
+import { getTranslation } from '../i18n/translations';
+
+interface SidebarLeftProps {
+  isOpen: boolean;
+  onClose: () => void;
+  books: BookProject[];
+  currentBookId: string;
+  onSelectBook: (bookId: string) => void;
+  onOpenCreateStory: () => void;
+  onOpenStorySetup: (book: BookProject) => void;
+  onOpenSettings: () => void;
+  lang: AppLanguage;
+  themeMode: AppThemeMode;
+}
+
+export const SidebarLeft: React.FC<SidebarLeftProps> = ({
+  isOpen,
+  onClose,
+  books,
+  currentBookId,
+  onSelectBook,
+  onOpenCreateStory,
+  onOpenStorySetup,
+  onOpenSettings,
+  lang,
+  themeMode,
+}) => {
+  const t = getTranslation(lang);
+  const isLight = themeMode === 'light';
+
+  const getMaturityBadgeStyle = (rating: MaturityRating) => {
+    switch (rating) {
+      case '21+':
+        return 'text-purple-400 border-purple-500/40 bg-purple-500/10';
+      case '18+':
+        return 'text-rose-400 border-rose-500/40 bg-rose-500/10';
+      case '13+':
+        return 'text-amber-400 border-amber-500/40 bg-amber-500/10';
+      case 'PG':
+      default:
+        return 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10';
+    }
+  };
+
+  // Click a story in the list:
+  // If not currently open -> open it.
+  // If already open -> open the story setup modal for editing.
+  const handleStoryItemClick = (book: BookProject) => {
+    if (book.id === currentBookId) {
+      // Clicked on the already open story -> open initial setup interface
+      onOpenStorySetup(book);
+      onClose();
+    } else {
+      // Open that story
+      onSelectBook(book.id);
+      onClose();
+    }
+  };
+
+  return (
+    <>
+      {/* Backdrop overlay */}
+      {isOpen && (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-opacity"
+        />
+      )}
+
+      {/* Main Slide Drawer */}
+      <aside
+        className={`fixed top-0 left-0 bottom-0 z-50 w-[85vw] max-w-xs sm:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pb-safe ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        } ${
+          isLight
+            ? 'bg-neutral-50 text-neutral-900 border-neutral-300'
+            : 'bg-neutral-950 text-neutral-100 border-neutral-800'
+        }`}
+      >
+        {/* Header with Title & Close button */}
+        <div
+          className={`h-14 sm:h-16 px-4 flex items-center justify-between border-b shrink-0 pt-safe ${
+            isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-950'
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white font-bold font-serif shadow-sm">
+              I
+            </div>
+            <span className="font-serif font-bold text-sm tracking-wider">
+              {lang === 'vi' ? 'Studio Viết Truyện' : 'InkBound Studio'}
+            </span>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+            aria-label="Close menu"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* 1. NÚT CÀI ĐẶT NẰM TRÊN CÙNG */}
+        <div className="p-3 border-b border-neutral-200 dark:border-neutral-800/80 shrink-0 space-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              onOpenSettings();
+              onClose();
+            }}
+            className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[44px] ${
+              isLight
+                ? 'bg-white hover:bg-neutral-100 border-neutral-300 text-neutral-800 shadow-xs'
+                : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 text-neutral-200'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Settings className="w-4 h-4 text-amber-500 shrink-0" />
+              <span>{lang === 'vi' ? 'Cài đặt' : 'Settings'}</span>
+            </div>
+            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+          </button>
+
+          {/* 2. TẠO TRUYỆN MỚI - NẰM DƯỚI CÀI ĐẶT */}
+          <button
+            type="button"
+            onClick={() => {
+              onOpenCreateStory();
+              onClose();
+            }}
+            className="w-full flex items-center justify-center gap-2 py-3 px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer min-h-[44px] active:scale-98"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>{lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story'}</span>
+          </button>
+        </div>
+
+        {/* 3. TRUYỆN ĐÃ TẠO - NẰM DƯỚI NÚT TẠO TRUYỆN MỚI */}
+        <div className="flex-1 overflow-y-auto p-3 space-y-3">
+          <div className="px-1 flex items-center justify-between">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              {lang === 'vi' ? 'Truyện đã tạo' : 'Created Stories'} ({books.length})
+            </span>
+          </div>
+
+          {books.length === 0 ? (
+            <div className="text-center py-8 px-4 text-neutral-400">
+              <BookOpen className="w-8 h-8 mx-auto mb-2 opacity-40 text-amber-500" />
+              <p className="text-xs">{t.noStories}</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {books.map((b) => {
+                const isOpenStory = b.id === currentBookId;
+
+                return (
+                  <div
+                    key={b.id}
+                    onClick={() => handleStoryItemClick(b)}
+                    className={`p-3 rounded-2xl border transition-all cursor-pointer active:scale-98 ${
+                      isOpenStory
+                        ? isLight
+                          ? 'bg-amber-50/80 border-amber-500 shadow-sm ring-1 ring-amber-500/30'
+                          : 'bg-neutral-900 border-amber-500/60 shadow-md ring-1 ring-amber-500/30'
+                        : isLight
+                        ? 'bg-white hover:bg-neutral-100/80 border-neutral-200'
+                        : 'bg-neutral-950/70 hover:bg-neutral-900/60 border-neutral-800'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <BookOpen
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isOpenStory ? 'text-amber-500' : 'text-neutral-400'
+                            }`}
+                          />
+                          <h4
+                            className={`font-serif font-bold text-xs truncate ${
+                              isOpenStory ? 'text-amber-500 dark:text-amber-300' : ''
+                            }`}
+                          >
+                            {b.title}
+                          </h4>
+                        </div>
+                        <div className="flex items-center gap-2 text-[10px] text-neutral-500 dark:text-neutral-400">
+                          <span>{b.chapters.length} {lang === 'vi' ? 'chương' : 'chapters'}</span>
+                          {b.synopsis && (
+                            <>
+                              <span>•</span>
+                              <span className="truncate max-w-[120px]">{b.synopsis}</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {/* Compact Age Rating Tag */}
+                        <span
+                          className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${getMaturityBadgeStyle(
+                            b.maturityRating
+                          )}`}
+                        >
+                          {b.maturityRating}
+                        </span>
+
+                        {isOpenStory && (
+                          <span
+                            className="p-1 rounded-md text-amber-500 hover:bg-amber-500/20"
+                            title={lang === 'vi' ? 'Bấm để chỉnh sửa thiết lập truyện' : 'Click to edit story setup'}
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {isOpenStory && (
+                      <p className="text-[10px] text-amber-600 dark:text-amber-400/80 mt-1.5 flex items-center gap-1 font-medium italic">
+                        <span>●</span>
+                        <span>{lang === 'vi' ? 'Đang mở (Bấm lần nữa để sửa thiết lập)' : 'Active (Tap again to edit setup)'}</span>
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </aside>
+    </>
+  );
+};
