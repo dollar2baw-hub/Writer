@@ -1,5 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { app, type ApiRequest } from './router';
+import { resolveModel } from '../ai/models';
 
 /**
  * On-device API layer.
@@ -490,7 +491,7 @@ app.post('/api/generate-prose', async (req, res) => {
       variationsCount = 1,
     } = req.body;
 
-    const targetModel = model === 'gemini-3.1-flash-lite' ? 'gemini-3.1-flash-lite' : 'gemini-3.8-flash';
+    const targetModel = resolveModel(model);
     const systemInstruction = buildSystemInstruction(maturityRating, style, genre, styleTraining);
 
     // Merge active characters with any chapter-scoped new characters
@@ -622,6 +623,108 @@ Task: Elevate the dialogue exchange in the scene above. Inject charged subtext, 
   } catch (error: any) {
     console.error('Error generating prose:', error);
     res.status(500).json({ error: error.message || 'Failed to generate prose' });
+  }
+});
+
+// 1b. Scene Gen step 2: a second model reads the drafted scene, then upgrades / edits / extends it
+app.post('/api/refine-scene', async (req, res) => {
+  try {
+    const ai = getAiClient(req);
+    const {
+      model,
+      sceneText,
+      instruction,
+      context,
+      genre = 'Dark Fantasy / Romance',
+      style = 'Sensual & Visceral',
+      maturityRating = '18+',
+      activeCharacters = [],
+      pov = 'Third Person Limited',
+      chapterTitle,
+      chapterSummary,
+      chapterNotes,
+      chapterGoal,
+      ongoingEvent,
+      adjustmentTags,
+      chapterLore,
+      storySynopsis,
+      storyTitle,
+      storyNotes,
+      storyCustomNotes,
+      chaptersContinuity,
+    } = req.body;
+
+    if (!sceneText || !String(sceneText).trim()) {
+      return res.status(400).json({ error: 'sceneText is required' });
+    }
+    if (!instruction || !String(instruction).trim()) {
+      return res.status(400).json({ error: 'instruction is required' });
+    }
+
+    const systemInstruction = buildSystemInstruction(maturityRating, style, genre);
+    const contextBlock = buildContinuityAndMemoryBlock({
+      storyTitle,
+      storySynopsis,
+      storyNotes,
+      storyCustomNotes,
+      genre,
+      pov,
+      chaptersContinuity,
+      chapterTitle,
+      chapterSummary,
+      chapterNotes,
+      chapterGoal,
+      ongoingEvent,
+      adjustmentTags,
+      allCharacters: Array.isArray(activeCharacters) ? activeCharacters : [],
+      chapterLore: Array.isArray(chapterLore) ? chapterLore : [],
+      priorContext: context,
+    });
+    const maturityBlock = getMaturityPromptDirective(maturityRating);
+
+    // Only steer length when the author asked for a number; the default scene length must not shrink a long draft.
+    const length = analyzeWordCountDirectives(String(instruction), maturityRating);
+    const lengthBlock = length.requestedCount ? `${length.directiveText}\n\n` : '';
+
+    const userPrompt = `${contextBlock}${maturityBlock}${lengthBlock}
+=== DRAFT SCENE FROM STEP 1 (written by another model) ===
+${String(sceneText).trim()}
+=== END OF DRAFT SCENE ===
+
+STEP 2 — YOU ARE THE SECOND WRITER ON THIS SCENE.
+1. Read the draft scene above closely and keep all of it in mind: events and their order, who is present, what each character said and did, voice, tone, and every canon detail from the story setup.
+2. Then carry out the author's request for this pass:
+"""
+${String(instruction).trim()}
+"""
+
+RULES:
+- Stay consistent with the draft and the story setup unless the author's request explicitly changes something.
+- Return the COMPLETE scene after your work — the whole text, not only the parts you changed.
+- If asked to lengthen or continue, keep what is already there and grow it seamlessly (deeper beats, dialogue, sensory detail, or new events that follow naturally), never a summary.
+- Write in the same language as the draft scene.
+- Target Maturity Rating: ${maturityRating}. Point of view: ${pov}.
+- Output finished prose only: no preamble, no notes, no headings like "Revised version", no commentary about what you changed.`;
+
+    const response = await ai.models.generateContent({
+      model: resolveModel(model),
+      contents: userPrompt,
+      config: {
+        systemInstruction,
+        temperature: 0.85,
+        maxOutputTokens: 24000,
+        safetySettings: defaultSafetySettings,
+      },
+    });
+
+    const text = (response.text || '').trim();
+    if (!text) {
+      return res.status(502).json({ error: 'EMPTY_MODEL_RESPONSE' });
+    }
+    res.json({ text });
+  } catch (error: any) {
+    console.error('Error refining scene:', error);
+    res.status(500).json({ error: error.message || 'Failed to refine scene' });
   }
 });
 

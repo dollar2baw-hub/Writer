@@ -27,26 +27,28 @@ export const app = {
 
 const LANG_STORAGE_KEY = 'inkbound_studio_lang_v2';
 
-function missingKeyMessage(): string {
-  let lang = 'vi';
+function currentLang(): string {
   try {
-    lang = localStorage.getItem(LANG_STORAGE_KEY) || 'vi';
+    return localStorage.getItem(LANG_STORAGE_KEY) || 'vi';
   } catch {
-    /* ignore */
+    return 'vi';
   }
-  return lang === 'en'
+}
+
+function missingKeyMessage(): string {
+  return currentLang() === 'en'
     ? 'No Gemini API key yet. Open Settings → Personal API Key, paste your key and save it.'
     : 'Chưa có khóa API Gemini. Mở Cài đặt → API cá nhân, dán khóa của bạn rồi bấm Lưu.';
 }
 
+function emptyResponseMessage(): string {
+  return currentLang() === 'en'
+    ? 'The model returned no text (it may have declined or hit its limit). Try another model or reword the request.'
+    : 'Model không trả về nội dung (có thể bị từ chối hoặc hết hạn mức). Hãy thử model khác hoặc viết lại yêu cầu.';
+}
+
 function networkMessage(): string {
-  let lang = 'vi';
-  try {
-    lang = localStorage.getItem(LANG_STORAGE_KEY) || 'vi';
-  } catch {
-    /* ignore */
-  }
-  return lang === 'en'
+  return currentLang() === 'en'
     ? 'No internet connection. AI features need a network connection.'
     : 'Không có kết nối mạng. Các tính năng AI cần Internet để hoạt động.';
 }
@@ -56,6 +58,8 @@ function toResponse(status: number, payload: any): Response {
     if (payload.error === 'MISSING_API_KEY') {
       status = 401;
       payload = { ...payload, error: missingKeyMessage() };
+    } else if (payload.error === 'EMPTY_MODEL_RESPONSE') {
+      payload = { ...payload, error: emptyResponseMessage() };
     } else if (payload.error.startsWith('{')) {
       // Gemini reports failures as a JSON blob; show only its human-readable message.
       try {
