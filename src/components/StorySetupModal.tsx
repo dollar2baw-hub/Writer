@@ -227,16 +227,16 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+      <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
         <div
-          className={`relative w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
+          className={`relative w-full @min-[640px]:max-w-2xl rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
             isLight
               ? 'bg-white text-neutral-900 border-neutral-300'
               : 'bg-neutral-900 text-neutral-100 border-neutral-800'
           }`}
         >
           {/* Mobile swipe handle */}
-          <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+          <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
           {/* Modal Header */}
           <div
@@ -274,7 +274,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
           </div>
 
           {/* Form Body */}
-          <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
+          <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 @min-[640px]:p-5 space-y-4 text-xs">
             {/* 1. Tên truyện */}
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">
@@ -457,7 +457,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
                   {lang === 'vi' ? 'Chưa có nhân vật nào. Bấm "+ Thêm nhân vật" để tạo.' : 'No characters yet.'}
                 </p>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 @min-[640px]:grid-cols-2 gap-2">
                   {characters.map((c) => {
                     const isSelected = selectedCharId === c.id;
                     return (
@@ -541,7 +541,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 @min-[640px]:grid-cols-3 gap-2">
                     <div>
                       <label className="block text-[10px] font-semibold text-neutral-400 mb-0.5">
                         {lang === 'vi' ? 'Tên nhân vật *' : 'Name *'}
@@ -591,7 +591,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 @min-[640px]:grid-cols-2 gap-2">
                     <div>
                       <label className="block text-[10px] font-semibold text-neutral-400 mb-0.5">
                         {lang === 'vi' ? 'Tuổi' : 'Age'}

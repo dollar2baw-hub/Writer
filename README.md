@@ -41,6 +41,7 @@ bun run android:sync   # build web + chép vào dự án Android sau khi sửa c
 
 ## Ghi chú
 
+- Bố cục tự co giãn theo điện thoại, máy tính bảng, máy gập, xoay ngang và chia đôi màn hình; chỉnh thêm ở **Cài đặt → Cỡ giao diện** (80–140%).
 - Xuất truyện (TXT/DOCX) lưu vào `Documents/InkBound` rồi mở bảng chia sẻ của Android.
 - Soạn thảo và đọc hoạt động không cần mạng; chỉ các tính năng AI cần Internet.
 - Khóa API chỉ nằm trên thiết bị và chỉ được gửi tới Google Gemini.

@@ -115,17 +115,17 @@ export const Topbar: React.FC<TopbarProps> = ({
     <>
       {/* Topbar slide wrapper */}
       <header
-        className={`w-full border-b select-none transition-all duration-300 z-30 shrink-0 pt-safe ${
-          isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none h-0 overflow-hidden border-none'
+        className={`w-full border-b select-none transition-all duration-300 z-30 shrink-0 ${
+          isVisible ? 'pt-safe translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none h-0 overflow-hidden border-none'
         } ${
           isLight
             ? 'bg-white/95 border-neutral-200 text-neutral-900 shadow-xs'
             : 'bg-neutral-950/95 border-neutral-800 text-neutral-100'
         }`}
       >
-        <div className="h-14 sm:h-16 px-2.5 sm:px-4 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div className="h-14 @min-[640px]:h-16 px-2.5 @min-[640px]:px-4 flex items-center justify-between gap-1.5 @min-[640px]:gap-2">
           {/* Left section: Hamburger button & Maturity rating indicator */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 @min-[640px]:gap-2 shrink-0">
             {/* Sidebar Left toggle button */}
             <button
               type="button"
@@ -159,7 +159,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={onOpenChaptersModal}
-              className={`flex flex-col items-center justify-center w-full sm:w-auto sm:max-w-xs px-2 sm:px-3.5 min-w-0 py-1 rounded-xl border transition-all cursor-pointer min-h-[44px] truncate active:scale-98 ${
+              className={`flex flex-col items-center justify-center w-full @min-[640px]:w-auto @min-[640px]:max-w-xs px-2 @min-[640px]:px-3.5 min-w-0 py-1 rounded-xl border transition-all cursor-pointer min-h-[44px] truncate active:scale-98 ${
                 isLight
                   ? 'bg-neutral-100 hover:bg-neutral-200 border-neutral-300 text-neutral-900 shadow-2xs'
                   : 'bg-neutral-900 hover:bg-neutral-850 border-neutral-800 text-neutral-100 shadow-2xs'
@@ -183,12 +183,12 @@ export const Topbar: React.FC<TopbarProps> = ({
           </div>
 
           {/* Right section: [Chế độ viết], [Chế độ đọc], and [Nút cài đặt] sát bên phải */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 @min-[640px]:gap-1.5 shrink-0">
             {/* 3. NÚT [CHẾ ĐỘ VIẾT] - nằm bên phải, sát nút [chương] trên topbar */}
             <button
               type="button"
               onClick={() => onChangeMode('write')}
-              className={`flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] min-w-[42px] active:scale-95 ${
+              className={`flex items-center justify-center gap-1 px-2.5 @min-[640px]:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] min-w-[42px] active:scale-95 ${
                 activeMode === 'write'
                   ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs'
                   : isLight
@@ -199,7 +199,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               aria-label={lang === 'vi' ? 'Chế độ viết' : 'Write Mode'}
             >
               <Edit3 className="w-3.5 h-3.5" />
-              <span className="text-[11px] sm:text-xs hidden min-[400px]:inline">{lang === 'vi' ? 'Viết' : 'Write'}</span>
+              <span className="text-[11px] @min-[640px]:text-xs hidden @min-[400px]:inline">{lang === 'vi' ? 'Viết' : 'Write'}</span>
             </button>
 
             {/* 4. [CHẾ ĐỘ ĐỌC] - khi đang ở chế độ đọc, bấm tiếp 1 lần nữa sẽ hiện giao diện Tải xuống (txt, docx) */}
@@ -214,7 +214,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                   onChangeMode('read');
                 }
               }}
-              className={`flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] min-w-[42px] active:scale-95 ${
+              className={`flex items-center justify-center gap-1 px-2.5 @min-[640px]:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[42px] min-w-[42px] active:scale-95 ${
                 activeMode === 'read'
                   ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs'
                   : isLight
@@ -228,7 +228,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               }
             >
               <Eye className="w-3.5 h-3.5" />
-              <span className="text-[11px] sm:text-xs hidden min-[400px]:inline">{lang === 'vi' ? 'Đọc' : 'Read'}</span>
+              <span className="text-[11px] @min-[640px]:text-xs hidden @min-[400px]:inline">{lang === 'vi' ? 'Đọc' : 'Read'}</span>
               {activeMode === 'read' && (
                 <span className="text-[9px] bg-neutral-950/20 text-neutral-950 px-1 py-0.2 rounded font-extrabold uppercase ml-0.5">
                   ↓
@@ -255,7 +255,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={onToggleVisibility}
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-amber-500 cursor-pointer hidden md:flex items-center justify-center"
+              className="p-1.5 rounded-lg text-neutral-400 hover:text-amber-500 cursor-pointer hidden @min-[768px]:flex items-center justify-center"
               title={lang === 'vi' ? 'Ẩn thanh trên cùng' : 'Hide Topbar'}
               aria-label="Hide Topbar"
             >
@@ -265,35 +265,37 @@ export const Topbar: React.FC<TopbarProps> = ({
         </div>
       </header>
 
-      {/* Floating show-topbar pull indicator when Topbar is slid up / hidden */}
+      {/* Slim pull-down strip while the top bar is hidden: sits in the layout, so it never covers the editor tools */}
       {!isVisible && (
         <button
           type="button"
           onClick={onToggleVisibility}
-          className={`fixed float-safe-tr z-30 p-2 rounded-full border shadow-lg backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold ${
+          className={`w-full shrink-0 z-30 pt-safe border-b cursor-pointer select-none transition-colors ${
             isLight
-              ? 'bg-white/90 border-neutral-300 text-neutral-800 hover:bg-white'
-              : 'bg-neutral-900/90 border-neutral-700 text-neutral-200 hover:bg-neutral-800'
+              ? 'bg-white border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+              : 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:bg-neutral-900'
           }`}
           title={lang === 'vi' ? 'Hiện thanh trên cùng' : 'Show Topbar'}
         >
-          <ChevronDown className="w-3.5 h-3.5 text-amber-500" />
-          <span className="text-[11px] hidden sm:inline">{lang === 'vi' ? 'Hiện thanh điều hướng' : 'Show Topbar'}</span>
+          <span className="h-7 flex items-center justify-center gap-1.5 text-[11px] font-semibold">
+            <ChevronDown className="w-3.5 h-3.5 text-amber-500" />
+            {lang === 'vi' ? 'Hiện thanh điều hướng' : 'Show Topbar'}
+          </span>
         </button>
       )}
 
       {/* MODAL THÔNG TIN CÁC MỨC ĐỘ ĐỘ TUỔI */}
       {showMaturityDropdown && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+        <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
           <div
-            className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
+            className={`relative w-full @min-[640px]:max-w-lg rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
               isLight
                 ? 'bg-white text-neutral-900 border-neutral-300'
                 : 'bg-neutral-900 text-neutral-100 border-neutral-800'
             }`}
           >
             {/* Mobile handle */}
-            <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+            <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
             {/* Modal Header */}
             <div
@@ -324,7 +326,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             </div>
 
             {/* Rating List Body */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 custom-scrollbar text-xs">
+            <div className="flex-1 overflow-y-auto p-4 @min-[640px]:p-5 space-y-3 custom-scrollbar text-xs">
               {(['PG', '13+', '18+', '21+'] as MaturityRating[]).map((rating) => {
                 const item = maturityDetails[rating];
                 const isActive = maturityRating === rating;
@@ -381,14 +383,14 @@ export const Topbar: React.FC<TopbarProps> = ({
 
             {/* Footer */}
             <div
-              className={`p-3 sm:p-4 border-t flex justify-end shrink-0 ${
+              className={`p-3 @min-[640px]:p-4 border-t flex justify-end shrink-0 ${
                 isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
               }`}
             >
               <button
                 type="button"
                 onClick={() => setShowMaturityDropdown(false)}
-                className={`w-full sm:w-auto px-5 py-2.5 rounded-xl border font-bold text-xs cursor-pointer transition-colors ${
+                className={`w-full @min-[640px]:w-auto px-5 py-2.5 rounded-xl border font-bold text-xs cursor-pointer transition-colors ${
                   isLight
                     ? 'bg-white border-neutral-300 hover:bg-neutral-100 text-neutral-800'
                     : 'bg-neutral-800 border-neutral-700 hover:bg-neutral-700 text-neutral-200'

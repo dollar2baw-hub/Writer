@@ -85,7 +85,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
 
       {/* Main Slide Drawer */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 w-[85vw] max-w-xs sm:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pt-safe pb-safe pl-safe ${
+        className={`fixed top-0 left-0 bottom-0 z-50 w-[calc(85vw/var(--ui-zoom))] max-w-xs @min-[640px]:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pt-safe pb-safe pl-safe ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${
           isLight
@@ -95,7 +95,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
       >
         {/* Header with Title & Close button */}
         <div
-          className={`h-14 sm:h-16 px-4 flex items-center justify-between border-b shrink-0 ${
+          className={`h-14 @min-[640px]:h-16 px-4 flex items-center justify-between border-b shrink-0 ${
             isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-950'
           }`}
         >

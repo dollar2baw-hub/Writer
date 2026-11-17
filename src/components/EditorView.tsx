@@ -214,7 +214,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
       */}
       {!isFullscreen && (
         <div
-          className={`border-b select-none transition-colors z-20 shrink-0 px-2 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 ${
+          className={`border-b select-none transition-colors z-20 shrink-0 px-2 @min-[640px]:px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 ${
             isLight
               ? 'bg-neutral-50/95 border-neutral-200 text-neutral-800'
               : 'bg-neutral-900/95 border-neutral-800 text-neutral-200'
@@ -232,17 +232,17 @@ export const EditorView: React.FC<EditorViewProps> = ({
           </div>
 
           {/* Sát bên phải lần lượt là các tính năng theo đúng thứ tự yêu cầu */}
-          <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0">
+          <div className="order-3 @min-[640px]:order-2 w-full @min-[640px]:w-auto flex items-center justify-between @min-[640px]:justify-end gap-1.5 @min-[640px]:gap-2 shrink-0">
             {/* Quick Scene Gen trigger button */}
             {onOpenSceneGen && (
               <button
                 type="button"
                 onClick={onOpenSceneGen}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/15 to-rose-500/15 hover:from-amber-500/25 hover:to-rose-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer min-h-[36px]"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/15 to-rose-500/15 hover:from-amber-500/25 hover:to-rose-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer min-h-[36px] whitespace-nowrap shrink-0"
                 title={lang === 'vi' ? 'Tạo cảnh với AI' : 'Generate Scene with AI'}
               >
                 <Clapperboard className="w-3.5 h-3.5 text-amber-500" />
-                <span className="hidden min-[360px]:inline">{lang === 'vi' ? 'Tạo cảnh' : 'Scene Gen'}</span>
+                <span className="hidden @min-[360px]:inline">{lang === 'vi' ? 'Tạo cảnh' : 'Scene Gen'}</span>
               </button>
             )}
 
@@ -315,7 +315,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             </div>
           </div>
 
-          <div className="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="order-2 @min-[640px]:order-3 flex items-center gap-1.5 @min-[640px]:gap-2 shrink-0">
             {/* [hoàn tác/ làm lại] */}
             <div
               className={`flex items-center rounded-xl p-0.5 border ${
@@ -399,12 +399,12 @@ export const EditorView: React.FC<EditorViewProps> = ({
           title={lang === 'vi' ? 'Thoát toàn màn hình' : 'Exit fullscreen'}
         >
           <Minimize2 className="w-4 h-4 text-amber-500" />
-          <span className="hidden sm:inline">{lang === 'vi' ? 'Thoát toàn màn hình' : 'Exit'}</span>
+          <span className="hidden @min-[640px]:inline">{lang === 'vi' ? 'Thoát toàn màn hình' : 'Exit'}</span>
         </button>
       )}
 
       {/* Main Writing Canvas (Toàn màn hình của app là giao diện viết) */}
-      <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-5 flex justify-center custom-scrollbar">
+      <div className="flex-1 overflow-y-auto px-4 @min-[640px]:px-8 py-5 flex justify-center custom-scrollbar">
         <div className="w-full max-w-3xl flex flex-col h-full">
           {/* Chapter Title Edit */}
           {onUpdateTitle && (
@@ -413,7 +413,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
               value={chapter.title}
               onChange={(e) => onUpdateTitle(e.target.value)}
               placeholder={lang === 'vi' ? 'Nhập tiêu đề chương...' : 'Enter chapter title...'}
-              className={`w-full bg-transparent text-xl sm:text-2xl font-serif font-bold outline-none border-b pb-2 mb-4 transition-colors ${
+              className={`w-full bg-transparent text-xl @min-[640px]:text-2xl font-serif font-bold outline-none border-b pb-2 mb-4 transition-colors ${
                 isLight
                   ? 'border-neutral-200 text-neutral-900 focus:border-amber-500'
                   : 'border-neutral-800 text-neutral-100 focus:border-amber-500'
@@ -428,7 +428,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             onChange={(e) => pushToHistory(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={lang === 'vi' ? 'Bắt đầu viết nội dung chương...' : 'Start writing chapter content...'}
-            className={`w-full flex-1 min-h-[45dvh] resize-none bg-transparent outline-none border-none leading-relaxed transition-all tracking-normal ${getFontFamilyClass()}`}
+            className={`w-full flex-1 min-h-[calc(45dvh/var(--ui-zoom))] resize-none bg-transparent outline-none border-none leading-relaxed transition-all tracking-normal ${getFontFamilyClass()}`}
             style={{
               fontSize: `${fontSize}px`,
               lineHeight: 1.85,

@@ -267,16 +267,16 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
+        className={`relative w-full @min-[640px]:max-w-lg rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'
         }`}
       >
         {/* Mobile handle */}
-        <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+        <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
         {/* Modal Header */}
         <div
@@ -307,7 +307,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 custom-scrollbar text-xs">
+        <div className="flex-1 overflow-y-auto p-4 @min-[640px]:p-5 space-y-4 custom-scrollbar text-xs">
           {/* 1. Chọn định dạng: TXT hoặc DOCX */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
@@ -430,7 +430,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       key={ch.id}
                       type="button"
                       onClick={() => toggleChapter(ch.id)}
-                      className={`w-full p-2.5 sm:p-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                      className={`w-full p-2.5 @min-[640px]:p-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                         isChecked
                           ? isLight
                             ? 'bg-amber-500/5'
@@ -512,7 +512,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             type="button"
             onClick={handleDownload}
             disabled={selectedChapters.length === 0 || isExporting}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50 min-h-[42px] active:scale-95"
+            className="flex-1 @min-[640px]:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50 min-h-[42px] active:scale-95"
           >
             <Download className="w-4 h-4" />
             <span>

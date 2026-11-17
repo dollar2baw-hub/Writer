@@ -421,16 +421,16 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
+        className={`relative w-full @min-[640px]:max-w-2xl rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'
         }`}
       >
         {/* Mobile drag handle */}
-        <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+        <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
         {/* Header */}
         <div
@@ -457,7 +457,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-[11px] font-medium cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{lang === 'vi' ? 'Làm mới' : 'Reset'}</span>
+              <span className="hidden @min-[640px]:inline">{lang === 'vi' ? 'Làm mới' : 'Reset'}</span>
             </button>
             <button
               onClick={onClose}
@@ -469,7 +469,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
         </div>
 
         {/* Modal Form Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-4 @min-[640px]:p-5 space-y-4 text-xs custom-scrollbar">
           {/* Tên cảnh */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">
@@ -743,7 +743,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                 <div
                   className={`p-3.5 rounded-xl font-serif text-xs leading-relaxed overflow-y-auto whitespace-pre-wrap select-text border resize-y transition-all ${
                     isExpandedOutput
-                      ? 'min-h-[360px] max-h-[70vh]'
+                      ? 'min-h-[360px] max-h-[calc(70dvh/var(--ui-zoom))]'
                       : 'min-h-[140px] max-h-64'
                   } ${
                     isLight ? 'bg-white border-neutral-200 text-neutral-800' : 'bg-neutral-900 border-neutral-800 text-neutral-200'
@@ -754,7 +754,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
 
                 {/* Resize Hint & Expand toggle */}
                 <div className="flex items-center justify-between px-1 text-[10px] text-neutral-400">
-                  <span className="hidden sm:inline italic">
+                  <span className="hidden @min-[640px]:inline italic">
                     {lang === 'vi' ? 'Kéo góc phải bên dưới để kéo dãn ô đọc' : 'Drag corner to resize height'}
                   </span>
                   <button

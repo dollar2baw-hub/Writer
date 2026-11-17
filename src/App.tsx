@@ -31,6 +31,7 @@ import { getTranslation } from './i18n/translations';
 import { apiFetch } from './utils/apiKey';
 import { initBackButton, useBackHandler } from './native/backButton';
 import { syncSystemBars } from './native/systemBars';
+import { applyUiScale, loadUiScale, saveUiScale } from './utils/uiScale';
 
 const STORAGE_KEY = 'inkbound_studio_books_v4';
 const ACTIVE_BOOK_KEY = 'inkbound_studio_active_book_v4';
@@ -78,6 +79,21 @@ export default function App() {
   React.useEffect(() => {
     initBackButton();
   }, []);
+
+  // Interface size: applied to the whole app and re-fitted whenever the window changes
+  // (rotation, split-screen, unfolding) so the layout always stays inside the screen.
+  const [uiScale, setUiScale] = React.useState<number>(loadUiScale);
+  React.useEffect(() => {
+    const apply = () => applyUiScale(uiScale);
+    apply();
+    window.addEventListener('resize', apply);
+    return () => window.removeEventListener('resize', apply);
+  }, [uiScale]);
+
+  const handleChangeUiScale = (next: number) => {
+    setUiScale(next);
+    saveUiScale(next);
+  };
 
   const handleChangeLanguage = (newLang: AppLanguage) => {
     setLang(newLang);
@@ -584,7 +600,7 @@ export default function App() {
             <h2 className="text-2xl font-serif font-bold mb-2">
               {lang === 'vi' ? 'Chào mừng đến với Studio Viết Truyện' : 'Welcome to InkBound Studio'}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mb-6 leading-relaxed">
+            <p className="text-xs @min-[640px]:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mb-6 leading-relaxed">
               {lang === 'vi'
                 ? 'Ứng dụng tối ưu cho thiết bị di động với Chế độ viết, Chế độ đọc và Tạo cảnh AI.'
                 : 'Minimalist mobile-first writing studio with Write Mode, Reading Mode, and Scene Gen.'}
@@ -645,6 +661,8 @@ export default function App() {
         onChangeLanguage={handleChangeLanguage}
         themeMode={themeMode}
         onChangeThemeMode={handleChangeThemeMode}
+        uiScale={uiScale}
+        onChangeUiScale={handleChangeUiScale}
       />
 
       {/* 2. CHƯƠNG: Hiển thị toàn bộ số chương, số chữ/kí tự bên dưới mỗi chương, tạo chương mới */}

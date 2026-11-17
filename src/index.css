@@ -39,10 +39,13 @@
  * browsers and older WebViews. Every screen edge in the app is padded from these.
  */
 :root {
-  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
-  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
-  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  /* Interface size chosen in Settings (1 = 100%). Everything inside .app-shell is scaled by it. */
+  --ui-zoom: 1;
+  /* Insets arrive in real screen pixels; dividing by the zoom keeps them exact after scaling. */
+  --sat: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) / var(--ui-zoom));
+  --sar: calc(var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) / var(--ui-zoom));
+  --sab: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) / var(--ui-zoom));
+  --sal: calc(var(--safe-area-inset-left, env(safe-area-inset-left, 0px)) / var(--ui-zoom));
 }
 
 html.light body {
@@ -54,6 +57,10 @@ html.light body {
 .app-shell {
   position: fixed;
   inset: 0;
+  zoom: var(--ui-zoom);
+  /* Layout breakpoints are container queries against this box, so they follow the width the
+     interface really has after scaling instead of the raw screen width. */
+  container-type: inline-size;
   padding: 0 var(--sar) var(--sab) var(--sal);
 }
 .app-shell.is-fullscreen {
@@ -79,7 +86,7 @@ html.light body {
   max-height: 100%;
   padding-bottom: var(--sab);
 }
-@media (min-width: 40rem) {
+@container (min-width: 640px) {
   .overlay-safe {
     padding: calc(var(--sat) + 1rem) calc(var(--sar) + 1rem) calc(var(--sab) + 1rem) calc(var(--sal) + 1rem);
   }

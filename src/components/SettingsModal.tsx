@@ -16,11 +16,15 @@ import {
   Moon,
   Languages,
   CheckCircle2,
+  Scaling,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { getCustomApiKey, setCustomApiKey, clearCustomApiKey, apiFetch } from '../utils/apiKey';
 import { useBackHandler } from '../native/backButton';
+import { UI_SCALE_MIN, UI_SCALE_STEP, effectiveUiScale, maxUiScaleForWindow } from '../utils/uiScale';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -29,6 +33,8 @@ interface SettingsModalProps {
   onChangeLanguage: (newLang: AppLanguage) => void;
   themeMode: AppThemeMode;
   onChangeThemeMode: (newMode: AppThemeMode) => void;
+  uiScale: number;
+  onChangeUiScale: (scale: number) => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -38,6 +44,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onChangeLanguage,
   themeMode,
   onChangeThemeMode,
+  uiScale,
+  onChangeUiScale,
 }) => {
   const t = getTranslation(lang);
   const isLight = themeMode === 'light';
@@ -118,17 +126,25 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const hasCustomKey = Boolean(savedKey);
 
+  // Interface size: the + limit depends on how wide the window is right now
+  const maxScale = maxUiScaleForWindow();
+  const shownScale = effectiveUiScale(uiScale);
+  const stepUiScale = (direction: 1 | -1) => {
+    const next = Math.round((shownScale + direction * UI_SCALE_STEP) * 100) / 100;
+    onChangeUiScale(Math.min(maxScale, Math.max(UI_SCALE_MIN, next)));
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
+        className={`relative w-full @min-[640px]:max-w-lg rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'
         }`}
       >
         {/* Mobile handle indicator */}
-        <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+        <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
         {/* Modal Header */}
         <div
@@ -252,7 +268,71 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
-          {/* 3. API cá nhân: Nhập API riêng, lưu localStorage, dùng hạn mức riêng */}
+          {/* 3. Cỡ giao diện: phóng to / thu nhỏ toàn bộ app cho vừa màn hình */}
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <Scaling className="w-4 h-4 text-amber-500" />
+                <span>{lang === 'vi' ? '3. Cỡ giao diện' : '3. Interface size'}</span>
+              </div>
+              {uiScale !== 1 && (
+                <button
+                  type="button"
+                  onClick={() => onChangeUiScale(1)}
+                  className="text-[11px] font-semibold text-amber-500 hover:text-amber-400 cursor-pointer py-1"
+                >
+                  {lang === 'vi' ? 'Về mặc định' : 'Reset'}
+                </button>
+              )}
+            </div>
+
+            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
+              {lang === 'vi'
+                ? 'Phóng to hoặc thu nhỏ toàn bộ chữ, nút và bảng cho hợp với màn hình của bạn. App tự thu nhỏ khi cửa sổ quá hẹp.'
+                : 'Make all text, buttons and sheets larger or smaller to suit your screen. The app shrinks by itself when the window is too narrow.'}
+            </p>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => stepUiScale(-1)}
+                disabled={shownScale <= UI_SCALE_MIN}
+                aria-label={lang === 'vi' ? 'Thu nhỏ giao diện' : 'Smaller interface'}
+                className={`flex-1 rounded-xl border text-base font-bold cursor-pointer min-h-[44px] flex items-center justify-center disabled:opacity-30 ${
+                  isLight
+                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
+                }`}
+              >
+                <Minus className="w-4 h-4" />
+              </button>
+              <div
+                aria-live="polite"
+                className="w-20 text-center text-sm font-mono font-bold text-amber-500 tabular-nums"
+              >
+                {Math.round(shownScale * 100)}%
+              </div>
+              <button
+                type="button"
+                onClick={() => stepUiScale(1)}
+                disabled={shownScale >= maxScale}
+                aria-label={lang === 'vi' ? 'Phóng to giao diện' : 'Larger interface'}
+                className={`flex-1 rounded-xl border text-base font-bold cursor-pointer min-h-[44px] flex items-center justify-center disabled:opacity-30 ${
+                  isLight
+                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
+                }`}
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* 4. API cá nhân: Nhập API riêng, lưu localStorage, dùng hạn mức riêng */}
           <div
             className={`p-4 rounded-2xl border space-y-3 ${
               isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
@@ -261,7 +341,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 <Key className="w-4 h-4 text-amber-500" />
-                <span>{lang === 'vi' ? '3. API cá nhân' : '3. Personal API Key'}</span>
+                <span>{lang === 'vi' ? '4. API cá nhân' : '4. Personal API Key'}</span>
               </div>
               <span
                 className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
