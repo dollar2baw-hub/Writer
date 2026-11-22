@@ -7,6 +7,7 @@ import {
   Download,
   Eye,
   Moon,
+  Network,
   PanelLeft,
   PanelRight,
   PenLine,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { AppLanguage, AppThemeMode, BookProject, Chapter, MaturityRating } from '../types/story';
 import { desktopBridge } from './env';
+import { APP_NAME, APP_VERSION } from '../appInfo';
 import './desktop.css';
 
 const PANELS_STORAGE_KEY = 'inkbound_desktop_panels_v1';
@@ -68,6 +70,7 @@ interface DesktopShellProps {
   onChangeRating: (rating: MaturityRating) => void;
   onAiContinue: (prompt?: string) => void;
   onOpenSceneGen: () => void;
+  onOpenRelationships: () => void;
   onOpenDownload: () => void;
   onOpenSettings: () => void;
   /** The page itself (editor or reader). */
@@ -97,6 +100,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   onChangeRating,
   onAiContinue,
   onOpenSceneGen,
+  onOpenRelationships,
   onOpenDownload,
   onOpenSettings,
   children,
@@ -241,8 +245,9 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
           <PanelLeft />
         </button>
         <div className="dk-brand">
-          <span className="dk-brand-mark">I</span>
-          <span>InkBound</span>
+          <span className="dk-brand-mark">W</span>
+          <span>{APP_NAME}</span>
+          <span className="dk-brand-version">{APP_VERSION}</span>
         </div>
 
         <div className="dk-crumbs">
@@ -278,6 +283,16 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
           </div>
         )}
 
+        {currentBook && (
+          <button
+            type="button"
+            className="dk-icon-btn"
+            onClick={onOpenRelationships}
+            title={tr('Mối quan hệ nhân vật', 'Character relationships')}
+          >
+            <Network />
+          </button>
+        )}
         {currentBook && (
           <button
             type="button"
@@ -622,6 +637,13 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                       ))}
                     </div>
                   )}
+                  <button type="button" className="dk-btn" onClick={onOpenRelationships}>
+                    <Network />
+                    {tr('Mối quan hệ…', 'Relationships…')}
+                    {(currentBook.relationshipMap?.links?.length || 0) > 0 && (
+                      <kbd>{currentBook.relationshipMap!.links.length}</kbd>
+                    )}
+                  </button>
                   <button type="button" className="dk-btn" onClick={onOpenDownload}>
                     <Download />
                     {tr('Xuất TXT / DOCX…', 'Export TXT / DOCX…')}

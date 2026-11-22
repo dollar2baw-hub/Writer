@@ -23,6 +23,8 @@ import {
 import { AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { getCustomApiKey, setCustomApiKey, clearCustomApiKey, apiFetch } from '../utils/apiKey';
+import { ClaudeKeySection } from './ClaudeKeySection';
+import { APP_NAME, APP_VERSION } from '../appInfo';
 import { useBackHandler } from '../native/backButton';
 import { UI_SCALE_MIN, UI_SCALE_STEP, effectiveUiScale, maxUiScaleForWindow } from '../utils/uiScale';
 
@@ -160,6 +162,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <h2 className="text-base font-bold">{t.settingsTitle}</h2>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 {lang === 'vi' ? 'Tùy chỉnh giao diện, ngôn ngữ & API cá nhân' : 'Theme, language & personal API'}
+                {' · '}
+                {APP_NAME} {APP_VERSION}
               </p>
             </div>
           </div>
@@ -483,6 +487,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
+
+            <ClaudeKeySection lang={lang} isLight={isLight} />
           </div>
         </div>
 

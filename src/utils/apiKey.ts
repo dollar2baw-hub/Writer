@@ -40,6 +40,32 @@ export function clearCustomApiKey(): void {
   }
 }
 
+export const CLAUDE_API_KEY_STORAGE = 'inkbound_claude_api_key_v1';
+
+/** The author's Claude API key (used by step 2 of Scene Gen), or '' when none is saved. */
+export function getClaudeApiKey(): string {
+  try {
+    return (localStorage.getItem(CLAUDE_API_KEY_STORAGE) || '').trim();
+  } catch (err) {
+    console.warn('Unable to read Claude API key from localStorage', err);
+    return '';
+  }
+}
+
+/** Saves the Claude API key; an empty value removes it. */
+export function setClaudeApiKey(key: string): void {
+  try {
+    const trimmed = key.trim();
+    if (trimmed) {
+      localStorage.setItem(CLAUDE_API_KEY_STORAGE, trimmed);
+    } else {
+      localStorage.removeItem(CLAUDE_API_KEY_STORAGE);
+    }
+  } catch (err) {
+    console.error('Unable to save Claude API key to localStorage', err);
+  }
+}
+
 /**
  * Helper to construct headers with the user's custom API key (if set)
  */
@@ -73,6 +99,10 @@ export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Pr
   if (!headers['x-gemini-api-key']) {
     const customKey = getCustomApiKey();
     if (customKey) headers['x-gemini-api-key'] = customKey;
+  }
+  if (!headers['x-claude-api-key']) {
+    const claudeKey = getClaudeApiKey();
+    if (claudeKey) headers['x-claude-api-key'] = claudeKey;
   }
 
   let body: any = {};

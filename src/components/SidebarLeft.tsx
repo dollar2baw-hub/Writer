@@ -104,7 +104,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
               I
             </div>
             <span className="font-serif font-bold text-sm tracking-wider">
-              {lang === 'vi' ? 'Studio Viết Truyện' : 'InkBound Studio'}
+              {lang === 'vi' ? 'Studio Viết Truyện' : 'Writree Studio'}
             </span>
           </div>
           <button

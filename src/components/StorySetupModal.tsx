@@ -12,8 +12,10 @@ import {
   Sparkles,
   ChevronRight,
   Edit2,
-  Save
+  Save,
+  Network
 } from 'lucide-react';
+import { cleanRelationshipMap, describeRelationship, tierColor, tierLabel } from '../utils/relationships';
 import { BookProject, Character, MaturityRating, AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
@@ -26,6 +28,9 @@ interface StorySetupModalProps {
   onSave: (data: Partial<BookProject>) => void;
   onDelete?: (bookId: string) => void;
   onClose: () => void;
+  /** The story as currently saved (the `book` prop is a snapshot taken when the dialog opened). */
+  savedBook?: BookProject;
+  onOpenRelationships?: () => void;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -37,6 +42,8 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
   onSave,
   onDelete,
   onClose,
+  savedBook,
+  onOpenRelationships,
   lang,
   themeMode,
 }) => {
@@ -100,6 +107,9 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
     setCharTraits('');
     setCharCustomNotes(['']);
   };
+
+  // Relationships are read from the saved story, so the list updates as soon as the map is added to it.
+  const savedRelationships = cleanRelationshipMap(savedBook?.relationshipMap, savedBook?.characters || []).links;
 
   useBackHandler(isOpen, onClose);
   useBackHandler(isOpen && showDeleteConfirm, () => setShowDeleteConfirm(false));
@@ -698,6 +708,78 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
                 </div>
               )}
             </div>
+
+            {/* 7. Mối quan hệ: các đường nối đã thêm vào truyện từ sơ đồ quan hệ */}
+            {!isNew && book && (
+              <div
+                className={`p-3.5 rounded-2xl border space-y-3 ${
+                  isLight ? 'bg-neutral-50/70 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Network className="w-4 h-4 text-amber-500" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                      {lang === 'vi' ? 'Mối quan hệ' : 'Relationships'} ({savedRelationships.length})
+                    </span>
+                  </div>
+                  {onOpenRelationships && (
+                    <button
+                      type="button"
+                      onClick={onOpenRelationships}
+                      className="flex items-center gap-1 text-[11px] font-bold text-amber-500 hover:text-amber-400 cursor-pointer min-h-[32px] px-2 py-1 rounded-lg hover:bg-amber-500/10 transition-colors"
+                    >
+                      <span>{lang === 'vi' ? 'Mở sơ đồ quan hệ' : 'Open relationship map'}</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {savedRelationships.length === 0 ? (
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
+                    {lang === 'vi'
+                      ? 'Chưa có mối quan hệ nào. Mở sơ đồ, nối các nhân vật rồi bấm "Thêm vào truyện" để AI dùng làm dữ kiện khi tạo cảnh.'
+                      : 'No relationships yet. Open the map, link characters, then press "Add to story" so the AI uses them as facts.'}
+                  </p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {savedRelationships.map((link) => {
+                      const info = describeRelationship(link, savedBook?.characters || [], lang);
+                      const color = tierColor(link.tier);
+                      const tier = tierLabel(link, lang);
+                      return (
+                        <div
+                          key={link.id}
+                          className={`flex items-start gap-2.5 p-2.5 rounded-xl border ${
+                            isLight ? 'bg-white border-neutral-200' : 'bg-neutral-900 border-neutral-800'
+                          }`}
+                        >
+                          <span className="w-1 self-stretch rounded-full shrink-0" style={{ background: color }} />
+                          <div className="min-w-0 space-y-0.5">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="text-xs font-bold">{info.names}</span>
+                              {tier && (
+                                <span
+                                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-full border"
+                                  style={{ color, borderColor: color }}
+                                >
+                                  {tier}
+                                </span>
+                              )}
+                            </div>
+                            {info.details.length > 0 && (
+                              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
+                                {info.details.join(' · ')}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Bottom Form Actions: Lưu truyện & Xoá truyện */}
             <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-3">

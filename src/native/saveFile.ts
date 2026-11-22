@@ -3,11 +3,11 @@ import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
 export interface SaveResult {
-  /** Human readable location when the file was stored on the device, e.g. "Documents/InkBound/x.docx". */
+  /** Human readable location when the file was stored on the device, e.g. "Documents/Writree/x.docx". */
   location?: string;
 }
 
-const EXPORT_FOLDER = 'InkBound';
+const EXPORT_FOLDER = 'Writree';
 
 function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -40,7 +40,7 @@ function withTimestamp(filename: string): string {
 
 /**
  * Save an exported manuscript.
- * - Android: writes to Documents/InkBound, then opens the share sheet so it can be sent or opened.
+ * - Android: writes to Documents/Writree, then opens the share sheet so it can be sent or opened.
  *   If shared storage is not writable the file goes to the app cache and is still offered for sharing.
  * - Browser (dev): normal download.
  */

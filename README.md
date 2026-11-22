@@ -1,4 +1,4 @@
-# InkBound — Studio viết truyện (Android)
+# Writree — Studio viết truyện (Android)
 
 Ứng dụng Android thuần (Capacitor + React). Không có máy chủ: mọi thứ chạy ngay trên máy,
 truyện lưu trong bộ nhớ của app, các tính năng AI gọi thẳng Gemini bằng khóa API của chính bạn
@@ -7,7 +7,7 @@ truyện lưu trong bộ nhớ của app, các tính năng AI gọi thẳng Gemi
 ## Lấy file APK
 
 **Cách nhanh nhất:** mỗi lần push, GitHub Actions (workflow *Android APK*) tự build và đính kèm
-`InkBound-debug-apk` ở trang của lần chạy đó. Tải về, giải nén, cài `app-debug.apk` lên máy.
+`Writree-debug-apk` ở trang của lần chạy đó. Tải về, giải nén, cài `app-debug.apk` lên máy.
 
 **Tự build trên máy tính** (cần Android Studio hoặc Android SDK + JDK 21):
 
@@ -28,12 +28,13 @@ truyện + danh sách chương, giữa là trang viết/đọc, cột phải là
 ```bash
 npm install
 npm run desktop        # build rồi mở app máy tính
-npm run desktop:dist   # tạo release/InkBound-Setup-x.y.z.exe và InkBound-Portable-x.y.z.exe
+npm run desktop:dist   # tạo release/Writree-Setup-v1.0.CG.exe và Writree-Portable-v1.0.CG.exe
 ```
 
 - Nếu `npm install` không tự tải Electron, chạy thêm `node node_modules/electron/install.js`.
 - Xem giao diện máy tính ngay trong trình duyệt: `npm run dev` rồi mở `http://localhost:5173/?desktop`.
-- Truyện lưu trong dữ liệu của app (`%APPDATA%/InkBound`), không dùng chung với bản Android.
+- Truyện lưu trong dữ liệu của app, không dùng chung với bản Android. Thư mục vẫn là `%APPDATA%/InkBound` (tên cũ của app) để truyện đã viết không bị mất sau khi đổi tên.
+- Phiên bản hiển thị (`v1.0.CG`) đặt trong `src/appInfo.ts`; `version` trong `package.json` phải giữ dạng số `x.y.z` cho công cụ build.
 - File cài đặt chưa được ký số nên Windows SmartScreen sẽ hỏi lại ở lần chạy đầu.
 
 | Đường dẫn | Nội dung |
@@ -63,6 +64,8 @@ bun run android:sync   # build web + chép vào dự án Android sau khi sửa c
 ## Ghi chú
 
 - Bố cục tự co giãn theo điện thoại, máy tính bảng, máy gập, xoay ngang và chia đôi màn hình; chỉnh thêm ở **Cài đặt → Cỡ giao diện** (80–140%).
-- Xuất truyện (TXT/DOCX) lưu vào `Documents/InkBound` rồi mở bảng chia sẻ của Android.
+- Xuất truyện (TXT/DOCX) lưu vào `Documents/Writree` rồi mở bảng chia sẻ của Android.
 - Soạn thảo và đọc hoạt động không cần mạng; chỉ các tính năng AI cần Internet.
 - Khóa API chỉ nằm trên thiết bị và chỉ được gửi tới Google Gemini.
+- **Mối quan hệ**: sơ đồ nối các nhân vật (cấp bậc, mối quan hệ, xưng hô, thông tin thêm). Bấm "Thêm vào truyện" để lưu; AI dùng sơ đồ này làm dữ kiện khi viết tiếp và tạo cảnh, và danh sách hiện trong Thiết lập truyện.
+- Tạo cảnh (viết cảnh và Bước 2) có thể dùng Claude (Sonnet 5.5 / Haiku 5.5) nếu bạn nhập thêm khóa API Claude trong **Cài đặt → API cá nhân**; khóa này chỉ được gửi tới Anthropic.

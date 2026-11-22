@@ -53,9 +53,40 @@ function networkMessage(): string {
     : 'Không có kết nối mạng. Các tính năng AI cần Internet để hoạt động.';
 }
 
+const CLAUDE_MESSAGES: Record<string, { vi: string; en: string }> = {
+  MISSING_CLAUDE_API_KEY: {
+    vi: 'Chưa có khóa API Claude. Mở Cài đặt → API cá nhân, dán khóa Claude rồi bấm Lưu.',
+    en: 'No Claude API key yet. Open Settings → Personal API Key, paste your Claude key and save it.',
+  },
+  CLAUDE_INVALID_KEY: {
+    vi: 'Khóa API Claude không hợp lệ. Hãy kiểm tra lại khóa trong Cài đặt.',
+    en: 'The Claude API key is not valid. Check it in Settings.',
+  },
+  CLAUDE_NO_ACCESS: {
+    vi: 'Khóa API Claude này không có quyền dùng model đã chọn.',
+    en: 'This Claude API key is not allowed to use the selected model.',
+  },
+  CLAUDE_RATE_LIMIT: {
+    vi: 'Claude đang giới hạn tốc độ hoặc tài khoản hết hạn mức. Hãy thử lại sau ít phút.',
+    en: 'Claude is rate limiting this key or the account is out of quota. Try again in a few minutes.',
+  },
+  CLAUDE_CONNECTION: {
+    vi: 'Không kết nối được tới Claude. Hãy kiểm tra mạng rồi thử lại.',
+    en: 'Could not reach Claude. Check your connection and try again.',
+  },
+  CLAUDE_REFUSED: {
+    vi: 'Claude từ chối yêu cầu này. Hãy thử viết lại yêu cầu hoặc chọn model khác.',
+    en: 'Claude declined this request. Try rewording it or pick another model.',
+  },
+};
+
 function toResponse(status: number, payload: any): Response {
   if (payload && typeof payload === 'object' && typeof payload.error === 'string') {
-    if (payload.error === 'MISSING_API_KEY') {
+    const claudeMessage = CLAUDE_MESSAGES[payload.error];
+    if (claudeMessage) {
+      if (payload.error === 'MISSING_CLAUDE_API_KEY') status = 401;
+      payload = { ...payload, error: currentLang() === 'en' ? claudeMessage.en : claudeMessage.vi };
+    } else if (payload.error === 'MISSING_API_KEY') {
       status = 401;
       payload = { ...payload, error: missingKeyMessage() };
     } else if (payload.error === 'EMPTY_MODEL_RESPONSE') {

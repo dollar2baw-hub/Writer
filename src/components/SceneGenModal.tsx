@@ -25,8 +25,15 @@ import {
 import { getTranslation } from '../i18n/translations';
 import { apiFetch } from '../utils/apiKey';
 import { useBackHandler } from '../native/backButton';
-import { AiModelId, DEFAULT_MODEL, getModelInfo, resolveModel } from '../ai/models';
+import {
+  DEFAULT_MODEL,
+  STEP2_MODELS,
+  Step2ModelId,
+  getModelInfo,
+  resolveStep2Model,
+} from '../ai/models';
 import { ModelPicker } from './ModelPicker';
+import { buildRelationshipsContext } from '../utils/relationships';
 
 interface SceneGenModalProps {
   isOpen: boolean;
@@ -59,11 +66,11 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   const [customInfoList, setCustomInfoList] = React.useState<string[]>(['']);
   const [selectedCharNames, setSelectedCharNames] = React.useState<string[]>([]);
   const [variationsCount, setVariationsCount] = React.useState<number>(3); // 1 to 5 variations
-  const [selectedModel, setSelectedModel] = React.useState<AiModelId>(DEFAULT_MODEL);
+  const [selectedModel, setSelectedModel] = React.useState<Step2ModelId>(DEFAULT_MODEL);
 
   // Step 2: a second model re-reads the drafted scene, then upgrades / edits / extends it
   const [isStep2Open, setIsStep2Open] = React.useState(false);
-  const [step2Model, setStep2Model] = React.useState<AiModelId>(DEFAULT_MODEL);
+  const [step2Model, setStep2Model] = React.useState<Step2ModelId>(DEFAULT_MODEL);
   const [step2Prompt, setStep2Prompt] = React.useState('');
   const [isRefining, setIsRefining] = React.useState(false);
   const [step2Error, setStep2Error] = React.useState<string | null>(null);
@@ -106,10 +113,10 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
           setActiveVariationIndex(parsed.activeVariationIndex);
         }
         if (parsed.selectedModel) {
-          setSelectedModel(resolveModel(parsed.selectedModel));
+          setSelectedModel(resolveStep2Model(parsed.selectedModel));
         }
         if (parsed.step2Model) {
-          setStep2Model(resolveModel(parsed.step2Model));
+          setStep2Model(resolveStep2Model(parsed.step2Model));
         }
         if (typeof parsed.step2Prompt === 'string') {
           setStep2Prompt(parsed.step2Prompt);
@@ -246,6 +253,7 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
     storySynopsis: currentBook.synopsis,
     storyNotes: currentBook.notes,
     storyCustomNotes: currentBook.customNotes,
+    relationshipsContext: buildRelationshipsContext(currentBook.relationshipMap, currentBook.characters || []),
     chapterTitle: activeChapter?.title,
     chapterSummary: activeChapter?.summary,
     chapterNotes: activeChapter?.notes || activeChapter?.chapterAdjust?.chapterNotes,
@@ -644,7 +652,13 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                 {getModelInfo(selectedModel).short}
               </span>
             </div>
-            <ModelPicker value={selectedModel} onChange={setSelectedModel} lang={lang} isLight={isLight} />
+            <ModelPicker
+              value={selectedModel}
+              onChange={setSelectedModel}
+              models={STEP2_MODELS}
+              lang={lang}
+              isLight={isLight}
+            />
           </div>
 
           {/* Số lượng phương án (1 - 5) */}
@@ -833,6 +847,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                     <ModelPicker
                       value={step2Model}
                       onChange={setStep2Model}
+                      models={STEP2_MODELS}
                       lang={lang}
                       isLight={isLight}
                       disabled={isRefining}

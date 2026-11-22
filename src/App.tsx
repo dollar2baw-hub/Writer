@@ -34,6 +34,9 @@ import { syncSystemBars } from './native/systemBars';
 import { applyUiScale, loadUiScale, saveUiScale } from './utils/uiScale';
 import { isDesktop } from './desktop/env';
 import { DesktopShell } from './desktop/DesktopShell';
+import { RelationshipMapModal } from './components/RelationshipMapModal';
+import { buildRelationshipsContext } from './utils/relationships';
+import type { RelationshipMap } from './types/story';
 
 const STORAGE_KEY = 'inkbound_studio_books_v4';
 const ACTIVE_BOOK_KEY = 'inkbound_studio_active_book_v4';
@@ -197,6 +200,22 @@ export default function App() {
   const [targetSetupBook, setTargetSetupBook] = React.useState<BookProject | null>(null);
   const [isSceneGenOpen, setIsSceneGenOpen] = React.useState(false);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = React.useState(false);
+  /** Id of the story whose relationship map is open, or null. */
+  const [relationshipsBookId, setRelationshipsBookId] = React.useState<string | null>(null);
+  const relationshipsBook = relationshipsBookId ? books.find((b) => b.id === relationshipsBookId) : undefined;
+
+  // "Add to story" in the relationship map
+  const handleSaveRelationshipMap = (map: RelationshipMap) => {
+    if (!relationshipsBookId) return;
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === relationshipsBookId
+          ? { ...b, relationshipMap: map, updatedAt: new Date().toISOString().split('T')[0] }
+          : b
+      )
+    );
+    showToast(lang === 'vi' ? 'Đã thêm mối quan hệ vào truyện' : 'Relationships added to the story');
+  };
 
   // Android back leaves fullscreen first (sheets and the drawer register themselves)
   useBackHandler(isFullscreen, () => setIsFullscreen(false));
@@ -438,6 +457,7 @@ export default function App() {
           storySynopsis: currentBook.synopsis,
           storyNotes: currentBook.notes,
           storyCustomNotes: currentBook.customNotes,
+          relationshipsContext: buildRelationshipsContext(currentBook.relationshipMap, currentBook.characters || []),
         }),
       });
 
@@ -610,8 +630,14 @@ export default function App() {
           isFullscreen={isFullscreen}
           isGeneratingAi={isGeneratingAi}
           isModalOpen={
-            isSettingsOpen || isChaptersModalOpen || isStorySetupOpen || isSceneGenOpen || isDownloadModalOpen
+            isSettingsOpen ||
+            isChaptersModalOpen ||
+            isStorySetupOpen ||
+            isSceneGenOpen ||
+            isDownloadModalOpen ||
+            !!relationshipsBook
           }
+          onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
           onChangeMode={setActiveMode}
           onToggleTheme={() => handleChangeThemeMode(isLight ? 'dark' : 'light')}
           onToggleFullscreen={() => setIsFullscreen((on) => !on)}
@@ -675,7 +701,7 @@ export default function App() {
               <BookOpen className="w-8 h-8" />
             </div>
             <h2 className="text-2xl font-serif font-bold mb-2">
-              {lang === 'vi' ? 'Chào mừng đến với Studio Viết Truyện' : 'Welcome to InkBound Studio'}
+              {lang === 'vi' ? 'Chào mừng đến với Studio Viết Truyện' : 'Welcome to Writree Studio'}
             </h2>
             <p className="text-xs @min-[640px]:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mb-6 leading-relaxed">
               {lang === 'vi'
@@ -743,9 +769,23 @@ export default function App() {
         onSave={handleSaveStory}
         onDelete={handleDeleteStory}
         onClose={() => setIsStorySetupOpen(false)}
+        savedBook={targetSetupBook ? books.find((b) => b.id === targetSetupBook.id) : undefined}
+        onOpenRelationships={() => targetSetupBook && setRelationshipsBookId(targetSetupBook.id)}
         lang={lang}
         themeMode={themeMode}
       />
+
+      {/* 3b. MỐI QUAN HỆ: sơ đồ nối các nhân vật, dùng làm dữ kiện cho AI */}
+      {relationshipsBook && (
+        <RelationshipMapModal
+          isOpen
+          onClose={() => setRelationshipsBookId(null)}
+          book={relationshipsBook}
+          onSave={handleSaveRelationshipMap}
+          lang={lang}
+          themeMode={themeMode}
+        />
+      )}
 
       {/* 4. SCENE GEN: Bỏ chọn act, thêm ô 'thông tin khác' có thể tạo nhiều */}
       {currentBook && (

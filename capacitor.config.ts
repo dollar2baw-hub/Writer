@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.inkbound.studio',
-  appName: 'InkBound',
+  appName: 'Writree',
   webDir: 'dist',
   backgroundColor: '#0a0a0a',
   android: {

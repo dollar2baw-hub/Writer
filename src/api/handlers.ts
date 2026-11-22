@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { app, type ApiRequest } from './router';
-import { resolveModel } from '../ai/models';
+import { isClaudeModel, resolveModel } from '../ai/models';
+import { generateWithClaude, verifyClaudeKey } from './claude';
 
 /**
  * On-device API layer.
@@ -76,6 +77,17 @@ app.post('/api/verify-api-key', async (req, res) => {
   } catch (error: any) {
     console.error('Error verifying API key:', error);
     res.status(400).json({ success: false, error: error.message || 'Invalid Gemini API key or connection error' });
+  }
+});
+
+// 0b. Verify / Test Claude API Key (used by step 2 of Scene Gen)
+app.post('/api/verify-claude-key', async (req, res) => {
+  try {
+    await verifyClaudeKey(req.headers['x-claude-api-key'] || '');
+    res.json({ success: true });
+  } catch (error: any) {
+    console.error('Error verifying Claude API key:', error);
+    res.status(400).json({ success: false, error: error.message || 'Invalid Claude API key or connection error' });
   }
 });
 
@@ -250,6 +262,8 @@ function buildContinuityAndMemoryBlock(data: {
   priorContext?: string;
   storyNotes?: string;
   storyCustomNotes?: string[];
+  /** Relationship map already rendered as a prompt block (see utils/relationships.ts). */
+  relationshipsContext?: string;
 }): string {
   const {
     storyTitle,
@@ -275,7 +289,11 @@ function buildContinuityAndMemoryBlock(data: {
     priorContext,
     storyNotes,
     storyCustomNotes,
+    relationshipsContext,
   } = data;
+
+  const relationshipsBlock =
+    typeof relationshipsContext === 'string' && relationshipsContext.trim() ? `${relationshipsContext.trim()}\n\n` : '';
 
   const styleTrainingBlock = buildStyleTrainingContext(styleTraining);
   const fileBible = buildUploadedBibleContext(uploadedContext, uploadedFileName, fileLibrary);
@@ -383,7 +401,7 @@ ${allCharacters.map((c: any) => {
     ? `PREVIOUS STORY CONTEXT / RECENT MANUSCRIPT EXCERPT:\n"""\n${priorContext.trim()}\n"""\n\n`
     : '';
 
-  return `${styleTrainingBlock}${storyMetaContext}${fileBible}${continuityAuditDirective}${chaptersTimelineBlock}${chapterHeaderContext}${chapterSummaryContext}${chapterPovContext}${characterContext}${chapterLoreContext}${notableContext}${chapterNotesContext}${chapterGoalContext}${ongoingEventContext}${adjustmentTagsContext}${priorContextBlock}`;
+  return `${styleTrainingBlock}${storyMetaContext}${fileBible}${continuityAuditDirective}${chaptersTimelineBlock}${chapterHeaderContext}${chapterSummaryContext}${chapterPovContext}${characterContext}${relationshipsBlock}${chapterLoreContext}${notableContext}${chapterNotesContext}${chapterGoalContext}${ongoingEventContext}${adjustmentTagsContext}${priorContextBlock}`;
 }
 
 // Helper to analyze word count directives and creative expansion constraints
@@ -458,7 +476,6 @@ const deepComprehensionDirective = `[BỘ NÃO NHẬN BIẾT & ĐỌC HIỂU NÂ
 // 1. Generate / Continue Prose
 app.post('/api/generate-prose', async (req, res) => {
   try {
-    const ai = getAiClient(req);
     const {
       model = 'gemini-3.8-flash',
       prompt,
@@ -486,12 +503,12 @@ app.post('/api/generate-prose', async (req, res) => {
       storyTitle,
       storyNotes,
       storyCustomNotes,
+      relationshipsContext,
       styleTraining,
       chaptersContinuity,
       variationsCount = 1,
     } = req.body;
 
-    const targetModel = resolveModel(model);
     const systemInstruction = buildSystemInstruction(maturityRating, style, genre, styleTraining);
 
     // Merge active characters with any chapter-scoped new characters
@@ -515,6 +532,7 @@ app.post('/api/generate-prose', async (req, res) => {
       storySynopsis,
       storyNotes,
       storyCustomNotes,
+      relationshipsContext,
       genre,
       pov: povCharacter || pov,
       chaptersContinuity,
@@ -587,18 +605,30 @@ Task: Elevate the dialogue exchange in the scene above. Inject charged subtext, 
       userPrompt = `${contextBlock}${maturityBlock}${wordDirectives.directiveText}\n\n${prompt}`;
     }
 
-    const response = await ai.models.generateContent({
-      model: targetModel,
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature: 0.9,
-        maxOutputTokens: 24000,
-        safetySettings: defaultSafetySettings,
-      },
-    });
-
-    const rawText = response.text || '';
+    let rawText: string;
+    if (isClaudeModel(model)) {
+      rawText = await generateWithClaude({
+        apiKey: req.headers['x-claude-api-key'] || '',
+        model,
+        system: systemInstruction,
+        prompt: userPrompt,
+      });
+    } else {
+      const response = await getAiClient(req).models.generateContent({
+        model: resolveModel(model),
+        contents: userPrompt,
+        config: {
+          systemInstruction,
+          temperature: 0.9,
+          maxOutputTokens: 24000,
+          safetySettings: defaultSafetySettings,
+        },
+      });
+      rawText = response.text || '';
+    }
+    if (!rawText.trim()) {
+      return res.status(502).json({ error: 'EMPTY_MODEL_RESPONSE' });
+    }
     let scenes: string[] = [];
 
     if (/=== SCENE_VARIATION_\d+ ===/i.test(rawText)) {
@@ -629,7 +659,6 @@ Task: Elevate the dialogue exchange in the scene above. Inject charged subtext, 
 // 1b. Scene Gen step 2: a second model reads the drafted scene, then upgrades / edits / extends it
 app.post('/api/refine-scene', async (req, res) => {
   try {
-    const ai = getAiClient(req);
     const {
       model,
       sceneText,
@@ -651,6 +680,7 @@ app.post('/api/refine-scene', async (req, res) => {
       storyTitle,
       storyNotes,
       storyCustomNotes,
+      relationshipsContext,
       chaptersContinuity,
     } = req.body;
 
@@ -667,6 +697,7 @@ app.post('/api/refine-scene', async (req, res) => {
       storySynopsis,
       storyNotes,
       storyCustomNotes,
+      relationshipsContext,
       genre,
       pov,
       chaptersContinuity,
@@ -706,18 +737,28 @@ RULES:
 - Target Maturity Rating: ${maturityRating}. Point of view: ${pov}.
 - Output finished prose only: no preamble, no notes, no headings like "Revised version", no commentary about what you changed.`;
 
-    const response = await ai.models.generateContent({
-      model: resolveModel(model),
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature: 0.85,
-        maxOutputTokens: 24000,
-        safetySettings: defaultSafetySettings,
-      },
-    });
+    let text: string;
+    if (isClaudeModel(model)) {
+      text = await generateWithClaude({
+        apiKey: req.headers['x-claude-api-key'] || '',
+        model,
+        system: systemInstruction,
+        prompt: userPrompt,
+      });
+    } else {
+      const response = await getAiClient(req).models.generateContent({
+        model: resolveModel(model),
+        contents: userPrompt,
+        config: {
+          systemInstruction,
+          temperature: 0.85,
+          maxOutputTokens: 24000,
+          safetySettings: defaultSafetySettings,
+        },
+      });
+      text = (response.text || '').trim();
+    }
 
-    const text = (response.text || '').trim();
     if (!text) {
       return res.status(502).json({ error: 'EMPTY_MODEL_RESPONSE' });
     }

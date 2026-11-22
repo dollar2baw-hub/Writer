@@ -1,5 +1,5 @@
 /**
- * InkBound desktop shell (Electron).
+ * Writree desktop shell (Electron).
  *
  * The app itself is the same serverless web build the Android version uses: everything lives
  * in `dist/`, stories are kept in the window's own storage, and AI calls go straight from the
@@ -15,6 +15,10 @@ const APP_ORIGIN = 'app://inkbound';
 /** Set to a Vite dev-server URL (e.g. http://localhost:5173) for live reload while developing. */
 const DEV_URL = process.env.INKBOUND_DEV_URL || '';
 const TITLEBAR_HEIGHT = 44;
+
+// The app used to be called InkBound. Its data folder (and the app://inkbound origin above) keep
+// the old name on purpose: both decide where saved stories live, so renaming them would hide them.
+app.setPath('userData', path.join(app.getPath('appData'), 'InkBound'));
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -40,7 +44,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 620,
     show: false,
-    title: 'InkBound',
+    title: 'Writree',
     backgroundColor: '#12161d',
     icon: path.join(__dirname, '..', 'assets', 'icon-only.png'),
     // The page draws its own toolbar; Windows keeps its native minimise/maximise/close on top of it.

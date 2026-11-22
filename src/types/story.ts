@@ -117,7 +117,38 @@ export interface StyleTrainingData {
   lastUpdated?: string;
 }
 
-export type StoryFileType = 'word' | 'pdf' | 'text' | 'image' | 'other';
+/** How close two characters are; each tier has its own line colour and relation presets. */
+export type RelationshipTier = 'family' | 'relative' | 'friend' | 'other';
+
+/** A character placed on the relationship map (x / y are the centre of its card). */
+export interface RelationshipNode {
+  characterId: string;
+  x: number;
+  y: number;
+}
+
+/** One line on the relationship map, joining two characters. */
+export interface CharacterRelationship {
+  id: string;
+  fromId: string;
+  toId: string;
+  tier?: RelationshipTier;
+  /** Name of the tier when `tier` is 'other'. */
+  customTier?: string;
+  /** e.g. "Mẹ – Con": the part before the dash is `fromId`'s role, the part after is `toId`'s. */
+  relation?: string;
+  /** What `fromId` calls `toId`, and the other way round. */
+  fromCallsTo?: string;
+  toCallsFrom?: string;
+  notes?: string[];
+}
+
+export interface RelationshipMap {
+  nodes: RelationshipNode[];
+  links: CharacterRelationship[];
+}
+
+export type StoryFileType ='word' | 'pdf' | 'text' | 'image' | 'other';
 
 export interface StoryFile {
   id: string;
@@ -151,6 +182,8 @@ export interface BookProject {
   fileLibrary?: StoryFile[];
   chapters: Chapter[];
   characters: Character[];
+  /** Relationship map the author added to the story; the AI treats it as canon. */
+  relationshipMap?: RelationshipMap;
   lorebook: LoreItem[];
   outlineBeats: Beat[];
   customAiTags?: AiCustomTag[];
