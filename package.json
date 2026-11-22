@@ -3,16 +3,52 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "description": "InkBound - studio viết truyện",
+  "author": "InkBound",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
+    "desktop": "vite build && electron .",
+    "desktop:dev": "electron .",
+    "desktop:pack": "vite build && electron-builder --win dir",
+    "desktop:dist": "vite build && electron-builder --win",
     "android:sync": "vite build && cap sync android",
     "android:open": "cap open android",
     "android:apk": "vite build && cap sync android && cd android && ./gradlew assembleDebug",
     "android:release": "vite build && cap sync android && cd android && ./gradlew assembleRelease bundleRelease"
+  },
+  "build": {
+    "appId": "com.inkbound.studio",
+    "productName": "InkBound",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/icon-only.png",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon-only.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "InkBound-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "InkBound-Portable-${version}.exe"
+    }
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
@@ -22,8 +58,10 @@
     "@capacitor/share": "^8.0.3",
     "@fontsource-variable/crimson-pro": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/literata": "^5.3.0",
     "@fontsource-variable/lora": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
@@ -43,7 +81,9 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
   }

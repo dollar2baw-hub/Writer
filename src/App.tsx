@@ -32,6 +32,8 @@ import { apiFetch } from './utils/apiKey';
 import { initBackButton, useBackHandler } from './native/backButton';
 import { syncSystemBars } from './native/systemBars';
 import { applyUiScale, loadUiScale, saveUiScale } from './utils/uiScale';
+import { isDesktop } from './desktop/env';
+import { DesktopShell } from './desktop/DesktopShell';
 
 const STORAGE_KEY = 'inkbound_studio_books_v4';
 const ACTIVE_BOOK_KEY = 'inkbound_studio_active_book_v4';
@@ -512,9 +514,64 @@ export default function App() {
     }
   };
 
+  const selectBook = (bookId: string) => {
+    if (bookId === currentBookId) return;
+    setCurrentBookId(bookId);
+    const selected = books.find((b) => b.id === bookId);
+    if (selected?.chapters?.[0]) {
+      setActiveChapterId(selected.chapters[0].id);
+    }
+  };
+
+  const openCreateStory = () => {
+    setIsNewStoryMode(true);
+    setTargetSetupBook(null);
+    setIsStorySetupOpen(true);
+  };
+
+  const openStorySetup = (book: BookProject) => {
+    setIsNewStoryMode(false);
+    setTargetSetupBook(book);
+    setIsStorySetupOpen(true);
+  };
+
+  // The page itself, shared by the phone layout and the desktop shell.
+  const pageView =
+    activeMode === 'write' ? (
+      // CHẾ ĐỘ VIẾT (Màn hình làm việc chính của app)
+      <EditorView
+        chapter={activeChapter}
+        onUpdateContent={handleUpdateChapterContent}
+        onUpdateTitle={handleUpdateChapterTitle}
+        onSave={() => showToast(lang === 'vi' ? 'Đã lưu bản thảo thành công!' : 'Manuscript saved successfully!')}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
+        onOpenSceneGen={() => setIsSceneGenOpen(true)}
+        onTriggerAiContinue={handleTriggerAiContinue}
+        isGeneratingAi={isGeneratingAi}
+        lang={lang}
+        themeMode={themeMode}
+      />
+    ) : (
+      // CHẾ ĐỘ ĐỌC (Chỉ đọc nội dung, không thể chỉnh sửa, tránh vô tình gây lỗi)
+      <ReadingView
+        chapter={activeChapter}
+        onSwitchToWriteMode={() => setActiveMode('write')}
+        onPreviousChapter={handleGoToPrevChapter}
+        onNextChapter={handleGoToNextChapter}
+        hasPreviousChapter={hasPrevChapter}
+        hasNextChapter={hasNextChapter}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
+        onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
+        lang={lang}
+        themeMode={themeMode}
+      />
+    );
+
   return (
     <div
-      className={`app-shell ${isFullscreen ? 'is-fullscreen' : ''} flex flex-col overflow-hidden font-sans transition-colors ${
+      className={`app-shell${isFullscreen ? 'is-fullscreen' : ''} flex flex-col overflow-hidden font-sans transition-colors ${
         isLight ? 'bg-neutral-100 text-neutral-900' : 'bg-neutral-950 text-neutral-100'
       }`}
     >
@@ -541,6 +598,40 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      {isDesktop ? (
+        // Desktop app: three columns (library + chapters / page / assistant)
+        <DesktopShell
+          lang={lang}
+          themeMode={themeMode}
+          books={books}
+          currentBook={currentBook}
+          activeChapter={activeChapter}
+          activeMode={activeMode}
+          isFullscreen={isFullscreen}
+          isGeneratingAi={isGeneratingAi}
+          isModalOpen={
+            isSettingsOpen || isChaptersModalOpen || isStorySetupOpen || isSceneGenOpen || isDownloadModalOpen
+          }
+          onChangeMode={setActiveMode}
+          onToggleTheme={() => handleChangeThemeMode(isLight ? 'dark' : 'light')}
+          onToggleFullscreen={() => setIsFullscreen((on) => !on)}
+          onSelectBook={selectBook}
+          onCreateStory={openCreateStory}
+          onEditStory={openStorySetup}
+          onSelectChapter={setActiveChapterId}
+          onCreateChapter={handleCreateNextChapter}
+          onRenameChapter={handleRenameChapter}
+          onDeleteChapter={handleDeleteChapter}
+          onChangeRating={handleChangeMaturityRating}
+          onAiContinue={handleTriggerAiContinue}
+          onOpenSceneGen={() => setIsSceneGenOpen(true)}
+          onOpenDownload={() => setIsDownloadModalOpen(true)}
+          onOpenSettings={() => setIsSettingsOpen(true)}
+        >
+          {pageView}
+        </DesktopShell>
+      ) : (
+        <>
       {/* TOPBAR (Thanh trên cùng, có thể ẩn hiện dạng trượt) */}
       {!isFullscreen && (
         <Topbar
@@ -567,23 +658,9 @@ export default function App() {
         onClose={() => setIsSidebarOpen(false)}
         books={books}
         currentBookId={currentBookId}
-        onSelectBook={(bookId) => {
-          setCurrentBookId(bookId);
-          const selected = books.find((b) => b.id === bookId);
-          if (selected?.chapters?.[0]) {
-            setActiveChapterId(selected.chapters[0].id);
-          }
-        }}
-        onOpenCreateStory={() => {
-          setIsNewStoryMode(true);
-          setTargetSetupBook(null);
-          setIsStorySetupOpen(true);
-        }}
-        onOpenStorySetup={(book) => {
-          setIsNewStoryMode(false);
-          setTargetSetupBook(book);
-          setIsStorySetupOpen(true);
-        }}
+        onSelectBook={selectBook}
+        onOpenCreateStory={openCreateStory}
+        onOpenStorySetup={openStorySetup}
         onOpenSettings={() => setIsSettingsOpen(true)}
         lang={lang}
         themeMode={themeMode}
@@ -618,38 +695,12 @@ export default function App() {
               <span>{lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story'}</span>
             </button>
           </div>
-        ) : activeMode === 'write' ? (
-          // CHẾ ĐỘ VIẾT (Màn hình làm việc chính của app)
-          <EditorView
-            chapter={activeChapter}
-            onUpdateContent={handleUpdateChapterContent}
-            onUpdateTitle={handleUpdateChapterTitle}
-            onSave={() => showToast(lang === 'vi' ? 'Đã lưu bản thảo thành công!' : 'Manuscript saved successfully!')}
-            isFullscreen={isFullscreen}
-            onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
-            onOpenSceneGen={() => setIsSceneGenOpen(true)}
-            onTriggerAiContinue={handleTriggerAiContinue}
-            isGeneratingAi={isGeneratingAi}
-            lang={lang}
-            themeMode={themeMode}
-          />
         ) : (
-          // CHẾ ĐỘ ĐỌC (Chỉ đọc nội dung, không thể chỉnh sửa, tránh vô tình gây lỗi)
-          <ReadingView
-            chapter={activeChapter}
-            onSwitchToWriteMode={() => setActiveMode('write')}
-            onPreviousChapter={handleGoToPrevChapter}
-            onNextChapter={handleGoToNextChapter}
-            hasPreviousChapter={hasPrevChapter}
-            hasNextChapter={hasNextChapter}
-            isFullscreen={isFullscreen}
-            onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
-            onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
-            lang={lang}
-            themeMode={themeMode}
-          />
+          pageView
         )}
       </main>
+        </>
+      )}
 
       {/* MODALS */}
 

@@ -20,6 +20,27 @@ bun run android:open       # hoặc mở dự án trong Android Studio rồi b�
 Bản phát hành lên Google Play cần ký bằng keystore riêng của bạn
 (Android Studio → Build → Generate Signed App Bundle / APK).
 
+## App máy tính (Windows)
+
+Cùng mã nguồn, bọc bằng Electron, với giao diện riêng cho màn hình lớn: cột trái là thư viện
+truyện + danh sách chương, giữa là trang viết/đọc, cột phải là trợ lý AI.
+
+```bash
+npm install
+npm run desktop        # build rồi mở app máy tính
+npm run desktop:dist   # tạo release/InkBound-Setup-x.y.z.exe và InkBound-Portable-x.y.z.exe
+```
+
+- Nếu `npm install` không tự tải Electron, chạy thêm `node node_modules/electron/install.js`.
+- Xem giao diện máy tính ngay trong trình duyệt: `npm run dev` rồi mở `http://localhost:5173/?desktop`.
+- Truyện lưu trong dữ liệu của app (`%APPDATA%/InkBound`), không dùng chung với bản Android.
+- File cài đặt chưa được ký số nên Windows SmartScreen sẽ hỏi lại ở lần chạy đầu.
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `electron/` | Vỏ máy tính: mở cửa sổ, phục vụ `dist/` qua `app://inkbound` |
+| `src/desktop/` | Khung 3 cột (`DesktopShell.tsx`) và bộ màu/font riêng cho máy tính (`desktop.css`) |
+
 ## Phát triển
 
 ```bash
