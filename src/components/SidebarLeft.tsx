@@ -9,8 +9,13 @@ import {
   ShieldAlert,
   Shield,
   Sparkles,
-  Edit3
+  Edit3,
+  Clapperboard,
+  Network,
+  SlidersHorizontal,
+  Download
 } from 'lucide-react';
+import { APP_NAME, APP_VERSION } from '../appInfo';
 import { BookProject, AppLanguage, AppThemeMode, MaturityRating } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { useBackHandler } from '../native/backButton';
@@ -24,6 +29,9 @@ interface SidebarLeftProps {
   onOpenCreateStory: () => void;
   onOpenStorySetup: (book: BookProject) => void;
   onOpenSettings: () => void;
+  onOpenSceneGen: () => void;
+  onOpenRelationships: () => void;
+  onOpenDownload: () => void;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -37,11 +45,15 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
   onOpenCreateStory,
   onOpenStorySetup,
   onOpenSettings,
+  onOpenSceneGen,
+  onOpenRelationships,
+  onOpenDownload,
   lang,
   themeMode,
 }) => {
   const t = getTranslation(lang);
   const isLight = themeMode === 'light';
+  const currentBook = books.find((b) => b.id === currentBookId);
   useBackHandler(isOpen, onClose);
 
   const getMaturityBadgeStyle = (rating: MaturityRating) => {
@@ -101,11 +113,10 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white font-bold font-serif shadow-sm">
-              I
+              W
             </div>
-            <span className="font-serif font-bold text-sm tracking-wider">
-              {lang === 'vi' ? 'Studio Viết Truyện' : 'Writree Studio'}
-            </span>
+            <span className="font-serif font-bold text-sm tracking-wider">{APP_NAME}</span>
+            <span className="text-[10px] font-semibold text-neutral-400">{APP_VERSION}</span>
           </div>
           <button
             onClick={onClose}
@@ -150,6 +161,48 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
             <span>{lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story'}</span>
           </button>
         </div>
+
+        {/* 2b. CÔNG CỤ CỦA TRUYỆN ĐANG MỞ: mọi tính năng trong tầm một lần chạm */}
+        {currentBook && (
+          <div className="p-3 border-b border-neutral-200 dark:border-neutral-800/80 shrink-0 space-y-2">
+            <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 truncate">
+              {lang === 'vi' ? 'Truyện đang mở' : 'Current story'} · {currentBook.title}
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { icon: Clapperboard, label: lang === 'vi' ? 'Tạo cảnh AI' : 'Scene Gen', action: onOpenSceneGen, badge: 0 },
+                {
+                  icon: Network,
+                  label: lang === 'vi' ? 'Mối quan hệ' : 'Relationships',
+                  action: onOpenRelationships,
+                  badge: currentBook.relationshipMap?.links?.length || 0,
+                },
+                { icon: SlidersHorizontal, label: lang === 'vi' ? 'Thiết lập' : 'Setup', action: () => onOpenStorySetup(currentBook), badge: 0 },
+                { icon: Download, label: lang === 'vi' ? 'Xuất truyện' : 'Export', action: onOpenDownload, badge: 0 },
+              ].map(({ icon: Icon, label, action, badge }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    action();
+                    onClose();
+                  }}
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer min-h-[48px] active:scale-98 ${
+                    isLight
+                      ? 'bg-white hover:bg-neutral-100 border-neutral-300 text-neutral-800 shadow-xs'
+                      : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 text-neutral-200'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span className="min-w-0 flex-1 leading-tight">{label}</span>
+                  {!!badge && (
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500">{badge}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 3. TRUYỆN ĐÃ TẠO - NẰM DƯỚI NÚT TẠO TRUYỆN MỚI */}
         <div className="flex-1 overflow-y-auto p-3 space-y-3">

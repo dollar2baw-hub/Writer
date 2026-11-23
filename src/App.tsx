@@ -688,6 +688,9 @@ export default function App() {
         onOpenCreateStory={openCreateStory}
         onOpenStorySetup={openStorySetup}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenSceneGen={() => setIsSceneGenOpen(true)}
+        onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
+        onOpenDownload={() => setIsDownloadModalOpen(true)}
         lang={lang}
         themeMode={themeMode}
       />
@@ -701,7 +704,7 @@ export default function App() {
               <BookOpen className="w-8 h-8" />
             </div>
             <h2 className="text-2xl font-serif font-bold mb-2">
-              {lang === 'vi' ? 'Chào mừng đến với Studio Viết Truyện' : 'Welcome to Writree Studio'}
+              {lang === 'vi' ? 'Chào mừng đến với Writree' : 'Welcome to Writree'}
             </h2>
             <p className="text-xs @min-[640px]:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mb-6 leading-relaxed">
               {lang === 'vi'

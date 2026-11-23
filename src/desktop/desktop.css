@@ -1,11 +1,11 @@
 /*
  * Desktop look: "paper, ink & jade".
  *
- * Everything here is scoped to `html.desktop`, which is only set inside the desktop app, so the
- * Android build keeps its own appearance. Two layers:
- *   1. Tailwind's colour / font / radius tokens are re-pointed, which re-skins every existing
- *      screen and dialog without touching their markup.
- *   2. `.dk-*` classes style the three-column desktop shell itself.
+ * Two layers:
+ *   1. Tailwind's colour / font tokens are re-pointed under `html.writree` (set on every
+ *      platform), which re-skins every existing screen and dialog without touching their markup.
+ *   2. `html.desktop` (set only inside the desktop app) adds crisper corners, and the `.dk-*`
+ *      classes style the three-column desktop shell itself.
  */
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/500.css";
@@ -16,15 +16,18 @@
 
 /* ---------- 1. Tokens ---------- */
 
+/* Crisper corners than the phone UI (touch screens keep the rounder, larger shapes). */
 html.desktop {
-  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-  --font-serif: 'Literata Variable', 'Crimson Pro Variable', Georgia, serif;
-
-  /* Crisper corners than the phone UI. */
   --radius-lg: 0.3125rem;
   --radius-xl: 0.4375rem;
   --radius-2xl: 0.5625rem;
   --radius-3xl: 0.75rem;
+}
+
+/* The Writree palette and fonts are shared by the desktop app and the Android app. */
+html.writree {
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Literata Variable', 'Crimson Pro Variable', Georgia, serif;
 
   /* Low end of the grey scale is warm paper, high end is blue-black ink. */
   --color-white: #fffdf8;
@@ -49,7 +52,9 @@ html.desktop {
   --color-amber-500: #2bb39b;
   --color-amber-600: #0f8a76;
   --color-amber-700: #0b6e5e;
+}
 
+html.desktop {
   /* Shell tokens (dark is the default theme). */
   --dk-chrome: #0f1319;
   --dk-panel: #141922;
@@ -90,12 +95,13 @@ html.desktop.light body {
 }
 
 /* The phone UI's amber-to-rose gradient buttons become flat jade. */
-html.desktop .from-amber-500.to-rose-600 {
+html.writree .from-amber-500.to-rose-600,
+html.writree .from-amber-500.to-rose-600:hover {
   background-image: none;
-  background-color: var(--dk-accent-strong);
+  background-color: var(--color-amber-600);
   box-shadow: none;
 }
-html.desktop .from-amber-500.to-rose-600:hover:not(:disabled) {
+html.writree .from-amber-500.to-rose-600:hover:not(:disabled) {
   filter: brightness(1.12);
 }
 
@@ -104,8 +110,8 @@ html.desktop .float-safe-tr {
   top: calc(var(--dk-toolbar-h) + 0.5rem);
 }
 
-html.desktop ::selection {
-  background: var(--dk-accent-soft);
+html.writree ::selection {
+  background: rgba(63, 196, 171, 0.25);
 }
 
 /* ---------- 2. Shell ---------- */

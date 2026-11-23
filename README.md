@@ -12,9 +12,9 @@ truyện lưu trong bộ nhớ của app, các tính năng AI gọi thẳng Gemi
 **Tự build trên máy tính** (cần Android Studio hoặc Android SDK + JDK 21):
 
 ```bash
-bun install
-bun run android:apk        # → android/app/build/outputs/apk/debug/app-debug.apk
-bun run android:open       # hoặc mở dự án trong Android Studio rồi bấm Run
+npm install
+npm run android:apk        # → android/app/build/outputs/apk/debug/app-debug.apk
+npm run android:open       # hoặc mở dự án trong Android Studio rồi bấm Run
 ```
 
 Bản phát hành lên Google Play cần ký bằng keystore riêng của bạn
@@ -45,9 +45,9 @@ npm run desktop:dist   # tạo release/Writree-Setup-v1.0.CG.exe và Writree-Por
 ## Phát triển
 
 ```bash
-bun run dev            # chạy giao diện trong trình duyệt
-bun run lint           # kiểm tra kiểu TypeScript
-bun run android:sync   # build web + chép vào dự án Android sau khi sửa code
+npm run dev            # chạy giao diện trong trình duyệt
+npm run lint           # kiểm tra kiểu TypeScript
+npm run android:sync   # build web + chép vào dự án Android sau khi sửa code
 ```
 
 ## Cấu trúc
@@ -59,7 +59,7 @@ bun run android:sync   # build web + chép vào dự án Android sau khi sửa c
 | `src/native` | Cầu nối Android: nút Back, lưu/chia sẻ file, thanh trạng thái |
 | `src/index.css` | Font đóng gói sẵn và các lớp vùng an toàn (`--sat/--sab/--sal/--sar`) |
 | `android/` | Dự án Android (Gradle) |
-| `assets/` | Ảnh gốc của icon và màn hình chờ (`bunx capacitor-assets generate --android`) |
+| `assets/` | Ảnh gốc của icon và màn hình chờ (`npx capacitor-assets generate --android`) |
 
 ## Ghi chú
 

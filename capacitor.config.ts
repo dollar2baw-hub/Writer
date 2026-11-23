@@ -4,9 +4,9 @@ const config: CapacitorConfig = {
   appId: 'com.inkbound.studio',
   appName: 'Writree',
   webDir: 'dist',
-  backgroundColor: '#0a0a0a',
+  backgroundColor: '#0f1319',
   android: {
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#0f1319',
   },
   plugins: {
     SystemBars: {

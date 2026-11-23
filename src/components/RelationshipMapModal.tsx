@@ -49,6 +49,11 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
   const tr = (viText: string, enText: string) => (vi ? viText : enText);
   const isLight = themeMode === 'light';
   const characters = book.characters || [];
+  /** Phones and tablets: no right-click, so the wording talks about tapping. */
+  const isTouch = React.useMemo(
+    () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches,
+    []
+  );
 
   const [nodes, setNodes] = React.useState<RelationshipNode[]>([]);
   const [links, setLinks] = React.useState<CharacterRelationship[]>([]);
@@ -124,10 +129,13 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
   const addCharacter = (characterId: string) => {
     setNodes((prev) => {
       if (prev.some((n) => n.characterId === characterId)) return prev;
-      // Lay new cards out in rows so they never start on top of each other.
+      // Lay new cards out in rows that fit the visible width, so they start on screen (phones
+      // included) and never on top of each other.
+      const visibleWidth = (surfaceRef.current?.parentElement?.clientWidth || SURFACE_W) - 20;
+      const columns = clamp(Math.floor(visibleWidth / 185), 2, 5);
       const index = prev.length;
-      const x = 200 + (index % 5) * 240;
-      const y = 130 + (Math.floor(index / 5) % 5) * 170;
+      const x = 100 + (index % columns) * 185;
+      const y = 80 + (Math.floor(index / columns) % 7) * 130;
       return [...prev, { characterId, x, y }];
     });
     markDirty();
@@ -239,11 +247,16 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
               <h2 className="text-sm font-bold truncate">
                 {tr('Mối quan hệ', 'Relationships')} · {book.title}
               </h2>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
-                {tr(
-                  'Chọn nhân vật, bấm biểu tượng nối trên một nhân vật rồi bấm nhân vật thứ hai. Chuột phải (hoặc chạm) vào đường nối để thêm thông tin.',
-                  'Pick characters, press the link icon on one, then click a second. Right-click (or tap) a line to add details.'
-                )}
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug line-clamp-2 @min-[640px]:line-clamp-1">
+                {isTouch
+                  ? tr(
+                      'Chọn nhân vật, chạm biểu tượng nối rồi chạm nhân vật thứ hai. Chạm vào nhãn trên đường nối để thêm thông tin.',
+                      'Pick characters, tap the link icon, then tap a second one. Tap a line label to add details.'
+                    )
+                  : tr(
+                      'Chọn nhân vật, bấm biểu tượng nối trên một nhân vật rồi bấm nhân vật thứ hai. Chuột phải vào đường nối để thêm thông tin.',
+                      'Pick characters, press the link icon on one, then click a second. Right-click a line to add details.'
+                    )}
               </p>
             </div>
           </div>
@@ -367,7 +380,7 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
                 const b = nodeOf(link.toId);
                 if (!a || !b) return null;
                 const color = tierColor(link.tier);
-                const text = link.relation?.trim() || tierLabel(link, lang) || tr('Chuột phải để thêm thông tin', 'Right-click to add details');
+                const text = link.relation?.trim() || tierLabel(link, lang) || (isTouch ? tr('Chạm để thêm thông tin', 'Tap to add details') : tr('Chuột phải để thêm thông tin', 'Right-click to add details'));
                 const open = (e: React.MouseEvent) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -418,7 +431,7 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
                           setLinkingFromId(isSource ? null : node.characterId);
                         }}
                         title={tr('Nối với nhân vật khác', 'Link to another character')}
-                        className={`p-1.5 rounded-lg cursor-pointer ${
+                        className={`p-2.5 @min-[640px]:p-1.5 rounded-lg cursor-pointer ${
                           isSource ? 'bg-amber-500 text-neutral-950' : 'text-neutral-400 hover:text-amber-500 hover:bg-amber-500/10'
                         }`}
                       >
@@ -428,7 +441,7 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
                         type="button"
                         onClick={() => removeCharacter(node.characterId)}
                         title={tr('Gỡ khỏi sơ đồ', 'Remove from the map')}
-                        className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        className="p-2.5 @min-[640px]:p-1.5 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -595,7 +608,7 @@ const LinkEditor: React.FC<LinkEditorProps> = ({
 
   return (
     <div
-      className={`absolute top-3 right-3 bottom-3 w-[330px] max-w-[calc(100%-24px)] rounded-2xl border shadow-2xl flex flex-col overflow-hidden ${panelClass}`}
+      className={`absolute inset-x-0 bottom-0 max-h-[78%] rounded-t-2xl @min-[640px]:inset-x-auto @min-[640px]:top-3 @min-[640px]:right-3 @min-[640px]:bottom-3 @min-[640px]:max-h-none @min-[640px]:w-[330px] @min-[640px]:rounded-2xl border shadow-2xl flex flex-col overflow-hidden ${panelClass}`}
       onContextMenu={(e) => e.stopPropagation()}
     >
       <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
