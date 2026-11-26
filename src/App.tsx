@@ -36,7 +36,9 @@ import { isDesktop } from './desktop/env';
 import { DesktopShell } from './desktop/DesktopShell';
 import { RelationshipMapModal } from './components/RelationshipMapModal';
 import { buildRelationshipsContext } from './utils/relationships';
-import type { RelationshipMap } from './types/story';
+import type { ChapterMemory, Character, RelationshipMap } from './types/story';
+import { charactersForChapter, collectStoryMemory } from './utils/storyMemory';
+import { ChapterSetupModal } from './components/ChapterSetupModal';
 
 const STORAGE_KEY = 'inkbound_studio_books_v4';
 const ACTIVE_BOOK_KEY = 'inkbound_studio_active_book_v4';
@@ -200,6 +202,8 @@ export default function App() {
   const [targetSetupBook, setTargetSetupBook] = React.useState<BookProject | null>(null);
   const [isSceneGenOpen, setIsSceneGenOpen] = React.useState(false);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = React.useState(false);
+  /** Chapter setup dialog; `autoScan` is set when it was opened through "AI adds information". */
+  const [chapterSetup, setChapterSetup] = React.useState<{ autoScan: boolean } | null>(null);
   /** Id of the story whose relationship map is open, or null. */
   const [relationshipsBookId, setRelationshipsBookId] = React.useState<string | null>(null);
   const relationshipsBook = relationshipsBookId ? books.find((b) => b.id === relationshipsBookId) : undefined;
@@ -434,23 +438,68 @@ export default function App() {
     showToast(`${lang === 'vi' ? 'Độ tuổi' : 'Rating'}: ${rating}`);
   };
 
+  // Keep the records the AI made while scanning chapters, so each chapter is only scanned once
+  const handleSaveChapterMemories = (bookId: string, memories: Record<string, ChapterMemory>) => {
+    if (Object.keys(memories).length === 0) return;
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id !== bookId
+          ? b
+          : { ...b, chapters: b.chapters.map((ch) => (memories[ch.id] ? { ...ch, memory: memories[ch.id] } : ch)) }
+      )
+    );
+  };
+
+  // Chapter setup: summary, notes and the characters that belong to this chapter
+  const handleUpdateChapterSetup = (
+    chapterId: string,
+    patch: { summary?: string; notes?: string; newCharacters?: Character[] }
+  ) => {
+    if (!currentBook) return;
+    setBooks((prev) =>
+      prev.map((b) => {
+        if (b.id !== currentBook.id) return b;
+        return {
+          ...b,
+          chapters: b.chapters.map((ch) => {
+            if (ch.id !== chapterId) return ch;
+            const next = { ...ch };
+            if (patch.summary !== undefined) next.summary = patch.summary;
+            if (patch.notes !== undefined) next.notes = patch.notes;
+            if (patch.newCharacters !== undefined) {
+              next.chapterAdjust = { ...ch.chapterAdjust, newCharacters: patch.newCharacters };
+            }
+            return next;
+          }),
+        };
+      })
+    );
+  };
+
   // 9. AI Continue Story
   const handleTriggerAiContinue = async (customPrompt?: string) => {
     if (!activeChapter || !currentBook) return;
     setIsGeneratingAi(true);
 
     try {
+      // Same memory pass as Scene Gen: earlier chapters are scanned (or recalled) before writing.
+      const memory = await collectStoryMemory(currentBook, activeChapter.id);
+      handleSaveChapterMemories(currentBook.id, memory.memories);
+
       const res = await apiFetch('/api/generate-prose', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt: customPrompt || '',
-          context: activeChapter.content ? activeChapter.content.slice(-2000) : '',
+          context: activeChapter.content ? activeChapter.content.slice(-4000) : '',
+          chaptersContinuity: memory.context,
+          chapterSummary: activeChapter.summary,
+          chapterNotes: activeChapter.notes,
           genre: currentBook.genre || 'Dark Fantasy Romance',
           style: currentBook.style || 'Sensual & Steamy Romance',
           maturityRating: currentBook.maturityRating || '18+',
           action: 'continue',
-          activeCharacters: currentBook.characters || [],
+          activeCharacters: charactersForChapter(currentBook, activeChapter.id),
           pov: activeChapter.povCharacter || currentBook.pov || 'Third Person Limited',
           chapterTitle: activeChapter.title,
           storyTitle: currentBook.title,
@@ -635,8 +684,10 @@ export default function App() {
             isStorySetupOpen ||
             isSceneGenOpen ||
             isDownloadModalOpen ||
-            !!relationshipsBook
+            !!relationshipsBook ||
+            !!chapterSetup
           }
+          onOpenChapterSetup={(autoScan) => setChapterSetup({ autoScan })}
           onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
           onChangeMode={setActiveMode}
           onToggleTheme={() => handleChangeThemeMode(isLight ? 'dark' : 'light')}
@@ -691,6 +742,7 @@ export default function App() {
         onOpenSceneGen={() => setIsSceneGenOpen(true)}
         onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
         onOpenDownload={() => setIsDownloadModalOpen(true)}
+        onOpenChapterSetup={(autoScan) => setChapterSetup({ autoScan })}
         lang={lang}
         themeMode={themeMode}
       />
@@ -778,6 +830,20 @@ export default function App() {
         themeMode={themeMode}
       />
 
+      {/* 3a. THIẾT LẬP CHƯƠNG + AI THÊM THÔNG TIN: nhân vật mới của chương, tóm tắt, ghi chú */}
+      {currentBook && chapterSetup && currentBook.chapters.some((ch) => ch.id === activeChapter.id) && (
+        <ChapterSetupModal
+          isOpen
+          onClose={() => setChapterSetup(null)}
+          book={currentBook}
+          chapter={activeChapter}
+          autoScan={chapterSetup.autoScan}
+          onUpdate={handleUpdateChapterSetup}
+          lang={lang}
+          themeMode={themeMode}
+        />
+      )}
+
       {/* 3b. MỐI QUAN HỆ: sơ đồ nối các nhân vật, dùng làm dữ kiện cho AI */}
       {relationshipsBook && (
         <RelationshipMapModal
@@ -802,6 +868,7 @@ export default function App() {
             showToast(lang === 'vi' ? 'Đã chèn cảnh vào chương!' : 'Prose inserted!');
           }}
           onStartNewChapterWithProse={handleStartNewChapterWithProse}
+          onSaveChapterMemories={(memories) => handleSaveChapterMemories(currentBook.id, memories)}
           lang={lang}
           themeMode={themeMode}
         />

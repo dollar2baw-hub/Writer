@@ -13,6 +13,8 @@ import {
   Clapperboard,
   Network,
   SlidersHorizontal,
+  ScanSearch,
+  FileText,
   Download
 } from 'lucide-react';
 import { APP_NAME, APP_VERSION } from '../appInfo';
@@ -32,6 +34,7 @@ interface SidebarLeftProps {
   onOpenSceneGen: () => void;
   onOpenRelationships: () => void;
   onOpenDownload: () => void;
+  onOpenChapterSetup: (autoScan: boolean) => void;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -48,6 +51,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
   onOpenSceneGen,
   onOpenRelationships,
   onOpenDownload,
+  onOpenChapterSetup,
   lang,
   themeMode,
 }) => {
@@ -177,7 +181,9 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
                   action: onOpenRelationships,
                   badge: currentBook.relationshipMap?.links?.length || 0,
                 },
-                { icon: SlidersHorizontal, label: lang === 'vi' ? 'Thiết lập' : 'Setup', action: () => onOpenStorySetup(currentBook), badge: 0 },
+                { icon: SlidersHorizontal, label: lang === 'vi' ? 'Thiết lập truyện' : 'Story setup', action: () => onOpenStorySetup(currentBook), badge: 0 },
+                { icon: ScanSearch, label: lang === 'vi' ? 'AI thêm thông tin' : 'AI adds info', action: () => onOpenChapterSetup(true), badge: 0 },
+                { icon: FileText, label: lang === 'vi' ? 'Thiết lập chương' : 'Chapter setup', action: () => onOpenChapterSetup(false), badge: 0 },
                 { icon: Download, label: lang === 'vi' ? 'Xuất truyện' : 'Export', action: onOpenDownload, badge: 0 },
               ].map(({ icon: Icon, label, action, badge }) => (
                 <button

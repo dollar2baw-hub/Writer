@@ -13,6 +13,7 @@ import {
   PenLine,
   Pencil,
   Plus,
+  ScanSearch,
   Settings,
   SlidersHorizontal,
   Sparkles,
@@ -71,6 +72,8 @@ interface DesktopShellProps {
   onAiContinue: (prompt?: string) => void;
   onOpenSceneGen: () => void;
   onOpenRelationships: () => void;
+  /** Chapter setup; `autoScan` starts "AI adds information" right away. */
+  onOpenChapterSetup: (autoScan: boolean) => void;
   onOpenDownload: () => void;
   onOpenSettings: () => void;
   /** The page itself (editor or reader). */
@@ -101,6 +104,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   onAiContinue,
   onOpenSceneGen,
   onOpenRelationships,
+  onOpenChapterSetup,
   onOpenDownload,
   onOpenSettings,
   children,
@@ -597,6 +601,17 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                       </p>
                     </>
                   )}
+                  <button type="button" className="dk-btn" onClick={() => onOpenChapterSetup(true)}>
+                    <ScanSearch />
+                    {tr('AI thêm thông tin…', 'AI adds information…')}
+                  </button>
+                  <button type="button" className="dk-btn" onClick={() => onOpenChapterSetup(false)}>
+                    <SlidersHorizontal />
+                    {tr('Thiết lập chương…', 'Chapter setup…')}
+                    {(activeChapter.chapterAdjust?.newCharacters?.length || 0) > 0 && (
+                      <kbd>{activeChapter.chapterAdjust!.newCharacters!.length}</kbd>
+                    )}
+                  </button>
                 </section>
 
                 <section className="dk-card">

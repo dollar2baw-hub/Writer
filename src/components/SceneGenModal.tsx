@@ -34,6 +34,8 @@ import {
 } from '../ai/models';
 import { ModelPicker } from './ModelPicker';
 import { buildRelationshipsContext } from '../utils/relationships';
+import { charactersForChapter, collectStoryMemory } from '../utils/storyMemory';
+import type { ChapterMemory } from '../types/story';
 
 interface SceneGenModalProps {
   isOpen: boolean;
@@ -42,6 +44,8 @@ interface SceneGenModalProps {
   activeChapter?: Chapter;
   onInsertProse: (prose: string) => void;
   onStartNewChapterWithProse: (title: string, prose: string, act: string) => void;
+  /** Stores the records the AI made while scanning chapters, so they are not scanned again. */
+  onSaveChapterMemories: (memories: Record<string, ChapterMemory>) => void;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -53,6 +57,7 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   activeChapter,
   onInsertProse,
   onStartNewChapterWithProse,
+  onSaveChapterMemories,
   lang,
   themeMode,
 }) => {
@@ -86,9 +91,14 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   const [isExpandedOutput, setIsExpandedOutput] = React.useState(false);
 
   // Character list from Book
+  // Story characters plus the ones added to chapters up to the current one
   const allAvailableCharacters = React.useMemo(() => {
-    return currentBook?.characters || [];
-  }, [currentBook]);
+    return currentBook ? charactersForChapter(currentBook, activeChapter?.id) : [];
+  }, [currentBook, activeChapter?.id]);
+
+  // Memory pass: before writing, the AI scans the earlier chapters (see utils/storyMemory.ts)
+  const [scanProgress, setScanProgress] = React.useState<{ done: number; total: number } | null>(null);
+  const [memoryNote, setMemoryNote] = React.useState<string | null>(null);
 
   // Load and retain draft state across modal toggles and chapter modifications
   React.useEffect(() => {
@@ -242,7 +252,28 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   const currentGeneratedScene = generatedScenes[activeVariationIndex] || '';
 
   // Story + chapter setup sent with every AI call so both steps work from the same canon
-  const buildStoryPayload = (activeCharObjects: Character[]) => ({
+  const loadStoryMemory = async (model: Step2ModelId): Promise<string> => {
+    setScanProgress({ done: 0, total: 0 });
+    try {
+      const result = await collectStoryMemory(currentBook, activeChapter?.id, {
+        model,
+        onProgress: (done, total) => setScanProgress({ done, total }),
+      });
+      if (Object.keys(result.memories).length > 0) onSaveChapterMemories(result.memories);
+      setMemoryNote(
+        result.failed > 0
+          ? lang === 'vi'
+            ? `Không quét được ${result.failed} chương; AI dùng đoạn trích nguyên văn của các chương đó.`
+            : `${result.failed} chapter(s) could not be scanned; raw excerpts were used instead.`
+          : null
+      );
+      return result.context;
+    } finally {
+      setScanProgress(null);
+    }
+  };
+
+  const buildStoryPayload = (activeCharObjects: Character[], storyMemory: string) => ({
     context: activeChapter?.content ? activeChapter.content.slice(-4000) : '',
     genre: currentBook.genre,
     style: currentBook.style,
@@ -261,9 +292,11 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
     ongoingEvent: activeChapter?.chapterAdjust?.ongoingEvent,
     adjustmentTags: activeChapter?.chapterAdjust?.adjustmentTags,
     chapterLore: activeChapter?.chapterAdjust?.chapterLore || currentBook.lorebook,
-    chaptersContinuity: (currentBook.chapters || [])
-      .map((c, i) => `Chương ${i + 1}: "${c.title}"${c.summary ? ` - Tóm tắt: ${c.summary}` : ''}`)
-      .join('\n'),
+    chaptersContinuity:
+      storyMemory ||
+      (currentBook.chapters || [])
+        .map((c, i) => `Chương ${i + 1}: "${c.title}"${c.summary ? ` - Tóm tắt: ${c.summary}` : ''}`)
+        .join('\n'),
   });
 
   // Step 2: hand the scene on screen to a second model together with the author's request
@@ -278,11 +311,12 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
       const activeCharObjects = allAvailableCharacters.filter((c) =>
         selectedCharNames.includes(c.name)
       );
+      const storyMemory = await loadStoryMemory(step2Model);
       const res = await apiFetch('/api/refine-scene', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...buildStoryPayload(activeCharObjects),
+          ...buildStoryPayload(activeCharObjects, storyMemory),
           model: step2Model,
           sceneText: source,
           instruction,
@@ -366,11 +400,14 @@ ${
 
 Task: Write finished narrative fiction prose for this scene in "${currentBook.style || 'Sensual & Steamy Romance'}" style, rated "${currentBook.maturityRating || '18+'}".`;
 
+      // Scan first, write second: the earlier chapters become the memory the scene is written from.
+      const storyMemory = await loadStoryMemory(selectedModel);
+
       const res = await apiFetch('/api/generate-prose', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...buildStoryPayload(activeCharObjects),
+          ...buildStoryPayload(activeCharObjects, storyMemory),
           model: selectedModel,
           prompt: promptDetails,
           action: 'scene_beat',
@@ -697,10 +734,22 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
               <Sparkles className={`w-4 h-4 ${isGenerating ? 'animate-spin' : ''}`} />
               <span>
                 {isGenerating
-                  ? (lang === 'vi' ? 'Đang viết cảnh truyện...' : 'Generating Scene...')
+                  ? scanProgress
+                    ? scanProgress.total > 0
+                      ? (lang === 'vi'
+                          ? `Đang quét các chương trước (${scanProgress.done}/${scanProgress.total})...`
+                          : `Scanning earlier chapters (${scanProgress.done}/${scanProgress.total})...`)
+                      : (lang === 'vi' ? 'Đang nhớ lại các chương trước...' : 'Recalling earlier chapters...')
+                    : (lang === 'vi' ? 'Đang viết cảnh truyện...' : 'Generating Scene...')
                   : (lang === 'vi' ? `Tạo ${variationsCount} phương án cảnh` : `Generate ${variationsCount} Scene Variations`)}
               </span>
             </button>
+            <p className="mt-1.5 text-[10px] leading-normal text-neutral-500 dark:text-neutral-400">
+              {lang === 'vi'
+                ? 'Trước khi viết, AI quét các chương trước và ghi nhớ diễn biến, trạng thái nhân vật, tình tiết còn bỏ ngỏ. Chương đã quét được nhớ lại ngay, chỉ quét lại khi nội dung chương thay đổi.'
+                : 'Before writing, the AI scans the earlier chapters and remembers events, character states and open threads. Scanned chapters are reused until their text changes.'}
+            </p>
+            {memoryNote && <p className="mt-1 text-[10px] font-semibold text-rose-500">{memoryNote}</p>}
           </div>
 
           {/* Generated Result Preview */}

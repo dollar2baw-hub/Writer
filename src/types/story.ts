@@ -62,6 +62,16 @@ export interface Chapter {
   notes?: string;
   povCharacter?: string;
   chapterAdjust?: ChapterAdjustInfo;
+  /** What the AI wrote down after scanning this chapter, reused until the chapter text changes. */
+  memory?: ChapterMemory;
+}
+
+export interface ChapterMemory {
+  /** Continuity record: events, each character's state at the end, changed relationships, open threads. */
+  digest: string;
+  /** Fingerprint of the chapter text the record was made from. */
+  sourceHash: string;
+  updatedAt: string;
 }
 
 export type LoreCategory =

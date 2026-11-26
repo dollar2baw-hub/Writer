@@ -67,5 +67,7 @@ npm run android:sync   # build web + chép vào dự án Android sau khi sửa c
 - Xuất truyện (TXT/DOCX) lưu vào `Documents/Writree` rồi mở bảng chia sẻ của Android.
 - Soạn thảo và đọc hoạt động không cần mạng; chỉ các tính năng AI cần Internet.
 - Khóa API chỉ nằm trên thiết bị và chỉ được gửi tới Google Gemini.
+- **Bộ nhớ truyện**: trước khi Tạo cảnh hoặc Viết tiếp, AI quét các chương trước và ghi lại diễn biến, trạng thái cuối của từng nhân vật, quan hệ thay đổi, tình tiết còn bỏ ngỏ; bản ghi được lưu theo chương và chỉ quét lại khi nội dung chương đổi (`src/utils/storyMemory.ts`).
+- **AI thêm thông tin / Thiết lập chương**: AI quét chương đang mở, đề xuất các nhân vật mới chưa được thiết lập (đặc điểm, vai trò); nhân vật được chọn thêm vào chương và sửa được trong Thiết lập chương.
 - **Mối quan hệ**: sơ đồ nối các nhân vật (cấp bậc, mối quan hệ, xưng hô, thông tin thêm). Bấm "Thêm vào truyện" để lưu; AI dùng sơ đồ này làm dữ kiện khi viết tiếp và tạo cảnh, và danh sách hiện trong Thiết lập truyện.
 - Tạo cảnh (viết cảnh và Bước 2) có thể dùng Claude (Sonnet 5.5 / Haiku 5.5) nếu bạn nhập thêm khóa API Claude trong **Cài đặt → API cá nhân**; khóa này chỉ được gửi tới Anthropic.
