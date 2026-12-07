@@ -9,10 +9,18 @@ import {
   ShieldAlert,
   Shield,
   Sparkles,
-  Edit3
+  Edit3,
+  Clapperboard,
+  Network,
+  SlidersHorizontal,
+  ScanSearch,
+  FileText,
+  Download
 } from 'lucide-react';
+import { APP_NAME, APP_VERSION } from '../appInfo';
 import { BookProject, AppLanguage, AppThemeMode, MaturityRating } from '../types/story';
 import { getTranslation } from '../i18n/translations';
+import { useBackHandler } from '../native/backButton';
 
 interface SidebarLeftProps {
   isOpen: boolean;
@@ -23,6 +31,10 @@ interface SidebarLeftProps {
   onOpenCreateStory: () => void;
   onOpenStorySetup: (book: BookProject) => void;
   onOpenSettings: () => void;
+  onOpenSceneGen: () => void;
+  onOpenRelationships: () => void;
+  onOpenDownload: () => void;
+  onOpenChapterSetup: (autoScan: boolean) => void;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -36,11 +48,17 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
   onOpenCreateStory,
   onOpenStorySetup,
   onOpenSettings,
+  onOpenSceneGen,
+  onOpenRelationships,
+  onOpenDownload,
+  onOpenChapterSetup,
   lang,
   themeMode,
 }) => {
   const t = getTranslation(lang);
   const isLight = themeMode === 'light';
+  const currentBook = books.find((b) => b.id === currentBookId);
+  useBackHandler(isOpen, onClose);
 
   const getMaturityBadgeStyle = (rating: MaturityRating) => {
     switch (rating) {
@@ -83,7 +101,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
 
       {/* Main Slide Drawer */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 w-[85vw] max-w-xs sm:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pb-safe ${
+        className={`fixed top-0 left-0 bottom-0 z-50 w-[calc(85vw/var(--ui-zoom))] max-w-xs @min-[640px]:max-w-sm transition-transform duration-300 ease-in-out flex flex-col shadow-2xl border-r pt-safe pb-safe pl-safe ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${
           isLight
@@ -93,17 +111,16 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
       >
         {/* Header with Title & Close button */}
         <div
-          className={`h-14 sm:h-16 px-4 flex items-center justify-between border-b shrink-0 pt-safe ${
+          className={`h-14 @min-[640px]:h-16 px-4 flex items-center justify-between border-b shrink-0 ${
             isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-950'
           }`}
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white font-bold font-serif shadow-sm">
-              I
+              W
             </div>
-            <span className="font-serif font-bold text-sm tracking-wider">
-              {lang === 'vi' ? 'Studio Viết Truyện' : 'InkBound Studio'}
-            </span>
+            <span className="font-serif font-bold text-sm tracking-wider">{APP_NAME}</span>
+            <span className="text-[10px] font-semibold text-neutral-400">{APP_VERSION}</span>
           </div>
           <button
             onClick={onClose}
@@ -148,6 +165,50 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
             <span>{lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story'}</span>
           </button>
         </div>
+
+        {/* 2b. CÔNG CỤ CỦA TRUYỆN ĐANG MỞ: mọi tính năng trong tầm một lần chạm */}
+        {currentBook && (
+          <div className="p-3 border-b border-neutral-200 dark:border-neutral-800/80 shrink-0 space-y-2">
+            <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 truncate">
+              {lang === 'vi' ? 'Truyện đang mở' : 'Current story'} · {currentBook.title}
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { icon: Clapperboard, label: lang === 'vi' ? 'Tạo cảnh AI' : 'Scene Gen', action: onOpenSceneGen, badge: 0 },
+                {
+                  icon: Network,
+                  label: lang === 'vi' ? 'Mối quan hệ' : 'Relationships',
+                  action: onOpenRelationships,
+                  badge: currentBook.relationshipMap?.links?.length || 0,
+                },
+                { icon: SlidersHorizontal, label: lang === 'vi' ? 'Thiết lập truyện' : 'Story setup', action: () => onOpenStorySetup(currentBook), badge: 0 },
+                { icon: ScanSearch, label: lang === 'vi' ? 'AI thêm thông tin' : 'AI adds info', action: () => onOpenChapterSetup(true), badge: 0 },
+                { icon: FileText, label: lang === 'vi' ? 'Thiết lập chương' : 'Chapter setup', action: () => onOpenChapterSetup(false), badge: 0 },
+                { icon: Download, label: lang === 'vi' ? 'Xuất truyện' : 'Export', action: onOpenDownload, badge: 0 },
+              ].map(({ icon: Icon, label, action, badge }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    action();
+                    onClose();
+                  }}
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer min-h-[48px] active:scale-98 ${
+                    isLight
+                      ? 'bg-white hover:bg-neutral-100 border-neutral-300 text-neutral-800 shadow-xs'
+                      : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 text-neutral-200'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span className="min-w-0 flex-1 leading-tight">{label}</span>
+                  {!!badge && (
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500">{badge}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 3. TRUYỆN ĐÃ TẠO - NẰM DƯỚI NÚT TẠO TRUYỆN MỚI */}
         <div className="flex-1 overflow-y-auto p-3 space-y-3">

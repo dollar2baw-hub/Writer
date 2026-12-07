@@ -1,36 +1,68 @@
-import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
-import mammoth from 'mammoth';
+import { app, type ApiRequest } from './router';
+import { isClaudeModel, resolveModel } from '../ai/models';
+import { generateWithClaude, verifyClaudeKey } from './claude';
 
-dotenv.config();
+/**
+ * On-device API layer.
+ *
+ * These handlers used to run on an Express server. The Android app has no
+ * backend, so they now run inside the WebView and talk to Gemini directly with
+ * the API key the user saved in Settings. `app.post` only registers the handler
+ * in an in-memory route table (see ./router.ts).
+ */
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+export class MissingApiKeyError extends Error {
+  constructor() {
+    super('MISSING_API_KEY');
+    this.name = 'MissingApiKeyError';
+  }
+}
 
-const app = express();
-app.use(express.json({ limit: '25mb' }));
-
-// Helper to create GoogleGenAI client (prioritizes user's custom API key over default process.env.GEMINI_API_KEY)
-function getAiClient(req?: express.Request): GoogleGenAI {
-  const headerKey = req ? (req.headers['x-gemini-api-key'] as string) : undefined;
+// Helper to create GoogleGenAI client from the user's own API key
+function getAiClient(req?: ApiRequest): GoogleGenAI {
+  const headerKey = req ? req.headers['x-gemini-api-key'] : undefined;
   const bodyKey = req?.body?.customApiKey as string | undefined;
   const rawKey = headerKey || bodyKey;
-  const effectiveKey = (rawKey && typeof rawKey === 'string' && rawKey.trim())
-    ? rawKey.trim()
-    : (process.env.GEMINI_API_KEY || '');
+  const effectiveKey = rawKey && typeof rawKey === 'string' ? rawKey.trim() : '';
 
-  return new GoogleGenAI({
-    apiKey: effectiveKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  if (!effectiveKey) {
+    throw new MissingApiKeyError();
+  }
+
+  return new GoogleGenAI({ apiKey: effectiveKey });
+}
+
+function base64ToBytes(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function bytesToUtf8(bytes: Uint8Array): string {
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+async function extractPdfText(bytes: Uint8Array): Promise<string> {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const workerUrl = (await import('pdfjs-dist/legacy/build/pdf.worker.mjs?url')).default;
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  const loadingTask = pdfjs.getDocument({ data: bytes });
+  const doc = await loadingTask.promise;
+  const pages: string[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    let text = '';
+    for (const item of content.items as any[]) {
+      if (typeof item.str !== 'string') continue;
+      text += item.str + (item.hasEOL ? '\n' : '');
+    }
+    pages.push(text);
+  }
+  await loadingTask.destroy();
+  return pages.join('\n\n');
 }
 
 // 0. Verify / Test Gemini API Key
@@ -45,6 +77,17 @@ app.post('/api/verify-api-key', async (req, res) => {
   } catch (error: any) {
     console.error('Error verifying API key:', error);
     res.status(400).json({ success: false, error: error.message || 'Invalid Gemini API key or connection error' });
+  }
+});
+
+// 0b. Verify / Test Claude API Key (used by step 2 of Scene Gen)
+app.post('/api/verify-claude-key', async (req, res) => {
+  try {
+    await verifyClaudeKey(req.headers['x-claude-api-key'] || '');
+    res.json({ success: true });
+  } catch (error: any) {
+    console.error('Error verifying Claude API key:', error);
+    res.status(400).json({ success: false, error: error.message || 'Invalid Claude API key or connection error' });
   }
 });
 
@@ -219,6 +262,8 @@ function buildContinuityAndMemoryBlock(data: {
   priorContext?: string;
   storyNotes?: string;
   storyCustomNotes?: string[];
+  /** Relationship map already rendered as a prompt block (see utils/relationships.ts). */
+  relationshipsContext?: string;
 }): string {
   const {
     storyTitle,
@@ -244,7 +289,11 @@ function buildContinuityAndMemoryBlock(data: {
     priorContext,
     storyNotes,
     storyCustomNotes,
+    relationshipsContext,
   } = data;
+
+  const relationshipsBlock =
+    typeof relationshipsContext === 'string' && relationshipsContext.trim() ? `${relationshipsContext.trim()}\n\n` : '';
 
   const styleTrainingBlock = buildStyleTrainingContext(styleTraining);
   const fileBible = buildUploadedBibleContext(uploadedContext, uploadedFileName, fileLibrary);
@@ -352,7 +401,7 @@ ${allCharacters.map((c: any) => {
     ? `PREVIOUS STORY CONTEXT / RECENT MANUSCRIPT EXCERPT:\n"""\n${priorContext.trim()}\n"""\n\n`
     : '';
 
-  return `${styleTrainingBlock}${storyMetaContext}${fileBible}${continuityAuditDirective}${chaptersTimelineBlock}${chapterHeaderContext}${chapterSummaryContext}${chapterPovContext}${characterContext}${chapterLoreContext}${notableContext}${chapterNotesContext}${chapterGoalContext}${ongoingEventContext}${adjustmentTagsContext}${priorContextBlock}`;
+  return `${styleTrainingBlock}${storyMetaContext}${fileBible}${continuityAuditDirective}${chaptersTimelineBlock}${chapterHeaderContext}${chapterSummaryContext}${chapterPovContext}${characterContext}${relationshipsBlock}${chapterLoreContext}${notableContext}${chapterNotesContext}${chapterGoalContext}${ongoingEventContext}${adjustmentTagsContext}${priorContextBlock}`;
 }
 
 // Helper to analyze word count directives and creative expansion constraints
@@ -427,7 +476,6 @@ const deepComprehensionDirective = `[BỘ NÃO NHẬN BIẾT & ĐỌC HIỂU NÂ
 // 1. Generate / Continue Prose
 app.post('/api/generate-prose', async (req, res) => {
   try {
-    const ai = getAiClient(req);
     const {
       model = 'gemini-3.8-flash',
       prompt,
@@ -455,12 +503,12 @@ app.post('/api/generate-prose', async (req, res) => {
       storyTitle,
       storyNotes,
       storyCustomNotes,
+      relationshipsContext,
       styleTraining,
       chaptersContinuity,
       variationsCount = 1,
     } = req.body;
 
-    const targetModel = model === 'gemini-3.1-flash-lite' ? 'gemini-3.1-flash-lite' : 'gemini-3.8-flash';
     const systemInstruction = buildSystemInstruction(maturityRating, style, genre, styleTraining);
 
     // Merge active characters with any chapter-scoped new characters
@@ -484,6 +532,7 @@ app.post('/api/generate-prose', async (req, res) => {
       storySynopsis,
       storyNotes,
       storyCustomNotes,
+      relationshipsContext,
       genre,
       pov: povCharacter || pov,
       chaptersContinuity,
@@ -556,18 +605,30 @@ Task: Elevate the dialogue exchange in the scene above. Inject charged subtext, 
       userPrompt = `${contextBlock}${maturityBlock}${wordDirectives.directiveText}\n\n${prompt}`;
     }
 
-    const response = await ai.models.generateContent({
-      model: targetModel,
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature: 0.9,
-        maxOutputTokens: 24000,
-        safetySettings: defaultSafetySettings,
-      },
-    });
-
-    const rawText = response.text || '';
+    let rawText: string;
+    if (isClaudeModel(model)) {
+      rawText = await generateWithClaude({
+        apiKey: req.headers['x-claude-api-key'] || '',
+        model,
+        system: systemInstruction,
+        prompt: userPrompt,
+      });
+    } else {
+      const response = await getAiClient(req).models.generateContent({
+        model: resolveModel(model),
+        contents: userPrompt,
+        config: {
+          systemInstruction,
+          temperature: 0.9,
+          maxOutputTokens: 24000,
+          safetySettings: defaultSafetySettings,
+        },
+      });
+      rawText = response.text || '';
+    }
+    if (!rawText.trim()) {
+      return res.status(502).json({ error: 'EMPTY_MODEL_RESPONSE' });
+    }
     let scenes: string[] = [];
 
     if (/=== SCENE_VARIATION_\d+ ===/i.test(rawText)) {
@@ -592,6 +653,255 @@ Task: Elevate the dialogue exchange in the scene above. Inject charged subtext, 
   } catch (error: any) {
     console.error('Error generating prose:', error);
     res.status(500).json({ error: error.message || 'Failed to generate prose' });
+  }
+});
+
+// 1b. Scene Gen step 2: a second model reads the drafted scene, then upgrades / edits / extends it
+app.post('/api/refine-scene', async (req, res) => {
+  try {
+    const {
+      model,
+      sceneText,
+      instruction,
+      context,
+      genre = 'Dark Fantasy / Romance',
+      style = 'Sensual & Visceral',
+      maturityRating = '18+',
+      activeCharacters = [],
+      pov = 'Third Person Limited',
+      chapterTitle,
+      chapterSummary,
+      chapterNotes,
+      chapterGoal,
+      ongoingEvent,
+      adjustmentTags,
+      chapterLore,
+      storySynopsis,
+      storyTitle,
+      storyNotes,
+      storyCustomNotes,
+      relationshipsContext,
+      chaptersContinuity,
+    } = req.body;
+
+    if (!sceneText || !String(sceneText).trim()) {
+      return res.status(400).json({ error: 'sceneText is required' });
+    }
+    if (!instruction || !String(instruction).trim()) {
+      return res.status(400).json({ error: 'instruction is required' });
+    }
+
+    const systemInstruction = buildSystemInstruction(maturityRating, style, genre);
+    const contextBlock = buildContinuityAndMemoryBlock({
+      storyTitle,
+      storySynopsis,
+      storyNotes,
+      storyCustomNotes,
+      relationshipsContext,
+      genre,
+      pov,
+      chaptersContinuity,
+      chapterTitle,
+      chapterSummary,
+      chapterNotes,
+      chapterGoal,
+      ongoingEvent,
+      adjustmentTags,
+      allCharacters: Array.isArray(activeCharacters) ? activeCharacters : [],
+      chapterLore: Array.isArray(chapterLore) ? chapterLore : [],
+      priorContext: context,
+    });
+    const maturityBlock = getMaturityPromptDirective(maturityRating);
+
+    // Only steer length when the author asked for a number; the default scene length must not shrink a long draft.
+    const length = analyzeWordCountDirectives(String(instruction), maturityRating);
+    const lengthBlock = length.requestedCount ? `${length.directiveText}\n\n` : '';
+
+    const userPrompt = `${contextBlock}${maturityBlock}${lengthBlock}
+=== DRAFT SCENE FROM STEP 1 (written by another model) ===
+${String(sceneText).trim()}
+=== END OF DRAFT SCENE ===
+
+STEP 2 — YOU ARE THE SECOND WRITER ON THIS SCENE.
+1. Read the draft scene above closely and keep all of it in mind: events and their order, who is present, what each character said and did, voice, tone, and every canon detail from the story setup.
+2. Then carry out the author's request for this pass:
+"""
+${String(instruction).trim()}
+"""
+
+RULES:
+- Stay consistent with the draft and the story setup unless the author's request explicitly changes something.
+- Return the COMPLETE scene after your work — the whole text, not only the parts you changed.
+- If asked to lengthen or continue, keep what is already there and grow it seamlessly (deeper beats, dialogue, sensory detail, or new events that follow naturally), never a summary.
+- Write in the same language as the draft scene.
+- Target Maturity Rating: ${maturityRating}. Point of view: ${pov}.
+- Output finished prose only: no preamble, no notes, no headings like "Revised version", no commentary about what you changed.`;
+
+    let text: string;
+    if (isClaudeModel(model)) {
+      text = await generateWithClaude({
+        apiKey: req.headers['x-claude-api-key'] || '',
+        model,
+        system: systemInstruction,
+        prompt: userPrompt,
+      });
+    } else {
+      const response = await getAiClient(req).models.generateContent({
+        model: resolveModel(model),
+        contents: userPrompt,
+        config: {
+          systemInstruction,
+          temperature: 0.85,
+          maxOutputTokens: 24000,
+          safetySettings: defaultSafetySettings,
+        },
+      });
+      text = (response.text || '').trim();
+    }
+
+    if (!text) {
+      return res.status(502).json({ error: 'EMPTY_MODEL_RESPONSE' });
+    }
+    res.json({ text });
+  } catch (error: any) {
+    console.error('Error refining scene:', error);
+    res.status(500).json({ error: error.message || 'Failed to refine scene' });
+  }
+});
+
+// Runs a small reading task (scan / extract) on whichever provider the chosen model belongs to.
+async function runReadingTask(
+  req: ApiRequest,
+  options: { model: unknown; system: string; prompt: string; json?: boolean }
+): Promise<string> {
+  const { model, system, prompt, json } = options;
+  if (isClaudeModel(model)) {
+    return generateWithClaude({ apiKey: req.headers['x-claude-api-key'] || '', model, system, prompt });
+  }
+  const response = await getAiClient(req).models.generateContent({
+    model: resolveModel(model),
+    contents: prompt,
+    config: {
+      systemInstruction: system,
+      temperature: 0.2,
+      maxOutputTokens: 6000,
+      safetySettings: defaultSafetySettings,
+      ...(json ? { responseMimeType: 'application/json' } : {}),
+    },
+  });
+  return (response.text || '').trim();
+}
+
+/** Pulls the first JSON array out of a model reply (models sometimes wrap it in a code fence or a sentence). */
+function parseJsonArray(text: string): any[] {
+  const start = text.indexOf('[');
+  const end = text.lastIndexOf(']');
+  if (start === -1 || end <= start) return [];
+  try {
+    const parsed = JSON.parse(text.slice(start, end + 1));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+// 1c. Story memory: read one finished chapter and write down what a later chapter must remember
+app.post('/api/scan-chapter', async (req, res) => {
+  try {
+    const { model, storyTitle, chapterTitle, chapterNumber, chapterText, characterNames = [] } = req.body;
+    if (!chapterText || !String(chapterText).trim()) {
+      return res.status(400).json({ error: 'chapterText is required' });
+    }
+
+    const system = `You are the continuity editor of a novel. You read a chapter and write the factual record that the author of a LATER chapter needs so that nothing established here is forgotten or contradicted. You only record what the text actually says; you never invent, judge, soften or censor. Write in the same language as the chapter.`;
+
+    const prompt = `STORY: "${storyTitle || ''}"
+CHAPTER ${chapterNumber || ''}: "${chapterTitle || ''}"
+KNOWN CHARACTERS (from the story setup): ${Array.isArray(characterNames) && characterNames.length > 0 ? characterNames.join(', ') : '(none listed)'}
+
+=== CHAPTER TEXT ===
+${String(chapterText).trim()}
+=== END OF CHAPTER TEXT ===
+
+Write the CONTINUITY RECORD of this chapter, at most about 350 words, using exactly these headings (skip a heading only if the chapter has nothing for it):
+
+DIỄN BIẾN: the events in order, one short line each.
+TRẠNG THÁI CUỐI CHƯƠNG: for every character who appears — where they are, physical condition, emotional state, what they now know or want, and anything about them that CHANGED in this chapter (injuries, decisions, new belongings, new status).
+QUAN HỆ THAY ĐỔI: how relationships shifted (closer, hostile, promises, betrayals, intimacy, forms of address that changed).
+NHÂN VẬT / ĐỊA ĐIỂM / VẬT MỚI: anyone or anything introduced here, with the key facts given.
+BÍ MẬT & THÔNG TIN: what was revealed, to whom, and what is still hidden from whom.
+TÌNH TIẾT CÒN BỎ NGỎ: unresolved threads, promises, threats, questions a later chapter should pick up.
+THỜI GIAN & ĐỊA ĐIỂM KẾT CHƯƠNG: when and where the chapter ends, and the very last situation.
+
+Output only the record: no introduction, no commentary.`;
+
+    const digest = await runReadingTask(req, { model, system, prompt });
+    if (!digest) {
+      return res.status(502).json({ error: 'EMPTY_MODEL_RESPONSE' });
+    }
+    res.json({ digest });
+  } catch (error: any) {
+    console.error('Error scanning chapter:', error);
+    res.status(500).json({ error: error.message || 'Failed to scan chapter' });
+  }
+});
+
+// 1d. "AI adds information": find characters the chapter builds that the author has not set up yet
+app.post('/api/extract-characters', async (req, res) => {
+  try {
+    const { model, storyTitle, chapterTitle, chapterText, knownCharacters = [] } = req.body;
+    if (!chapterText || !String(chapterText).trim()) {
+      return res.status(400).json({ error: 'chapterText is required' });
+    }
+
+    const known = Array.isArray(knownCharacters)
+      ? knownCharacters.filter((n) => typeof n === 'string' && n.trim())
+      : [];
+
+    const system = `You are a story-bible assistant. You read a chapter of a novel and list the characters it establishes that are missing from the author's character list. You only report what the text itself supports; you never invent details. Reply with JSON only.`;
+
+    const prompt = `STORY: "${storyTitle || ''}"
+CHAPTER: "${chapterTitle || ''}"
+CHARACTERS THE AUTHOR HAS ALREADY SET UP (do NOT return these, including under nicknames, titles or forms of address that clearly point to them):
+${known.length > 0 ? known.map((n) => `- ${n}`).join('\n') : '(none)'}
+
+=== CHAPTER TEXT ===
+${String(chapterText).trim()}
+=== END OF CHAPTER TEXT ===
+
+Find every NEW character in this chapter: a person (or being) who acts, speaks, or is described concretely enough to matter later, and who is not in the list above. Skip nameless background figures with no described trait or role (a passer-by, "the crowd").
+
+Return a JSON array. Each item:
+{
+  "name": "the name used in the text, or a short label such as 'Ông chủ quán' when no name is given",
+  "role": "one of: Protagonist, Antagonist, Love Interest, Rival, Deuteragonist, Supporting",
+  "gender": "as stated or clearly implied, else empty string",
+  "age": "as stated or clearly implied (e.g. 'khoảng 40'), else empty string",
+  "appearance": "physical description given in the text, else empty string",
+  "traits": "personality, manner and way of speaking shown in the text",
+  "storyRole": "what this character does in the chapter and how they relate to the known characters",
+  "notes": ["other concrete facts the text establishes: belongings, job, secrets, promises, what they know"]
+}
+
+Write every value in the same language as the chapter (keep "role" as one of the English values). If there are no new characters, return [].`;
+
+    const raw = await runReadingTask(req, { model, system, prompt, json: true });
+    const characters = parseJsonArray(raw)
+      .filter((c) => c && typeof c.name === 'string' && c.name.trim())
+      .map((c) => ({
+        name: String(c.name).trim(),
+        role: typeof c.role === 'string' ? c.role.trim() : 'Supporting',
+        gender: typeof c.gender === 'string' ? c.gender.trim() : '',
+        age: typeof c.age === 'string' || typeof c.age === 'number' ? String(c.age).trim() : '',
+        appearance: typeof c.appearance === 'string' ? c.appearance.trim() : '',
+        traits: typeof c.traits === 'string' ? c.traits.trim() : '',
+        storyRole: typeof c.storyRole === 'string' ? c.storyRole.trim() : '',
+        notes: Array.isArray(c.notes) ? c.notes.filter((n: unknown) => typeof n === 'string' && n.trim()).map((n: string) => n.trim()) : [],
+      }));
+    res.json({ characters });
+  } catch (error: any) {
+    console.error('Error extracting characters:', error);
+    res.status(500).json({ error: error.message || 'Failed to extract characters' });
   }
 });
 
@@ -1103,7 +1413,7 @@ app.post('/api/parse-story-file', async (req, res) => {
     );
 
     if (fileBase64 && !extractedText) {
-      const buffer = Buffer.from(fileBase64, 'base64');
+      const buffer = base64ToBytes(fileBase64);
 
       if (isImage) {
         // Image multimedia processing using Gemini Vision
@@ -1136,26 +1446,25 @@ app.post('/api/parse-story-file', async (req, res) => {
       ) {
         // Word documents (.docx or .doc)
         try {
-          const mammothResult = await mammoth.extractRawText({ buffer });
+          const mammoth = (await import('mammoth/mammoth.browser')).default;
+          const arrayBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+          const mammothResult = await mammoth.extractRawText({ arrayBuffer });
           extractedText = mammothResult.value;
         } catch (wordErr: any) {
           console.warn('Mammoth extraction notice:', wordErr);
-          extractedText = buffer.toString('utf-8');
+          extractedText = bytesToUtf8(buffer);
         }
       } else if (lowerName.endsWith('.pdf') || mimeType === 'application/pdf') {
         // PDF documents
         try {
-          const pdfParseModule = await import('pdf-parse');
-          const pdfParse = (pdfParseModule as any).default || (pdfParseModule as any);
-          const pdfData = await pdfParse(buffer);
-          extractedText = pdfData.text;
+          extractedText = await extractPdfText(buffer.slice());
         } catch (pdfErr: any) {
           console.warn('PDF parse notice:', pdfErr);
-          extractedText = buffer.toString('utf-8');
+          extractedText = bytesToUtf8(buffer);
         }
       } else {
         // Plain text / markdown / rtf fallback
-        extractedText = buffer.toString('utf-8');
+        extractedText = bytesToUtf8(buffer);
       }
     }
 
@@ -1514,28 +1823,3 @@ Demonstrate the trained author voice and response directives adhering strictly t
     res.status(500).json({ error: error.message || 'Failed to test style training' });
   }
 });
-
-// Setup Vite middleware in dev or static serving in prod
-async function startServer() {
-  const isProd = process.env.NODE_ENV === 'production';
-  const PORT = 3000;
-
-  if (!isProd) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    app.use(express.static(path.resolve(__dirname, 'dist')));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
-    });
-  }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server listening on http://0.0.0.0:${PORT}`);
-  });
-}
-
-startServer();

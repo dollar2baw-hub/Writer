@@ -12,6 +12,8 @@ import {
   Maximize2,
   Minimize2,
   RotateCcw,
+  Wand2,
+  ChevronDown,
 } from 'lucide-react';
 import {
   BookProject,
@@ -22,6 +24,18 @@ import {
 } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { apiFetch } from '../utils/apiKey';
+import { useBackHandler } from '../native/backButton';
+import {
+  DEFAULT_MODEL,
+  STEP2_MODELS,
+  Step2ModelId,
+  getModelInfo,
+  resolveStep2Model,
+} from '../ai/models';
+import { ModelPicker } from './ModelPicker';
+import { buildRelationshipsContext } from '../utils/relationships';
+import { charactersForChapter, collectStoryMemory } from '../utils/storyMemory';
+import type { ChapterMemory } from '../types/story';
 
 interface SceneGenModalProps {
   isOpen: boolean;
@@ -30,6 +44,8 @@ interface SceneGenModalProps {
   activeChapter?: Chapter;
   onInsertProse: (prose: string) => void;
   onStartNewChapterWithProse: (title: string, prose: string, act: string) => void;
+  /** Stores the records the AI made while scanning chapters, so they are not scanned again. */
+  onSaveChapterMemories: (memories: Record<string, ChapterMemory>) => void;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -41,6 +57,7 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   activeChapter,
   onInsertProse,
   onStartNewChapterWithProse,
+  onSaveChapterMemories,
   lang,
   themeMode,
 }) => {
@@ -54,7 +71,16 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   const [customInfoList, setCustomInfoList] = React.useState<string[]>(['']);
   const [selectedCharNames, setSelectedCharNames] = React.useState<string[]>([]);
   const [variationsCount, setVariationsCount] = React.useState<number>(3); // 1 to 5 variations
-  const [selectedModel, setSelectedModel] = React.useState<'gemini-3.8-flash' | 'gemini-3.1-flash-lite'>('gemini-3.8-flash');
+  const [selectedModel, setSelectedModel] = React.useState<Step2ModelId>(DEFAULT_MODEL);
+
+  // Step 2: a second model re-reads the drafted scene, then upgrades / edits / extends it
+  const [isStep2Open, setIsStep2Open] = React.useState(false);
+  const [step2Model, setStep2Model] = React.useState<Step2ModelId>(DEFAULT_MODEL);
+  const [step2Prompt, setStep2Prompt] = React.useState('');
+  const [isRefining, setIsRefining] = React.useState(false);
+  const [step2Error, setStep2Error] = React.useState<string | null>(null);
+  // Which tabs in `generatedScenes` came out of step 2 (so they can be labelled as such)
+  const [step2Indexes, setStep2Indexes] = React.useState<number[]>([]);
 
   // Output State
   const [generatedScenes, setGeneratedScenes] = React.useState<string[]>([]);
@@ -65,9 +91,14 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
   const [isExpandedOutput, setIsExpandedOutput] = React.useState(false);
 
   // Character list from Book
+  // Story characters plus the ones added to chapters up to the current one
   const allAvailableCharacters = React.useMemo(() => {
-    return currentBook?.characters || [];
-  }, [currentBook]);
+    return currentBook ? charactersForChapter(currentBook, activeChapter?.id) : [];
+  }, [currentBook, activeChapter?.id]);
+
+  // Memory pass: before writing, the AI scans the earlier chapters (see utils/storyMemory.ts)
+  const [scanProgress, setScanProgress] = React.useState<{ done: number; total: number } | null>(null);
+  const [memoryNote, setMemoryNote] = React.useState<string | null>(null);
 
   // Load and retain draft state across modal toggles and chapter modifications
   React.useEffect(() => {
@@ -92,7 +123,16 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
           setActiveVariationIndex(parsed.activeVariationIndex);
         }
         if (parsed.selectedModel) {
-          setSelectedModel(parsed.selectedModel);
+          setSelectedModel(resolveStep2Model(parsed.selectedModel));
+        }
+        if (parsed.step2Model) {
+          setStep2Model(resolveStep2Model(parsed.step2Model));
+        }
+        if (typeof parsed.step2Prompt === 'string') {
+          setStep2Prompt(parsed.step2Prompt);
+        }
+        if (Array.isArray(parsed.step2Indexes)) {
+          setStep2Indexes(parsed.step2Indexes.filter((n: unknown) => typeof n === 'number'));
         }
       } else {
         // First time initialization for this book
@@ -125,6 +165,9 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
         generatedScenes,
         activeVariationIndex,
         selectedModel,
+        step2Model,
+        step2Prompt,
+        step2Indexes,
       };
       localStorage.setItem(`scenegen_draft_${currentBook.id}`, JSON.stringify(draft));
     } catch {
@@ -140,7 +183,12 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
     generatedScenes,
     activeVariationIndex,
     selectedModel,
+    step2Model,
+    step2Prompt,
+    step2Indexes,
   ]);
+
+  useBackHandler(isOpen, onClose);
 
   if (!isOpen || !currentBook) return null;
 
@@ -181,6 +229,9 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
     setCustomInfoList(['']);
     setGeneratedScenes([]);
     setActiveVariationIndex(0);
+    setStep2Indexes([]);
+    setStep2Prompt('');
+    setStep2Error(null);
     if (allAvailableCharacters.length > 0) {
       if (activeChapter?.povCharacter) {
         const match = allAvailableCharacters.find(
@@ -200,11 +251,110 @@ export const SceneGenModal: React.FC<SceneGenModalProps> = ({
 
   const currentGeneratedScene = generatedScenes[activeVariationIndex] || '';
 
+  // Story + chapter setup sent with every AI call so both steps work from the same canon
+  const loadStoryMemory = async (model: Step2ModelId): Promise<string> => {
+    setScanProgress({ done: 0, total: 0 });
+    try {
+      const result = await collectStoryMemory(currentBook, activeChapter?.id, {
+        model,
+        onProgress: (done, total) => setScanProgress({ done, total }),
+      });
+      if (Object.keys(result.memories).length > 0) onSaveChapterMemories(result.memories);
+      setMemoryNote(
+        result.failed > 0
+          ? lang === 'vi'
+            ? `Không quét được ${result.failed} chương; AI dùng đoạn trích nguyên văn của các chương đó.`
+            : `${result.failed} chapter(s) could not be scanned; raw excerpts were used instead.`
+          : null
+      );
+      return result.context;
+    } finally {
+      setScanProgress(null);
+    }
+  };
+
+  const buildStoryPayload = (activeCharObjects: Character[], storyMemory: string) => ({
+    context: activeChapter?.content ? activeChapter.content.slice(-4000) : '',
+    genre: currentBook.genre,
+    style: currentBook.style,
+    maturityRating: currentBook.maturityRating,
+    activeCharacters: activeCharObjects,
+    pov: activeChapter?.povCharacter || currentBook.pov,
+    storyTitle: currentBook.title,
+    storySynopsis: currentBook.synopsis,
+    storyNotes: currentBook.notes,
+    storyCustomNotes: currentBook.customNotes,
+    relationshipsContext: buildRelationshipsContext(currentBook.relationshipMap, currentBook.characters || []),
+    chapterTitle: activeChapter?.title,
+    chapterSummary: activeChapter?.summary,
+    chapterNotes: activeChapter?.notes || activeChapter?.chapterAdjust?.chapterNotes,
+    chapterGoal: activeChapter?.chapterAdjust?.chapterGoal,
+    ongoingEvent: activeChapter?.chapterAdjust?.ongoingEvent,
+    adjustmentTags: activeChapter?.chapterAdjust?.adjustmentTags,
+    chapterLore: activeChapter?.chapterAdjust?.chapterLore || currentBook.lorebook,
+    chaptersContinuity:
+      storyMemory ||
+      (currentBook.chapters || [])
+        .map((c, i) => `Chương ${i + 1}: "${c.title}"${c.summary ? ` - Tóm tắt: ${c.summary}` : ''}`)
+        .join('\n'),
+  });
+
+  // Step 2: hand the scene on screen to a second model together with the author's request
+  const handleRunStep2 = async () => {
+    const source = currentGeneratedScene.trim();
+    const instruction = step2Prompt.trim();
+    if (!source || !instruction || isRefining || isGenerating) return;
+
+    setIsRefining(true);
+    setStep2Error(null);
+    try {
+      const activeCharObjects = allAvailableCharacters.filter((c) =>
+        selectedCharNames.includes(c.name)
+      );
+      const storyMemory = await loadStoryMemory(step2Model);
+      const res = await apiFetch('/api/refine-scene', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...buildStoryPayload(activeCharObjects, storyMemory),
+          model: step2Model,
+          sceneText: source,
+          instruction,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.text) {
+        throw new Error(data.error || (lang === 'vi' ? 'Bước 2 thất bại' : 'Step 2 failed'));
+      }
+
+      // Keep the original; the result becomes its own tab so the two can be compared (and refined again).
+      const newIndex = generatedScenes.length;
+      setGeneratedScenes((prev) => [...prev, data.text]);
+      setStep2Indexes((prev) => [...prev, newIndex]);
+      setActiveVariationIndex(newIndex);
+    } catch (err: any) {
+      console.error(err);
+      setStep2Error(err?.message || String(err));
+    } finally {
+      setIsRefining(false);
+    }
+  };
+
+  const getSceneTabLabel = (idx: number) => {
+    const step2Position = step2Indexes.indexOf(idx);
+    if (step2Position >= 0) {
+      return lang === 'vi' ? `Bước 2 · ${step2Position + 1}` : `Step 2 · ${step2Position + 1}`;
+    }
+    return lang === 'vi' ? `Phương án ${idx + 1}` : `Option ${idx + 1}`;
+  };
+
   const handleGenerate = async () => {
     if (!sceneDescribe.trim()) return;
     setIsGenerating(true);
     setGeneratedScenes([]);
     setActiveVariationIndex(0);
+    setStep2Indexes([]);
+    setStep2Error(null);
 
     try {
       const activeCharObjects = allAvailableCharacters.filter((c) =>
@@ -250,35 +400,17 @@ ${
 
 Task: Write finished narrative fiction prose for this scene in "${currentBook.style || 'Sensual & Steamy Romance'}" style, rated "${currentBook.maturityRating || '18+'}".`;
 
-      const chaptersContinuity = (currentBook.chapters || [])
-        .map((c, i) => `Chương ${i + 1}: "${c.title}"${c.summary ? ` - Tóm tắt: ${c.summary}` : ''}`)
-        .join('\n');
+      // Scan first, write second: the earlier chapters become the memory the scene is written from.
+      const storyMemory = await loadStoryMemory(selectedModel);
 
       const res = await apiFetch('/api/generate-prose', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          ...buildStoryPayload(activeCharObjects, storyMemory),
           model: selectedModel,
           prompt: promptDetails,
-          context: activeChapter?.content ? activeChapter.content.slice(-4000) : '',
-          genre: currentBook.genre,
-          style: currentBook.style,
-          maturityRating: currentBook.maturityRating,
           action: 'scene_beat',
-          activeCharacters: activeCharObjects,
-          pov: activeChapter?.povCharacter || currentBook.pov,
-          storyTitle: currentBook.title,
-          storySynopsis: currentBook.synopsis,
-          storyNotes: currentBook.notes,
-          storyCustomNotes: currentBook.customNotes,
-          chapterTitle: activeChapter?.title,
-          chapterSummary: activeChapter?.summary,
-          chapterNotes: activeChapter?.notes || activeChapter?.chapterAdjust?.chapterNotes,
-          chapterGoal: activeChapter?.chapterAdjust?.chapterGoal,
-          ongoingEvent: activeChapter?.chapterAdjust?.ongoingEvent,
-          adjustmentTags: activeChapter?.chapterAdjust?.adjustmentTags,
-          chapterLore: activeChapter?.chapterAdjust?.chapterLore || currentBook.lorebook,
-          chaptersContinuity,
           variationsCount,
         }),
       });
@@ -334,16 +466,16 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh] transition-colors pb-safe ${
+        className={`relative w-full @min-[640px]:max-w-2xl rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'
         }`}
       >
         {/* Mobile drag handle */}
-        <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+        <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
         {/* Header */}
         <div
@@ -370,7 +502,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-[11px] font-medium cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{lang === 'vi' ? 'Làm mới' : 'Reset'}</span>
+              <span className="hidden @min-[640px]:inline">{lang === 'vi' ? 'Làm mới' : 'Reset'}</span>
             </button>
             <button
               onClick={onClose}
@@ -382,7 +514,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
         </div>
 
         {/* Modal Form Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-4 @min-[640px]:p-5 space-y-4 text-xs custom-scrollbar">
           {/* Tên cảnh */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">
@@ -543,7 +675,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
             </div>
           )}
 
-          {/* Lựa chọn Model: 3.8 Flash vs 3.1 Flash Lite */}
+          {/* Lựa chọn Model viết cảnh (bước 1) */}
           <div
             className={`p-3 rounded-2xl border space-y-2 ${
               isLight ? 'bg-neutral-50/70 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
@@ -554,50 +686,16 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                 {lang === 'vi' ? 'Mô hình AI (Model)' : 'AI Model'}
               </span>
               <span className="text-[10px] text-amber-500 font-semibold">
-                {selectedModel === 'gemini-3.8-flash' ? '3.8 Flash' : '3.1 Flash Lite'}
+                {getModelInfo(selectedModel).short}
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedModel('gemini-3.8-flash')}
-                className={`py-2 px-2.5 rounded-xl border text-xs font-semibold flex flex-col items-start gap-0.5 transition-all cursor-pointer text-left ${
-                  selectedModel === 'gemini-3.8-flash'
-                    ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs'
-                    : isLight
-                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
-                    : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-850'
-                }`}
-              >
-                <div className="font-bold flex items-center justify-between w-full">
-                  <span>Gemini 3.8 Flash</span>
-                  {selectedModel === 'gemini-3.8-flash' && <span className="text-[10px]">✓</span>}
-                </div>
-                <span className={`text-[10px] ${selectedModel === 'gemini-3.8-flash' ? 'text-neutral-900 opacity-90' : 'text-neutral-400'}`}>
-                  {lang === 'vi' ? 'Mặc định • Mượt & Sâu sắc' : 'Default • Deep & Rich'}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedModel('gemini-3.1-flash-lite')}
-                className={`py-2 px-2.5 rounded-xl border text-xs font-semibold flex flex-col items-start gap-0.5 transition-all cursor-pointer text-left ${
-                  selectedModel === 'gemini-3.1-flash-lite'
-                    ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs'
-                    : isLight
-                    ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
-                    : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-850'
-                }`}
-              >
-                <div className="font-bold flex items-center justify-between w-full">
-                  <span>Gemini 3.1 Flash Lite</span>
-                  {selectedModel === 'gemini-3.1-flash-lite' && <span className="text-[10px]">✓</span>}
-                </div>
-                <span className={`text-[10px] ${selectedModel === 'gemini-3.1-flash-lite' ? 'text-neutral-900 opacity-90' : 'text-neutral-400'}`}>
-                  {lang === 'vi' ? 'Siêu nhẹ • Tránh quá tải' : 'Ultra-light • Fast quota'}
-                </span>
-              </button>
-            </div>
+            <ModelPicker
+              value={selectedModel}
+              onChange={setSelectedModel}
+              models={STEP2_MODELS}
+              lang={lang}
+              isLight={isLight}
+            />
           </div>
 
           {/* Số lượng phương án (1 - 5) */}
@@ -630,16 +728,28 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
             <button
               type="button"
               onClick={handleGenerate}
-              disabled={isGenerating || !sceneDescribe.trim()}
+              disabled={isGenerating || isRefining || !sceneDescribe.trim()}
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50 active:scale-98 min-h-[46px]"
             >
               <Sparkles className={`w-4 h-4 ${isGenerating ? 'animate-spin' : ''}`} />
               <span>
                 {isGenerating
-                  ? (lang === 'vi' ? 'Đang viết cảnh truyện...' : 'Generating Scene...')
+                  ? scanProgress
+                    ? scanProgress.total > 0
+                      ? (lang === 'vi'
+                          ? `Đang quét các chương trước (${scanProgress.done}/${scanProgress.total})...`
+                          : `Scanning earlier chapters (${scanProgress.done}/${scanProgress.total})...`)
+                      : (lang === 'vi' ? 'Đang nhớ lại các chương trước...' : 'Recalling earlier chapters...')
+                    : (lang === 'vi' ? 'Đang viết cảnh truyện...' : 'Generating Scene...')
                   : (lang === 'vi' ? `Tạo ${variationsCount} phương án cảnh` : `Generate ${variationsCount} Scene Variations`)}
               </span>
             </button>
+            <p className="mt-1.5 text-[10px] leading-normal text-neutral-500 dark:text-neutral-400">
+              {lang === 'vi'
+                ? 'Trước khi viết, AI quét các chương trước và ghi nhớ diễn biến, trạng thái nhân vật, tình tiết còn bỏ ngỏ. Chương đã quét được nhớ lại ngay, chỉ quét lại khi nội dung chương thay đổi.'
+                : 'Before writing, the AI scans the earlier chapters and remembers events, character states and open threads. Scanned chapters are reused until their text changes.'}
+            </p>
+            {memoryNote && <p className="mt-1 text-[10px] font-semibold text-rose-500">{memoryNote}</p>}
           </div>
 
           {/* Generated Result Preview */}
@@ -657,7 +767,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                       key={idx}
                       type="button"
                       onClick={() => setActiveVariationIndex(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer min-h-[32px] ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer min-h-[32px] shrink-0 whitespace-nowrap ${
                         activeVariationIndex === idx
                           ? 'bg-amber-500 text-neutral-950 font-bold shadow-2xs'
                           : isLight
@@ -665,7 +775,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                           : 'bg-neutral-900 text-neutral-400'
                       }`}
                     >
-                      {lang === 'vi' ? `Phương án ${idx + 1}` : `Option ${idx + 1}`}
+                      {getSceneTabLabel(idx)}
                     </button>
                   ))}
                 </div>
@@ -696,7 +806,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                 <div
                   className={`p-3.5 rounded-xl font-serif text-xs leading-relaxed overflow-y-auto whitespace-pre-wrap select-text border resize-y transition-all ${
                     isExpandedOutput
-                      ? 'min-h-[360px] max-h-[70vh]'
+                      ? 'min-h-[360px] max-h-[calc(70dvh/var(--ui-zoom))]'
                       : 'min-h-[140px] max-h-64'
                   } ${
                     isLight ? 'bg-white border-neutral-200 text-neutral-800' : 'bg-neutral-900 border-neutral-800 text-neutral-200'
@@ -707,7 +817,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
 
                 {/* Resize Hint & Expand toggle */}
                 <div className="flex items-center justify-between px-1 text-[10px] text-neutral-400">
-                  <span className="hidden sm:inline italic">
+                  <span className="hidden @min-[640px]:inline italic">
                     {lang === 'vi' ? 'Kéo góc phải bên dưới để kéo dãn ô đọc' : 'Drag corner to resize height'}
                   </span>
                   <button
@@ -749,6 +859,118 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                   <ArrowRight className="w-3.5 h-3.5" />
                   <span>{lang === 'vi' ? 'Chèn vào chương đang viết' : 'Insert into Chapter'}</span>
                 </button>
+              </div>
+
+              {/* BƯỚC 2: chọn model thứ hai để xem lại, nâng cấp, chỉnh sửa hoặc kéo dài cảnh đang hiển thị */}
+              <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setIsStep2Open(!isStep2Open)}
+                  aria-expanded={isStep2Open}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer min-h-[40px] transition-colors ${
+                    isLight
+                      ? 'bg-white border-amber-300 text-amber-700 hover:bg-amber-50'
+                      : 'bg-neutral-900 border-amber-500/40 text-amber-400 hover:bg-neutral-850'
+                  }`}
+                >
+                  <span className="flex items-center gap-1.5 min-w-0">
+                    <Wand2 className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">
+                      {lang === 'vi' ? 'Bước 2 · Xem lại & nâng cấp' : 'Step 2 · Review & upgrade'}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-1 shrink-0 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400">
+                    {getModelInfo(step2Model).short}
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isStep2Open ? 'rotate-180' : ''}`} />
+                  </span>
+                </button>
+
+                {isStep2Open && (
+                  <div className="space-y-2.5 animate-in fade-in">
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
+                      {lang === 'vi'
+                        ? `Model được chọn sẽ đọc lại "${getSceneTabLabel(activeVariationIndex)}" đang hiển thị ở trên, ghi nhớ nội dung rồi làm theo yêu cầu của bạn. Kết quả hiện thành một thẻ mới, bản gốc vẫn giữ nguyên.`
+                        : `The chosen model re-reads "${getSceneTabLabel(activeVariationIndex)}" shown above, then follows your request. The result opens as a new tab; the original stays.`}
+                    </p>
+
+                    <ModelPicker
+                      value={step2Model}
+                      onChange={setStep2Model}
+                      models={STEP2_MODELS}
+                      lang={lang}
+                      isLight={isLight}
+                      disabled={isRefining}
+                    />
+
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {(lang === 'vi'
+                        ? [
+                            ['Nâng cấp', 'Nâng cấp văn phong: câu chữ mượt hơn, miêu tả và cảm xúc sâu hơn, giữ nguyên diễn biến.'],
+                            ['Kéo dài', 'Kéo dài cảnh: giữ nguyên phần đã có, viết tiếp và đào sâu thêm tình tiết, lời thoại.'],
+                            ['Sửa lỗi', 'Rà soát và sửa lỗi: lặp từ, câu lủng củng, chi tiết mâu thuẫn với thiết lập truyện.'],
+                          ]
+                        : [
+                            ['Upgrade', 'Upgrade the prose: smoother sentences, deeper description and emotion, same events.'],
+                            ['Extend', 'Extend the scene: keep what is there, continue it and deepen the beats and dialogue.'],
+                            ['Fix', 'Review and fix: repetition, clumsy sentences, details that contradict the story setup.'],
+                          ]
+                      ).map(([label, text]) => (
+                        <button
+                          key={label}
+                          type="button"
+                          onClick={() => setStep2Prompt(text)}
+                          disabled={isRefining}
+                          className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer min-h-[32px] disabled:opacity-50 ${
+                            isLight
+                              ? 'bg-neutral-100 border-neutral-300 text-neutral-700 hover:bg-neutral-200'
+                              : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <textarea
+                      value={step2Prompt}
+                      onChange={(e) => setStep2Prompt(e.target.value)}
+                      disabled={isRefining}
+                      rows={3}
+                      placeholder={
+                        lang === 'vi'
+                          ? 'Nhập điều bạn muốn model này làm với cảnh trên (vd: kéo dài lên khoảng 2000 từ, thêm đối thoại căng thẳng hơn)...'
+                          : 'Tell this model what to do with the scene above (e.g. extend to about 2000 words, sharper dialogue)...'
+                      }
+                      className={`w-full p-3 rounded-xl border text-xs outline-none resize-y leading-relaxed select-text transition-colors ${
+                        isLight
+                          ? 'bg-white border-neutral-300 text-neutral-900 focus:border-amber-500'
+                          : 'bg-neutral-900 border-neutral-800 text-neutral-100 focus:border-amber-500'
+                      }`}
+                    />
+
+                    {step2Error && (
+                      <p role="alert" className="text-[11px] text-rose-500 bg-rose-500/10 border border-rose-500/30 rounded-lg px-2.5 py-2 break-words select-text">
+                        {step2Error}
+                      </p>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleRunStep2}
+                      disabled={isRefining || isGenerating || !step2Prompt.trim() || !currentGeneratedScene.trim()}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50 active:scale-98 min-h-[44px]"
+                    >
+                      <Wand2 className={`w-4 h-4 ${isRefining ? 'animate-spin' : ''}`} />
+                      <span>
+                        {isRefining
+                          ? (lang === 'vi' ? 'Đang xem lại & viết...' : 'Reviewing & writing...')
+                          : (lang === 'vi'
+                              ? `Chạy bước 2 với ${getModelInfo(step2Model).short}`
+                              : `Run step 2 with ${getModelInfo(step2Model).short}`)}
+                      </span>
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           )}
