@@ -14,6 +14,7 @@ import {
   Sun,
   Moon,
   Languages,
+  Layers,
   CheckCircle2,
   Scaling,
   Minus,
@@ -23,6 +24,7 @@ import { AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { getCustomApiKey, setCustomApiKey, clearCustomApiKey, apiFetch } from '../utils/apiKey';
 import { ClaudeKeySection } from './ClaudeKeySection';
+import { SKINS, SkinId, loadSkin, saveSkin } from '../theme/skin';
 import { APP_NAME, APP_VERSION } from '../appInfo';
 import { useBackHandler } from '../native/backButton';
 import { UI_SCALE_MIN, UI_SCALE_STEP, effectiveUiScale, maxUiScaleForWindow } from '../utils/uiScale';
@@ -51,6 +53,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const t = getTranslation(lang);
   const isLight = themeMode === 'light';
 
+  const [skin, setSkin] = React.useState<SkinId>(loadSkin);
   const [apiKeyInput, setApiKeyInput] = React.useState('');
   const [showKeyText, setShowKeyText] = React.useState(false);
   const [savedKey, setSavedKey] = React.useState('');
@@ -207,6 +210,45 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <Moon className="w-4 h-4" />
                 <span>{t.darkMode}</span>
               </button>
+            </div>
+          </div>
+
+          {/* Chủ đề hình ảnh */}
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="relative flex items-center justify-center min-h-[24px]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <Layers className="w-4 h-4 text-amber-500" />
+                <span>{lang === 'vi' ? 'Chủ đề' : 'Theme'}</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              {SKINS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  disabled={!s.ready}
+                  onClick={() => {
+                    saveSkin(s.id);
+                    setSkin(s.id);
+                  }}
+                  title={s.ready ? undefined : lang === 'vi' ? 'Đang vẽ, sắp có' : 'Coming soon'}
+                  className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed ${
+                    skin === s.id
+                      ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
+                      : isLight
+                      ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                      : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:bg-neutral-800'
+                  }`}
+                >
+                  <span>{lang === 'vi' ? s.vi : s.en}</span>
+                  {!s.ready && <span className="text-[10px] font-semibold opacity-80">{lang === 'vi' ? '(sắp có)' : '(soon)'}</span>}
+                </button>
+              ))}
             </div>
           </div>
 

@@ -161,6 +161,7 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 06 | [handoffs/06-codex-tao-lai.md](handoffs/06-codex-tao-lai.md) | Codex | Xong 8/8 đạt; Claude hậu kỳ và gắn vào app. Ảnh thô lưu ở `design/raw/06/` (không đóng gói vào app) |
 | 07 | [handoffs/07-codex-thanh-tren-trang-tri.md](handoffs/07-codex-thanh-tren-trang-tri.md) | Codex | Xong 12/12 đạt; Claude hậu kỳ (toolbar/tb-band*, well*, deco/) và gắn vào app. Ảnh thô ở `design/raw/07/` |
 | 08 | [handoffs/08-codex-icon-dien-thoai.md](handoffs/08-codex-icon-dien-thoai.md) | Codex | Xong 37/37 đạt (maximize/minimize vẽ ngược, Claude đổi tên). Đã gắn: 60 icon nét bút thay toàn bộ icon lucide; khung điện thoại ở `mobile/`. Ảnh thô ở `design/raw/08/` |
+| 09 | [handoffs/09-codex-giang-sinh.md](handoffs/09-codex-giang-sinh.md) | Codex | Đã giao: chủ đề Giáng sinh, 47 mục theo khuôn KHUON-GIAO-DIEN (icon dùng lại). Code: `skin-xmas` sinh từ tuTien.css bằng `scripts/gen-skin.mjs`, nút đổi chủ đề trong Cài đặt (tạm "sắp có") |
 
 Danh mục toàn bộ asset (đã có / chưa gắn / còn thiếu): [DANH-MUC-ASSET.md](DANH-MUC-ASSET.md).
 

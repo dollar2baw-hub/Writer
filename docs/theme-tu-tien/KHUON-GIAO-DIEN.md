@@ -201,3 +201,37 @@ Bảng ghép tên icon lucide → tên file nằm ở `src/theme/tuTien.css` m�
 | **Cộng** | **40 ảnh gốc + 60 icon** |
 
 Claude tự làm các bản trạng thái (hover, pressed, disabled…) và sáng/tối từ ảnh gốc, như quy trình hiện tại.
+
+---
+
+## Thêm một chủ đề mới (cách code đang làm)
+
+1. Ảnh của chủ đề đặt trong `public/assets/theme-<ten>/`. Cấu trúc thư mục, tên file và số cắt **giống hệt** `public/assets/theme/` (xem các mục trên).
+2. Chạy `node scripts/gen-skin.mjs <ten>`. Lệnh sinh ra `src/theme/skin-<ten>.gen.css`:
+   - chép mọi luật của `tuTien.css`;
+   - thêm lớp `html.skin-<ten>` vào trước mỗi luật;
+   - đổi mọi đường dẫn ảnh sang thư mục mới.
+
+   Thứ tự ưu tiên giữ nguyên, nên giao diện giống hệt, chỉ khác hình.
+3. Import file sinh ra trong `src/main.tsx`, rồi thêm chủ đề vào `SKINS` ở `src/theme/skin.ts`. Nút trong **Cài đặt → Chủ đề** tự hiện.
+4. Màu riêng của chủ đề, nếu cần, viết trong một file nhỏ `src/theme/skin-<ten>.css` (không sửa file `.gen.css`).
+5. Mỗi khi sửa `tuTien.css`, chạy lại bước 2.
+
+## Hậu kỳ của Claude: việc phải kiểm trước khi gắn ảnh (rút từ bản Android)
+
+Đây là việc của Claude, không giao cho Codex.
+
+- **Nền trong suốt sạch:**
+  - không còn ô nền đen hay vuông quanh vật;
+  - không còn viền màu (xanh/trắng) ở mép sau khi tách nền.
+
+  Cách kiểm: soi kênh alpha và ghép thử lên cả nền sáng lẫn tối.
+- **9-slice thật, không kéo giãn cả ảnh:**
+  - độ rộng viền hiển thị phải nhỏ hơn nửa chiều cao/rộng của nút trên **mọi** cỡ màn hình;
+  - nút thấp trên điện thoại dùng bản `-sm` hoặc giảm số cắt tương ứng;
+  - kiểm bằng ảnh chụp ở 360–412 px rộng.
+- **Không chen, không tràn khung:**
+  - nút điện thoại có vùng bấm tối thiểu 40 px và khoảng cách tối thiểu 6 px;
+  - hàng nút quá dài thì xuống dòng hoặc cuộn ngang, không đẩy ra ngoài khung;
+  - phần `outset` của nút không được đè lên khung chứa.
+- Chụp lại cả máy tính và điện thoại, sáng và tối, rồi mới báo người dùng.
