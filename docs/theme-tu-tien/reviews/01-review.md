@@ -2,7 +2,8 @@
 
 - **Người kiểm tra:** Claude · **Ngày:** 2026-12-07
 - **Brief:** [`../handoffs/01-codex-nen-tang.md`](../handoffs/01-codex-nen-tang.md)
-- **Kết quả chung:** 7/18 đạt, 11/18 cần sửa. Màu sắc đúng hướng thanh lục sơn thuỷ; lỗi chủ yếu là ghép ảnh lộ khung và logo ấn triện quá "vector".
+- **Kết quả chung:** 7/18 đạt, 11/18 cần sửa → **Claude đã tự sửa cả 11 file theo yêu cầu của người dùng** (xem mục cuối); hiện 18/18 đạt.
+- Lúc nộp: 7/18 đạt, 11/18 cần sửa. Màu sắc đúng hướng thanh lục sơn thuỷ; lỗi chủ yếu là ghép ảnh lộ khung và logo ấn triện quá "vector".
 
 ## Đã đo
 
@@ -34,9 +35,16 @@
 | `app-icons/splash.png` | 🔁 | Mảnh núi dán vào lệch phải, **cạnh phải và cạnh trên cắt thẳng** (x≈2280). Cần cảnh núi trải hết bề ngang, chân tan vào giấy; chi tiết chính vẫn trong vùng 1200 × 1200 ở giữa. |
 | `app-icons/splash-dark.png` | 🔁 | Cùng lỗi như bản sáng, thêm **khung vuông quanh trăng** và trăng dính sát logo. Đưa trăng lên cao, cách xa ấn. |
 
-## Việc Codex cần làm (đợt 01b)
+## Việc cần làm (đợt 01b) — đã xong, do Claude làm
 
 1. Sửa `bg-mountains-dark-desktop.webp`.
 2. Làm lại `brand-seal.svg` + `brand-seal-mono.svg`, rồi dựng lại toàn bộ 8 file `app-icons/` từ logo mới.
 3. Khi dựng `icon-background`, `splash`, `splash-dark`: không dán mảnh ảnh hình chữ nhật; mọi cảnh núi phải tan mềm vào nền.
 4. Ghi đè đúng tên file cũ, cập nhật `MANIFEST.md` và `_preview.png`. Không đụng 7 file đã đạt.
+
+## Kết quả sửa (Claude, 2026-12-07)
+
+- Nền tối máy tính: chuyển sắc mềm quanh mép khối giữa, giữ chi tiết núi/trăng/lầu các/hạc.
+- Ấn triện: vẽ lại bằng SVG (filter `feTurbulence` cho mép sần và vân son), núi hai đỉnh + bút lông + nét sương + viền trong đứt. Favicon là bản giản lược không filter.
+- Icon app và màn chờ: dựng lại từ logo mới, núi lấy từ hình nền đã đạt và cho tan mềm vào nền; tiền cảnh icon Android nằm trong bán kính 304 px (giới hạn 338).
+- Bản gốc của Codex: `public/assets/theme/_source/01-codex-v1/` trên máy.
