@@ -163,3 +163,5 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 08 | [handoffs/08-codex-icon-dien-thoai.md](handoffs/08-codex-icon-dien-thoai.md) | Codex | Xong 37/37 đạt (maximize/minimize vẽ ngược, Claude đổi tên). Đã gắn: 60 icon nét bút thay toàn bộ icon lucide; khung điện thoại ở `mobile/`. Ảnh thô ở `design/raw/08/` |
 
 Danh mục toàn bộ asset (đã có / chưa gắn / còn thiếu): [DANH-MUC-ASSET.md](DANH-MUC-ASSET.md).
+
+Khuôn vị trí, nút bấm và thông số ảnh để làm chủ đề khác: [KHUON-GIAO-DIEN.md](KHUON-GIAO-DIEN.md).

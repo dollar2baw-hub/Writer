@@ -1855,3 +1855,9 @@ html.writree .fixed.inset-0 button.tt-add-box:hover { filter: brightness(1.3); }
 html.writree .fixed.inset-0 button.tt-add-box svg { color: #f0c870 !important; width: 16px; height: 16px; }
 /* Left-aligned dialog titles (Chapter setup, Chapters, Download) clear the frame's corner glyph. */
 html.writree .fixed.inset-0 > .shadow-2xl > .border-b > div.items-center:first-child:not(:only-child) { padding-left: 44px; }
+html.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box {
+  border-image-slice: 24 fill !important;
+  border-image-width: 6px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: stretch !important;
+}
