@@ -39,6 +39,8 @@ Giống brief 02 mục 3 (PNG RGBA, @2x, `-light`/`-dark`, không chữ, không 
 
 ### B. Nút và ô nhập đậm — `ui3/buttons/`, `ui3/inputs/`
 
+> **Cập nhật:** các nút (`btn-*-ornate`, `btn-round-ornate`) đã chuyển sang [brief 04](04-codex-nut-bam.md). Ở đợt này chỉ làm `input-ornate` và `select-arrow-ornate`.
+
 | Tên | Kích thước @2x | Cắt đề xuất | Trạng thái | Ghi chú |
 |---|---|---|---|---|
 | `btn-primary-ornate` | 320 × 96 | trên/dưới 28, trái/phải 72 | normal, hover, pressed, disabled | Nút chính dạng **lệnh bài/biển gỗ sơn son**: nền chu sa có vân, viền kim dày, **hai đầu là mây cuộn kim nhũ** (nằm trọn trong vùng cắt trái/phải). Hover sáng hơn + ánh kim; pressed tối, lún. |

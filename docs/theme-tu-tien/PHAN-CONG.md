@@ -140,4 +140,5 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | (cũ) | `docs/codex-ui-thuy-mac.md` trên máy | Codex | Bị loại 2026-12-07: đơn sắc, không đúng yêu cầu có màu |
 | 01 | [handoffs/01-codex-nen-tang.md](handoffs/01-codex-nen-tang.md) | Codex | 18/18 đạt (11 file Claude sửa) — xem [reviews/01-review.md](reviews/01-review.md); đã gắn vào app |
 | 02 | [handoffs/02-codex-khung-nut.md](handoffs/02-codex-khung-nut.md) | Codex | Xong, đã gắn vào app (trừ `frame-sheet` lệch nét) |
-| 03 | [handoffs/03-codex-hoa-tiet-dam.md](handoffs/03-codex-hoa-tiet-dam.md) | Codex | Chờ bắt đầu — người dùng thấy bộ 02 còn đơn điệu |
+| 03 | [handoffs/03-codex-hoa-tiet-dam.md](handoffs/03-codex-hoa-tiet-dam.md) | Codex | Chờ bắt đầu — người dùng thấy bộ 02 còn đơn điệu (phần nút chuyển sang 04) |
+| 04 | [handoffs/04-codex-nut-bam.md](handoffs/04-codex-nut-bam.md) | Codex | Chờ bắt đầu — bộ nút có hình (lệnh bài, cuộn thư, ngọc bội, ấn triện) + icon nét bút |
