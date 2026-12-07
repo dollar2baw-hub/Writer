@@ -1404,3 +1404,52 @@ html.writree div.tt-ai-foot > button.from-amber-500 { color: #173246 !important;
 html.writree div.tt-ai-foot > button.from-amber-500 svg { color: #173246 !important; }
 html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 span,
 html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-800 span { color: #fff9e6 !important; }
+
+/* Round 06 redo: new toolbar bar art is 1117×112 with ~150px carved caps at each end. */
+html.writree div.tt-tb.tt-tb {
+  border-image: var(--t5-tb-bar-normal) 0 150 0 150 fill / 0 75px stretch !important;
+  padding-left: 80px !important;
+  padding-right: 80px !important;
+}
+@media (max-width: 1360px) {
+  html.writree div.tt-tb.tt-tb { padding-left: 72px !important; padding-right: 72px !important; }
+}
+/* Dark fields now have their own art (dark silk on a rosewood frame): use it again. */
+html.writree.dark {
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-dark.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-dark.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-dark.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-dark.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-dark.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-dark.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-dark.png');
+}
+html.writree.dark .dk-textarea,
+html.writree.dark .fixed.inset-0 textarea {
+  border-image: var(--t5-field-area-normal) 40 fill / 20px stretch !important;
+  background: transparent !important;
+  padding: 18px 20px !important;
+}
+html.writree.dark .dk-row-input,
+html.writree.dark .fixed.inset-0 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.writree.dark .fixed.inset-0 select {
+  border-image: var(--t5-field-line-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  background: transparent !important;
+  padding-left: 16px !important;
+}
+html.writree.dark .dk-textarea:hover,
+html.writree.dark .fixed.inset-0 textarea:hover { border-image-source: var(--t5-field-area-hover) !important; }
+html.writree.dark .dk-textarea:focus,
+html.writree.dark .fixed.inset-0 textarea:focus { border-image-source: var(--t5-field-area-focus) !important; }
+html.writree.dark .dk-row-input:hover,
+html.writree.dark .fixed.inset-0 input:hover,
+html.writree.dark .fixed.inset-0 select:hover { border-image-source: var(--t5-field-line-hover) !important; }
+html.writree.dark .dk-row-input:focus,
+html.writree.dark .fixed.inset-0 input:focus,
+html.writree.dark .fixed.inset-0 select:focus { border-image-source: var(--t5-field-line-focus) !important; }
+html.writree .tt-tb .tt-tb-slip {
+  border-image-slice: 24 60 24 60 fill !important;
+  border-image-width: 12px 30px !important;
+  padding: 0 24px !important;
+}
+html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 22px !important; }

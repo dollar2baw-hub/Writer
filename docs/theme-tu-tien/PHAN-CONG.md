@@ -158,4 +158,4 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 03 | [handoffs/03-codex-hoa-tiet-dam.md](handoffs/03-codex-hoa-tiet-dam.md) | Codex | Chờ bắt đầu — người dùng thấy bộ 02 còn đơn điệu (phần nút chuyển sang 04) |
 | 04 | [handoffs/04-codex-nut-bam.md](handoffs/04-codex-nut-bam.md) | Codex | Lần 2 đạt, đã gắn vào app (lần 1 dựng bằng code bị loại) |
 | 05 | [handoffs/05-codex-thanh-cong-cu-o.md](handoffs/05-codex-thanh-cong-cu-o.md) | Codex | Xong, đã gắn vào app; một số ảnh cần tạo lại → 06 — xem [reviews/05-review.md](reviews/05-review.md) |
-| 06 | [handoffs/06-codex-tao-lai.md](handoffs/06-codex-tao-lai.md) | Codex | Chờ bắt đầu — tạo lại 8 ảnh (nền thanh trên, thẻ trúc, ấn Lưu, dòng tiến độ, ô nhập tối); chỉ tạo ảnh |
+| 06 | [handoffs/06-codex-tao-lai.md](handoffs/06-codex-tao-lai.md) | Codex | Xong 8/8 đạt; Claude hậu kỳ và gắn vào app. Ảnh thô lưu ở `design/raw/06/` (không đóng gói vào app) |
