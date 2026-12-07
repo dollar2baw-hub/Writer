@@ -1861,3 +1861,7 @@ html.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box.tt-add-
   border-image-outset: 0 !important;
   border-image-repeat: stretch !important;
 }
+
+/* Round 10: the redrawn command token is taller than the scroll; trim its outset in dialogs so a
+ * selected option sits level with its unselected neighbours. */
+html.writree .fixed.inset-0 button.bg-amber-500:not(.tt-tb-save) { border-image-outset: 5px 0 !important; box-shadow: none !important; }

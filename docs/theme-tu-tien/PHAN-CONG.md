@@ -162,7 +162,7 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 07 | [handoffs/07-codex-thanh-tren-trang-tri.md](handoffs/07-codex-thanh-tren-trang-tri.md) | Codex | Xong 12/12 đạt; Claude hậu kỳ (toolbar/tb-band*, well*, deco/) và gắn vào app. Ảnh thô ở `design/raw/07/` |
 | 08 | [handoffs/08-codex-icon-dien-thoai.md](handoffs/08-codex-icon-dien-thoai.md) | Codex | Xong 37/37 đạt (maximize/minimize vẽ ngược, Claude đổi tên). Đã gắn: 60 icon nét bút thay toàn bộ icon lucide; khung điện thoại ở `mobile/`. Ảnh thô ở `design/raw/08/` |
 | 09 | [handoffs/09-codex-giang-sinh.md](handoffs/09-codex-giang-sinh.md) | Codex | Xong, đã gắn: ảnh thô ở design/raw/09-xmas, hậu kỳ bằng `scripts/build-skin-xmas.py` → public/assets/theme-xmas/ (cùng tên file/kích thước với bộ tu tiên), sửa màu chữ ở `src/theme/skin-xmas.css`. Bật trong Cài đặt → Chủ đề → Giáng sinh |
-| 10 | [handoffs/10-codex-nut-tu-tien.md](handoffs/10-codex-nut-tu-tien.md) | Codex | Đã giao: vẽ lại 11 nút Tu tiên (V-50…V-59) theo mẫu cũ, ảnh thô vào raw/10-nut-tu-tien/ |
+| 10 | [handoffs/10-codex-nut-tu-tien.md](handoffs/10-codex-nut-tu-tien.md) | Codex | Xong, đã gắn: ảnh thô ở design/raw/10-nut-tu-tien, hậu kỳ bằng `scripts/build-tutien-buttons.py` (ghi đè buttons/text, group, icon, giữ kích thước + khung có màu của ảnh cũ) |
 
 Danh mục toàn bộ asset (đã có / chưa gắn / còn thiếu): [DANH-MUC-ASSET.md](DANH-MUC-ASSET.md).
 

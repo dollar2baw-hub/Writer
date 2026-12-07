@@ -1996,3 +1996,5 @@ html.skin-xmas.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-b
   border-image-outset: 0 !important;
   border-image-repeat: stretch !important
 }
+html.skin-xmas.writree .fixed.inset-0 button.bg-amber-500:not(.tt-tb-save) { border-image-outset: 5px 0 !important; box-shadow: none !important
+}
