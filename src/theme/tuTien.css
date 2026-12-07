@@ -798,3 +798,72 @@ html.desktop .dk-segment {
 html.desktop .dk-segment button.is-on {
   border-image: var(--tt-seg-thumb) 24 40 fill / 12px 20px stretch;
 }
+
+/* Round 04 redo: painted objects are pale (scroll, jade, pendant) in both themes, so text on them
+ * is ink-coloured regardless of light/dark; only the cinnabar command token keeps ivory text. */
+html.desktop .dk-btn:not(.is-primary),
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600) {
+  color: #3a2414 !important;
+  text-shadow: none;
+  font-weight: 600;
+}
+html.desktop .dk-btn:not(.is-primary):disabled { color: rgba(58, 36, 20, 0.45) !important; }
+html.desktop .dk-btn kbd { color: inherit; opacity: 0.7; background: transparent; border-color: currentColor; }
+html.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) { color: #173246 !important; font-weight: 600; }
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500,
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-500 { color: #8e2a1c !important; }
+html.desktop .dk-icon-btn,
+html.desktop .dk-icon-btn:hover,
+html.desktop .dk-icon-btn.is-on { color: #2b2a28; }
+html.desktop .dk-icon-btn.is-on { color: #8e2a1c; }
+html.desktop .dk-chip,
+html.desktop .dk-segment button,
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) { color: #1f3a36 !important; }
+html.desktop .dk-segment button.is-on { color: #8e2a1c !important; font-weight: 600; }
+
+/* Round 04 redo: the painted objects carry transparent margins above/below (~18px @2x), so draw
+ * them at natural scale with a vertical outset instead of squashing them into the box. */
+html.desktop .dk-btn,
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600) {
+  height: auto;
+  min-height: 34px;
+  border-image-width: 13px 36px !important;
+  border-image-outset: 7px 0 !important;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+html.desktop .dk-btn.is-primary,
+html.writree button.bg-amber-500, html.writree button.bg-amber-400, html.writree button.bg-amber-600,
+html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600,
+html.writree .from-amber-500.to-rose-600 {
+  min-height: 36px;
+  border-image-width: 15px 40px !important;
+  border-image-outset: 8px 0 !important;
+}
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500 {
+  min-height: 34px;
+  border-image-width: 14px 24px !important;
+  border-image-outset: 7px 0 !important;
+}
+html.desktop .dk-chip,
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) {
+  min-height: 28px;
+  border-image-width: 12px 18px !important;
+  border-image-outset: 4px 0 !important;
+  margin: 3px 0;
+}
+html.desktop .dk-segment {
+  min-height: 36px;
+  border-image-width: 14px 28px;
+  border-image-outset: 4px 0;
+  padding: 4px 14px;
+  align-items: center;
+}
+html.desktop .dk-segment button { min-height: 26px; padding: 0 12px; }
+html.desktop .dk-segment button.is-on {
+  border-image-width: 12px 20px;
+  border-image-outset: 5px 4px;
+}
