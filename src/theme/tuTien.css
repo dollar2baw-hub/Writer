@@ -1855,3 +1855,104 @@ html.writree .fixed.inset-0 button.tt-add-box:hover { filter: brightness(1.3); }
 html.writree .fixed.inset-0 button.tt-add-box svg { color: #f0c870 !important; width: 16px; height: 16px; }
 /* Left-aligned dialog titles (Chapter setup, Chapters, Download) clear the frame's corner glyph. */
 html.writree .fixed.inset-0 > .shadow-2xl > .border-b > div.items-center:first-child:not(:only-child) { padding-left: 44px; }
+
+/* ------------------------------------------------------------------------------------------
+ * 11. Phone layout (Android app, html.writree without .desktop).
+ *     The layers above were tuned for the desktop frame; here the phone gets its own fit:
+ *     a top bar of sunken wells, a two-row writing toolbar with nothing scrolling sideways,
+ *     smaller dialog ornaments, and room for the system bars.
+ * ---------------------------------------------------------------------------------------- */
+
+/* Top bar: every button is a sunken well; the active mode turns cinnabar. */
+html.writree:not(.desktop) header button.tt-m-key,
+html.writree:not(.desktop) header button.tt-m-chapter {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  min-height: 42px;
+}
+html.writree:not(.desktop) header button.tt-m-key {
+  color: #e9dcc0 !important;
+  min-width: 42px;
+  padding: 0 6px !important;
+}
+html.writree.writree:not(.desktop) header button.tt-m-key {
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important;
+}
+html.writree.writree:not(.desktop) header button.tt-m-key.is-on {
+  border-image: var(--t7-well-sq-on) 24 fill / 6px stretch !important;
+  color: #fff3d6 !important;
+}
+html.writree.writree:not(.desktop) header button.tt-m-chapter {
+  border-image: var(--t7-well) 24 fill / 6px stretch !important;
+  padding: 0 8px !important;
+  color: #f1e7d2 !important;
+}
+html.writree:not(.desktop) header button.tt-m-age { font-size: 12px; letter-spacing: 0.02em; }
+html.writree:not(.desktop) header button:is(.tt-m-key, .tt-m-chapter):active { filter: brightness(0.85); }
+html.writree:not(.desktop) header button.tt-m-chapter .text-amber-500 { color: #f6d98b !important; }
+
+/* Writing toolbar: two rows (count + undo/redo/save/fullscreen, then scene/size/fonts). */
+@media (max-width: 767px) {
+  html.writree.writree.writree:not(.desktop) div.tt-tb.tt-tb {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px 10px 8px !important;
+    row-gap: 6px !important;
+    column-gap: 6px !important;
+    background-size: 100% 100% !important;
+  }
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div {
+    gap: 6px !important;
+    height: auto !important;
+  }
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div:first-child {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: center;
+    gap: 6px !important;
+    justify-content: flex-start !important;
+    padding-left: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div:first-child > span { display: inline !important; }
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 {
+    width: 100% !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important;
+  }
+  html.writree:not(.desktop) .tt-tb .tt-tb-slip { padding: 0 7px !important; }
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 > button.tt-tb-slip { width: 46px !important; min-width: 46px; padding: 0 !important; justify-content: center; }
+  html.writree:not(.desktop) .tt-tb .tt-tb-key { min-width: 34px !important; }
+}
+
+/* Dialogs: a smaller peach branch tucked into the corner so it never sits on the title. */
+@media (max-width: 639px) {
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl.border::after {
+    top: -2px;
+    right: 6px;
+    width: 120px;
+    height: 80px;
+    opacity: 0.55;
+  }
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 h2 { font-size: 19px; }
+  /* Two buttons side by side in a sheet footer: keep both readable on a 360 px screen. */
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .border-t button { padding-left: 26px !important; padding-right: 26px !important; }
+}
+
+/* Touch: no sticky hover tint after a tap, no grey flash. */
+html.writree:not(.desktop) { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) {
+  html.writree:not(.desktop) button:hover { filter: none; }
+}
