@@ -1049,7 +1049,7 @@ html.writree .tt-tb .tt-tb-save {
   padding: 0 !important;
   justify-content: center;
   border: 0 !important;
-  border-image: none !important;
+  border-image-source: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   background: var(--t5-tb-seal-save-normal) center / contain no-repeat !important;
@@ -1453,3 +1453,142 @@ html.writree .tt-tb .tt-tb-slip {
   padding: 0 24px !important;
 }
 html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 22px !important; }
+
+/* ==========================================================================================
+ * 8. Calmer pass (user feedback 2026-12-07):
+ *    - no squiggly cloud marks / cloud dividers anywhere: plain gold hairlines instead;
+ *    - writing page framed by a square double gold rule (no carved corners);
+ *    - writing toolbar = square-cornered recessed lacquer band, exactly as wide as the text
+ *      column, joined to the page; its controls are sunken wells (like the approved stats
+ *      tray) that turn cinnabar when on;
+ *    - any selected option in dialogs (amber border) shows the cinnabar token.
+ * ========================================================================================== */
+html.writree {
+  --tt-cloud: none;
+  --tt-divider: linear-gradient(transparent calc(50% - 0.5px), rgba(216, 178, 90, 0.45) calc(50% - 0.5px), rgba(216, 178, 90, 0.45) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  --tt-well: linear-gradient(180deg, rgba(12, 6, 3, 0.55), rgba(12, 6, 3, 0.3));
+  --tt-well-line: rgba(216, 178, 90, 0.5);
+  --tt-well-text: #e9d8b4;
+}
+html.writree.light {
+  --tt-divider: linear-gradient(transparent calc(50% - 0.5px), rgba(143, 106, 34, 0.45) calc(50% - 0.5px), rgba(143, 106, 34, 0.45) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+html.writree .fixed.inset-0 label.uppercase::before,
+html.writree .fixed.inset-0 .uppercase.tracking-wider > span:only-child::before,
+html.desktop .dk-section-head > span:first-child::before,
+html.desktop .dk-card-title > span:first-child::before { display: none !important; }
+
+/* Page: square double gold rule instead of the carved frame-page art. */
+html.desktop .dk-center {
+  border: 1px solid rgba(216, 178, 90, 0.7) !important;
+  border-image-source: none !important;
+  outline: 1px solid rgba(216, 178, 90, 0.25);
+  outline-offset: -6px;
+}
+html.writree.light .desktop .dk-center,
+html.writree.light.desktop .dk-center { border-color: rgba(143, 106, 34, 0.6) !important; outline-color: rgba(143, 106, 34, 0.22); }
+
+/* Toolbar band. */
+html.writree.writree div.tt-tb.tt-tb {
+  border-image-source: none !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--tt-well-line) !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #3a1610, #2a0f0b) !important;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(216, 178, 90, 0.18) !important;
+  outline: 1px solid rgba(216, 178, 90, 0.18);
+  outline-offset: 3px;
+  height: 48px;
+  min-height: 48px;
+  margin: 26px 40px 6px !important;
+  padding: 0 14px !important;
+  justify-content: space-between !important;
+  column-gap: 10px !important;
+}
+html.writree.light div.tt-tb.tt-tb {
+  background: linear-gradient(180deg, #5a2418, #47190f) !important;
+}
+html.writree .tt-tb > div { gap: 10px !important; }
+@media (max-width: 1360px) {
+  html.writree.writree div.tt-tb.tt-tb { padding: 0 10px !important; margin: 26px 28px 6px !important; }
+  html.writree .tt-tb > div { gap: 6px !important; }
+}
+
+/* Groups: no tray art, just spacing. */
+html.writree.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  border-image-source: none !important;
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  height: auto;
+  gap: 4px !important;
+}
+
+/* Sunken wells for every control on the band. */
+html.writree .tt-tb .tt-tb-key,
+html.writree .tt-tb .tt-tb-slip,
+html.writree .tt-tb .tt-tb-save,
+html.writree .tt-tb .tt-tb-counter {
+  border-image-source: none !important;
+  border: 1px solid var(--tt-well-line) !important;
+  border-radius: 0 !important;
+  background: var(--tt-well) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+  color: var(--tt-well-text) !important;
+  text-shadow: none !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  line-height: 30px;
+}
+html.writree .tt-tb .tt-tb-key { width: 32px !important; min-width: 32px !important; }
+html.writree .tt-tb .tt-tb-counter { width: 38px !important; color: #f6d98b !important; font-family: var(--font-serif) !important; }
+html.writree .tt-tb .tt-tb-save { width: 36px !important; }
+html.writree .tt-tb .tt-tb-slip { padding: 0 14px !important; font-weight: 600; }
+html.writree .tt-tb .tt-tb-key svg,
+html.writree .tt-tb .tt-tb-slip svg,
+html.writree .tt-tb .tt-tb-save svg { color: var(--tt-well-text) !important; }
+html.writree .tt-tb .tt-tb-key:hover:not(:disabled),
+html.writree .tt-tb .tt-tb-slip:hover,
+html.writree .tt-tb .tt-tb-save:hover {
+  background: linear-gradient(180deg, rgba(60, 28, 12, 0.7), rgba(40, 18, 8, 0.5)) !important;
+  border-color: rgba(246, 217, 139, 0.85) !important;
+  color: #f6d98b !important;
+}
+html.writree .tt-tb .tt-tb-key:active:not(:disabled),
+html.writree .tt-tb .tt-tb-slip:active,
+html.writree .tt-tb .tt-tb-save:active { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8) !important; }
+html.writree .tt-tb .tt-tb-key:disabled { opacity: 0.4 !important; background: var(--tt-well) !important; }
+html.writree .tt-tb .tt-tb-key:disabled svg { color: var(--tt-well-text) !important; }
+/* "On" states: cinnabar well. */
+html.writree .tt-tb .tt-tb-slip.is-on,
+html.writree .tt-tb .tt-tb-save.is-saved {
+  background: linear-gradient(180deg, #a8341f, #7f2414) !important;
+  border-color: #f0c870 !important;
+  color: #fff3d6 !important;
+  box-shadow: inset 0 2px 6px rgba(40, 5, 0, 0.6), 0 0 6px rgba(240, 200, 112, 0.25) !important;
+}
+html.writree .tt-tb .tt-tb-save.is-saved svg { color: #fff3d6 !important; }
+
+/* Selected options in dialogs (chips, pickers): the cinnabar token, always. */
+html.writree .fixed.inset-0 button.border.border-amber-500 {
+  border-image: var(--tt-primary) 30 80 30 80 fill / 15px 40px stretch !important;
+  border-image-outset: 8px 0 !important;
+  background: transparent !important;
+  color: #fff9e6 !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45) !important;
+  padding-left: 30px !important;
+  padding-right: 30px !important;
+}
+html.writree .fixed.inset-0 button.border.border-amber-500 span,
+html.writree .fixed.inset-0 button.border.border-amber-500 svg { color: #fff9e6 !important; }
+html.writree.writree div.tt-tb.tt-tb { margin: 26px 32px 6px !important; }
+@media (max-width: 1360px) { html.writree.writree div.tt-tb.tt-tb { margin: 26px 32px 6px !important; } }
+/* Left column: same square double gold rule as the page (no carved corner glyphs). */
+html.desktop .dk-panel-left {
+  border: 1px solid rgba(216, 178, 90, 0.7) !important;
+  border-image-source: none !important;
+  outline: 1px solid rgba(216, 178, 90, 0.25);
+  outline-offset: -6px;
+}
+html.writree.light.desktop .dk-panel-left { border-color: rgba(143, 106, 34, 0.6) !important; outline-color: rgba(143, 106, 34, 0.22); }
