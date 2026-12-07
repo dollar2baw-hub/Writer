@@ -1,7 +1,7 @@
 # Nâng cấp giao diện: chủ đề Tu Tiên / Tiên Hiệp — Phân công công việc
 
 > Phong cách: **tranh thuỷ mặc có màu** (gần với *thanh lục sơn thuỷ* — núi xanh lam/lục, sương trắng, điểm chu sa và kim nhũ), **không** đen trắng.
-> Mục tiêu: app viết truyện InkBound mang cảm giác "mở một cuộn trục tiên giới" nhưng vẫn dễ đọc, dễ viết, nhẹ trên điện thoại.
+> Mục tiêu: app viết truyện Writree mang cảm giác "mở một cuộn trục tiên giới" nhưng vẫn dễ đọc, dễ viết, nhẹ trên điện thoại.
 
 ## 1. Vai trò
 
@@ -16,23 +16,24 @@
 - Claude **không** tự vẽ asset raster. Nếu cần asset tạm để code trước, Claude dùng CSS gradient/placeholder và ghi rõ `TODO(codex)` trong code.
 - Chữ (tên app, nhãn nút, tiêu đề) **luôn do code render**, không vẽ chữ vào hình (để đổi ngôn ngữ Việt/Anh và giữ chữ sắc nét).
 
-## 2. Hiện trạng code (Claude đã đọc repo)
+## 2. Hiện trạng code (Claude đã đọc nhánh `desktop`)
 
+- Writree chạy trên **máy tính** (Electron, giao diện 3 cột trong `src/desktop/DesktopShell.tsx`) và **Android** (Capacitor). Nhánh code chính là `desktop`; `main` còn bản InkBound cũ.
 - React 19 + Vite + Tailwind CSS v4, icon dùng `lucide-react`, animation dùng `motion`.
-- Chưa có thư mục `public/` và chưa có hình ảnh nào; giao diện hiện tại toàn màu `neutral` + `amber`/`rose` viết thẳng trong class Tailwind ở từng component.
-- Chế độ sáng/tối điều khiển bằng `themeMode` (`'light' | 'dark'`) và biến `isLight` ở mỗi component.
-- Các màn chính: `Topbar`, `SidebarLeft`, `EditorView`, `ReadingView`, màn trống (chưa có truyện) trong `App.tsx`, và 7 modal (`Settings`, `StorySetup`, `Chapters`, `SceneGen`, `Download`, `DeleteConfirm`).
-- Font hiện tại: Cinzel (không có dấu tiếng Việt), Crimson Pro, Lora, Plus Jakarta Sans.
+- Màu và font được "trỏ lại" một chỗ trong `src/desktop/desktop.css` dưới class `html.writree` (giấy ngà, mực lam đen, điểm nhấn ngọc). Font đã có đủ dấu tiếng Việt: Be Vietnam Pro (chữ giao diện) và Literata (chữ truyện).
+- Chế độ sáng/tối điều khiển bằng `themeMode` và class `light` / `dark` trên `<html>`.
+- Icon app và màn chờ lấy từ thư mục gốc `assets/` (`icon-only.png`, `icon-foreground.png`, `icon-background.png`, `splash.png`, `splash-dark.png`), rồi `@capacitor/assets` sinh ra bản Android, còn `electron-builder` dùng `icon-only.png` cho Windows.
+- Trên máy người dùng có một bộ hình thuỷ mặc **đơn sắc** cũ (`assets/thuy-mac/`, `src/assets/thuy-mac/`, `src/theme/thuyMac.css`, nhánh `ui-thuy-mac`). **Bộ này bị loại** vì không đúng yêu cầu "có màu". Codex không dùng lại; Claude sẽ gỡ nó khỏi code khi tích hợp bộ mới.
 
-=> Việc code chính: gom màu về **design token** (CSS variables trong `@theme` của Tailwind v4) để đổi theme một chỗ, rồi gắn asset vào.
+=> Việc code chính: chuyển bảng màu `html.writree` sang palette thanh lục sơn thuỷ ở mục 5, thêm lớp hình nền/texture/hoạ tiết, rồi gắn asset vào.
 
 ## 3. Quy trình bàn giao
 
-1. **Claude viết brief** tại `docs/theme-tu-tien/handoffs/NN-codex-<chu-de>.md` (NN = số thứ tự 01, 02, ...).
-2. **Codex làm asset** trên nhánh riêng `codex/theme-assets-NN`, đặt file đúng chỗ, cập nhật `public/assets/theme/MANIFEST.md`, mở PR vào `main`. Mô tả PR liệt kê từng file + ảnh xem trước (hoặc link tới file).
-3. **Claude review** theo mục "Tiêu chí nghiệm thu" trong brief: kiểm tra kích thước, dung lượng, nền trong suốt, độ tương phản chữ khi đặt lên giao diện thật. Phản hồi bằng comment trong PR, mỗi file một dòng: ✅ đạt / 🔁 cần sửa (lý do cụ thể).
-4. **Người dùng duyệt** PR asset (có thể chọn giữa các phương án).
-5. **Claude tích hợp** trong PR code riêng (nhánh `claude/...`), kèm ảnh chụp màn hình trước/sau ở cả sáng/tối và mobile/desktop.
+1. **Claude viết brief** tại `docs/theme-tu-tien/handoffs/NN-codex-<chu-de>.md` (NN = số thứ tự 01, 02, ...) và đặt bản sao vào thư mục dự án trên máy người dùng (`D:\App\Write\docs\theme-tu-tien\`).
+2. **Codex làm asset** ngay trong `D:\App\Write`, lưu đúng thư mục và tên file, viết `public/assets/theme/MANIFEST.md`. Codex **không** commit, đổi nhánh hay sửa file nào khác. Xong thì báo người dùng.
+3. **Claude review** trực tiếp trên máy theo mục "Tiêu chí nghiệm thu" trong brief: kích thước, dung lượng, nền trong suốt, màu, độ tương phản chữ khi đặt lên giao diện thật. Kết quả ghi vào `docs/theme-tu-tien/reviews/NN-review.md`, mỗi file một dòng: ✅ đạt / 🔁 cần sửa (lý do cụ thể).
+4. **Người dùng duyệt** (có thể chọn giữa các phương án).
+5. **Claude tích hợp**: đưa asset đạt yêu cầu lên GitHub và gắn vào code trong một PR vào nhánh `desktop`, kèm ảnh chụp màn hình trước/sau ở cả sáng/tối, máy tính và điện thoại.
 6. Nếu tích hợp xong thấy cần chỉnh hình (ví dụ quá đậm sau lớp chữ), Claude ghi vào brief kế tiếp hoặc tạo `NN-codex-sua-<chu-de>.md`.
 
 Trạng thái mỗi đợt ghi ở bảng cuối file này.
@@ -49,7 +50,7 @@ public/assets/theme/
   ornaments/           # hoạ tiết: mây, viền, đường phân cách
   brand/               # logo, ấn triện
   icons/               # bộ icon tuỳ biến (đợt sau)
-  app-icons/           # favicon, PWA icon
+  app-icons/           # favicon, icon app Android/Windows, màn chờ (Claude chép sang assets/ gốc khi tích hợp)
   _source/             # (tuỳ chọn) file gốc PNG lớn / file làm việc, KHÔNG dùng trực tiếp trong app
 ```
 Vite phục vụ `public/` ở gốc, nên code gọi bằng đường dẫn `/assets/theme/...`.
@@ -66,24 +67,25 @@ Vite phục vụ `public/` ở gốc, nên code gọi bằng đường dẫn `/a
 | Minh hoạ cần nền trong suốt | **WebP có alpha** (hoặc PNG nếu WebP bị viền) | Không để viền trắng/răng cưa quanh nét |
 | Hoạ tiết, viền, logo, icon | **SVG** | Đã tối ưu (SVGO), không nhúng ảnh raster, không font nhúng |
 | Icon đơn sắc | SVG dùng `currentColor` | Để code đổi màu theo theme |
-| Favicon / app icon | PNG + `favicon.svg` | Kích thước ở mục 4 của brief tương ứng |
+| Favicon / app icon / màn chờ | PNG + `favicon.svg` | Kích thước ghi trong brief tương ứng |
 
 ### Ngân sách dung lượng (để app nhẹ trên điện thoại)
 - Hình nền desktop ≤ **400 KB**, mobile ≤ **250 KB**.
 - Texture lặp ≤ **150 KB**.
 - Minh hoạ ≤ **300 KB**.
 - Mỗi SVG ≤ **30 KB**.
-- Tổng asset của một đợt ≤ **3 MB**.
+- Icon app và màn chờ (chỉ dùng lúc build) không tính vào ngân sách, nhưng mỗi file ≤ **1.5 MB**.
+- Tổng asset hiển thị trong app của một đợt ≤ **3 MB**.
 
 ## 5. Bảng màu (palette) — "Thanh lục sơn thuỷ"
 
-Màu lấy cảm hứng từ khoáng sắc truyền thống. Codex dùng làm tông chủ đạo khi vẽ; Claude dùng làm design token trong code. Có thể lệch nhẹ ±5% để hình tự nhiên, nhưng không thêm tông chủ đạo mới khi chưa hỏi.
+Màu lấy cảm hứng từ khoáng sắc truyền thống; màu nền và chữ giữ khớp với giao diện Writree hiện tại. Codex dùng làm tông chủ đạo khi vẽ; Claude dùng làm design token trong code. Có thể lệch nhẹ ±5% để hình tự nhiên, nhưng không thêm tông chủ đạo mới khi chưa hỏi.
 
 ### Chế độ sáng — "Giấy xuyến buổi sớm"
 | Token | Tên | Hex | Dùng cho |
 |---|---|---|---|
-| `paper` | Giấy xuyến | `#F3EBDD` | Nền chính |
-| `paper-deep` | Giấy ngả | `#E6D8BF` | Thẻ, panel |
+| `paper` | Giấy xuyến | `#F4EFE3` | Nền chính |
+| `paper-deep` | Giấy ngả | `#E6DFCF` | Thẻ, panel |
 | `ink` | Mực tùng yên | `#2B2A28` | Chữ chính |
 | `ink-soft` | Mực loãng | `#5A5550` | Chữ phụ |
 | `azurite` | Thạch thanh (lam) | `#2F5D7C` | Núi xa, link, trạng thái chọn |
@@ -97,10 +99,10 @@ Màu lấy cảm hứng từ khoáng sắc truyền thống. Codex dùng làm t�
 ### Chế độ tối — "Đêm trăng sơn thuỷ"
 | Token | Tên | Hex | Dùng cho |
 |---|---|---|---|
-| `night` | Đêm mực | `#12171C` | Nền chính |
-| `night-raised` | Đá đêm | `#1B232B` | Thẻ, panel |
+| `night` | Đêm mực | `#0F1319` | Nền chính |
+| `night-raised` | Đá đêm | `#191F29` | Thẻ, panel |
 | `mist` | Sương đêm | `#2A3642` | Viền, phân cách |
-| `moon` | Ánh trăng | `#E9E1D0` | Chữ chính |
+| `moon` | Ánh trăng | `#E6E1D5` | Chữ chính |
 | `moon-soft` | Trăng mờ | `#A9A498` | Chữ phụ |
 | `azurite-night` | Lam đêm | `#4F7FA3` | Núi xa |
 | `jade-glow` | Linh quang | `#6FC2B0` | Trạng thái chọn, hiệu ứng phát sáng |
@@ -123,8 +125,8 @@ Màu lấy cảm hứng từ khoáng sắc truyền thống. Codex dùng làm t�
 | Giai đoạn | Codex (hình ảnh) | Claude (code) |
 |---|---|---|
 | **0. Kế hoạch** | — | Viết file này + brief 01 |
-| **1. Nền tảng** | Hình nền sáng/tối, texture giấy/lụa, logo ấn triện, minh hoạ màn trống, favicon (brief 01) | Design token màu/font trong `src/index.css`, thay font hỗ trợ tiếng Việt, gom màu cứng trong component về token, gắn hình nền + texture |
-| **2. Khung & hoạ tiết** | Viền cuộn trục cho modal, mây góc, đường phân cách nét bút, nền nút dạng nét mực | Áp vào Topbar, SidebarLeft, 7 modal; hiệu ứng hover/active |
+| **1. Nền tảng** | Hình nền sáng/tối, texture giấy/lụa, logo ấn triện, minh hoạ màn trống, icon app, màn chờ (brief 01) | Chuyển palette `html.writree` sang thanh lục sơn thuỷ, gỡ bộ đơn sắc cũ, gắn hình nền + texture + logo, thay icon app và màn chờ |
+| **2. Khung & hoạ tiết** | Viền cuộn trục cho hộp thoại, mây góc, cành đào/tùng, đường phân cách nét bút, khung nút | Áp vào thanh công cụ, cột trái, cột trợ lý AI, các hộp thoại; hiệu ứng hover/active |
 | **3. Bộ icon** | ~20 icon nét bút lông (thay icon lucide ở các thao tác chính) | Component `<ThemeIcon>`, thay icon, giữ lucide làm dự phòng |
 | **4. Đọc & viết** | Trang giấy cho ReadingView, hoạ tiết đầu chương, chỉ dấu trang | ReadingView/EditorView, chủ đề editor mới thay `sepia`/`parchment` |
 | **5. Hoàn thiện** | App icon PWA, hoạt hình loang mực (sprite/Lottie nếu cần) | Hiệu ứng chuyển cảnh, kiểm thử mobile, đo hiệu năng, sửa lỗi |
@@ -135,4 +137,5 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 
 | Đợt | Brief | Người làm | Trạng thái |
 |---|---|---|---|
-| 01 | [handoffs/01-codex-nen-tang.md](handoffs/01-codex-nen-tang.md) | Codex | Chờ bắt đầu |
+| (cũ) | `docs/codex-ui-thuy-mac.md` trên máy | Codex | Bị loại 2026-12-07: đơn sắc, không đúng yêu cầu có màu |
+| 01 | [handoffs/01-codex-nen-tang.md](handoffs/01-codex-nen-tang.md) | Codex | Chờ bắt đầu (làm lại từ đầu) |
