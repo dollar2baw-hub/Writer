@@ -1,0 +1,56 @@
+/* Christmas skin: colour fixes on top of the generated skin-xmas.gen.css (same slots, new art). */
+html.skin-xmas.skin-xmas .tt-ai-foot > button,
+html.skin-xmas.skin-xmas .tt-ai-foot > button svg,
+html.skin-xmas.skin-xmas div.tt-ai-foot > button.from-amber-500,
+html.skin-xmas.skin-xmas div.tt-ai-foot > button.from-amber-500 svg,
+html.skin-xmas.skin-xmas.desktop .dk-panel-right .dk-btn.is-primary:has(kbd),
+html.skin-xmas.skin-xmas.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) svg,
+html.skin-xmas.skin-xmas.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) kbd {
+  color: #fff8f0 !important;
+  text-shadow: 0 1px 1px rgba(0, 40, 20, 0.5) !important;
+}
+/* Pine-green rails: unselected options in snow white. */
+html.skin-xmas.skin-xmas.desktop .dk-segment button:not(.is-on),
+html.skin-xmas.skin-xmas.desktop .dk-segment button:not(.is-on) svg { color: rgba(255, 248, 240, 0.8) !important; }
+/* Bauble buttons: white glyphs. */
+html.skin-xmas.skin-xmas.desktop .dk-icon-btn svg { color: #fff8f0 !important; filter: drop-shadow(0 1px 1px rgba(60, 0, 10, 0.6)); }
+/* Phone sheet: rounded corners need a wider cut than the tu tiên sheet. */
+@media (max-width: 639px) {
+  html.skin-xmas.skin-xmas.writree .fixed.inset-0 > .shadow-2xl.border:not(.max-w-sm) {
+    border-image-slice: 44 fill !important;
+    border-image-width: 16px 16px 0 16px !important;
+  }
+}
+
+/* Baubles: the ball sits below the image centre (cap + hook on top), so drop the glyph onto the ball. */
+html.skin-xmas.skin-xmas.desktop .dk-icon-btn:not(.is-small) { padding: 5px 0 0 !important; }
+html.skin-xmas.skin-xmas.desktop .dk-icon-btn.is-small { padding: 4px 0 0 !important; }
+
+/* Christmas planks/boards carry their ornament in the outer ~13% only: narrower side slices so
+ * short buttons (scene count, chips) are not mostly corner. */
+html.skin-xmas.skin-xmas.desktop .dk-btn:not(.is-primary),
+html.skin-xmas.skin-xmas.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
+  border-image-slice: 26 48 26 48 fill !important;
+  border-image-width: 13px 24px !important;
+  padding-left: 22px; padding-right: 22px;
+}
+html.skin-xmas.skin-xmas.desktop .dk-btn.is-primary,
+html.skin-xmas.skin-xmas.writree button.bg-amber-500:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-amber-400:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-amber-600:not(.tt-tb-save),
+html.skin-xmas.skin-xmas.writree button.bg-rose-600:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-rose-500:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-emerald-600:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-purple-600:not(.tt-tb-save),
+html.skin-xmas.skin-xmas.writree .from-amber-500.to-rose-600 {
+  border-image-slice: 30 52 30 52 fill !important;
+  border-image-width: 15px 26px !important;
+  padding-left: 26px !important; padding-right: 26px !important;
+}
+
+/* Dialog header: the pine-and-bell corner is dense, so keep it left of the header buttons, and keep
+ * the close button clear of the red frame. */
+html.skin-xmas.skin-xmas.writree .fixed.inset-0 > .shadow-2xl.border::after {
+  right: 132px; top: -4px; width: 150px; height: 100px;
+}
+html.skin-xmas.skin-xmas.writree .fixed.inset-0 > .shadow-2xl.border.max-w-sm::after { right: 70px; width: 100px; height: 67px; }
+html.skin-xmas.skin-xmas.writree .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 { padding-right: 30px !important; }
+html.skin-xmas.skin-xmas.writree .fixed.inset-0 button.bg-amber-500 { border-image-outset: 5px 0 !important; }
+@media (max-width: 639px) {
+  html.skin-xmas.skin-xmas.writree .fixed.inset-0 > .shadow-2xl.border::after { right: 62px; width: 80px; height: 54px; }
+}
