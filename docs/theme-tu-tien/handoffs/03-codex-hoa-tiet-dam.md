@@ -41,7 +41,7 @@ Giống brief 02 mục 3 (PNG RGBA, @2x, `-light`/`-dark`, không chữ, không 
 
 ### B. Nút và ô nhập đậm — `ui3/buttons/`, `ui3/inputs/`
 
-> **Cập nhật:** các nút (`btn-*-ornate`, `btn-round-ornate`) đã chuyển sang [brief 04](04-codex-nut-bam.md). Ở đợt này chỉ làm `input-ornate` và `select-arrow-ornate`.
+> **Cập nhật:** các nút (`btn-*-ornate`, `btn-round-ornate`) đã chuyển sang [brief 04](04-codex-nut-bam.md). `input-ornate` và `select-arrow-ornate` cũng đã chuyển sang [brief 05](05-codex-thanh-cong-cu-o.md) (`field-*`); `frame-card-ornate` chuyển thành `card-board` ở brief 05. Bỏ qua các mục này ở 03.
 
 | Tên | Kích thước @2x | Cắt đề xuất | Trạng thái | Ghi chú |
 |---|---|---|---|---|

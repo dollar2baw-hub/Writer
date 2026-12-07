@@ -537,7 +537,7 @@ html.writree button.bg-amber-400,
 html.writree button.bg-amber-600,
 html.writree button.bg-rose-600,
 html.writree button.bg-rose-500,
-html.writree button.bg-emerald-600,
+html.writree button.bg-emerald-600, html.writree button.bg-purple-600,
 html.writree .dk-btn.is-primary {
   background: transparent !important;
   border: 1px solid transparent !important;
@@ -557,7 +557,7 @@ html.writree button.bg-rose-600:active {
   border-image-source: var(--tt-primary-pressed) !important;
 }
 /* Other bordered buttons in dialogs (options, Cancel, +/-) → gold-edged secondary button. */
-html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.rounded-full) {
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600):not(.rounded-full) {
   background: transparent;
   border: 1px solid transparent;
   border-image: var(--tt-btn) 24 44 fill / 12px 22px stretch;
@@ -717,7 +717,7 @@ html.writree.light {
 
 /* Text buttons: new slice numbers (art @2x, so CSS widths are half). */
 html.desktop .dk-btn,
-html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600) {
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
   border-image-slice: 26 72 26 72 fill !important;
   border-image-width: 13px 36px !important;
   border-image-repeat: stretch !important;
@@ -727,7 +727,7 @@ html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):
 }
 html.desktop .dk-btn.is-primary,
 html.writree button.bg-amber-500, html.writree button.bg-amber-400, html.writree button.bg-amber-600,
-html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600,
+html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600, html.writree button.bg-purple-600,
 html.writree .from-amber-500.to-rose-600 {
   border-image-slice: 30 80 30 80 fill !important;
   border-image-width: 15px 40px !important;
@@ -802,7 +802,7 @@ html.desktop .dk-segment button.is-on {
 /* Round 04 redo: painted objects are pale (scroll, jade, pendant) in both themes, so text on them
  * is ink-coloured regardless of light/dark; only the cinnabar command token keeps ivory text. */
 html.desktop .dk-btn:not(.is-primary),
-html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600) {
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
   color: #3a2414 !important;
   text-shadow: none;
   font-weight: 600;
@@ -826,7 +826,7 @@ html.desktop .dk-segment button.is-on { color: #8e2a1c !important; font-weight: 
 /* Round 04 redo: the painted objects carry transparent margins above/below (~18px @2x), so draw
  * them at natural scale with a vertical outset instead of squashing them into the box. */
 html.desktop .dk-btn,
-html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600) {
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
   height: auto;
   min-height: 34px;
   border-image-width: 13px 36px !important;
@@ -836,7 +836,7 @@ html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):
 }
 html.desktop .dk-btn.is-primary,
 html.writree button.bg-amber-500, html.writree button.bg-amber-400, html.writree button.bg-amber-600,
-html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600,
+html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600, html.writree button.bg-purple-600,
 html.writree .from-amber-500.to-rose-600 {
   min-height: 36px;
   border-image-width: 15px 40px !important;
@@ -867,3 +867,22 @@ html.desktop .dk-segment button.is-on {
   border-image-width: 12px 20px;
   border-image-outset: 5px 4px;
 }
+
+/* Selected item in a segmented switch (Viết/Đọc, age rating in the side panel): a small cinnabar
+ * command token, so it stands out from the pale jade rail instead of sinking into it. */
+html.writree {
+  --tt-seg-on: url('/assets/theme/buttons/text/btn-lenh-bai-sm-normal-dark.png');
+  --tt-seg-on-hover: url('/assets/theme/buttons/text/btn-lenh-bai-sm-hover-dark.png');
+}
+html.writree.light {
+  --tt-seg-on: url('/assets/theme/buttons/text/btn-lenh-bai-sm-normal-light.png');
+  --tt-seg-on-hover: url('/assets/theme/buttons/text/btn-lenh-bai-sm-hover-light.png');
+}
+html.desktop .dk-segment button.is-on {
+  border-image: var(--tt-seg-on) 20 48 fill / 10px 24px stretch;
+  border-image-outset: 6px 6px;
+  color: #fff9e6 !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45);
+}
+html.desktop .dk-segment button.is-on:hover { border-image-source: var(--tt-seg-on-hover); }
+html.desktop .dk-segment button.is-on svg { color: #fff9e6; }
