@@ -20,6 +20,34 @@ Cập nhật: 2026-12-07, sau đợt 07. Giao diện máy tính coi như hoàn t
 
 ---
 
+## Mức cần thật sự (rà lại theo code, 2026-12-07)
+
+60 mục M-xx bên dưới là danh sách **đầy đủ nhất có thể**. Sau khi đối chiếu với code, chỉ một phần thật sự cần:
+
+- **Cần (34 ảnh):**
+  - M-08…M-38: 31 icon nét bút. App vẫn dùng icon nét mảnh lucide, lệch phong cách.
+  - M-42: khung bottom sheet trên điện thoại. `frame-sheet` cũ lệch nét.
+  - M-49: thanh trên điện thoại.
+  - M-52: ngăn kéo thư viện trên điện thoại.
+- **Nên có (8 ảnh):**
+  - M-40: mực loang khi AI viết.
+  - M-44: hoạ tiết đầu chương ở chế độ Đọc.
+  - M-53: bìa sách trong thư viện.
+  - M-56, M-57, M-60: màn trống "chưa có chương", "chưa có nhân vật", màn lỗi.
+  - M-58: nút nhân vật trong bản đồ quan hệ.
+  - M-02: ảnh trình cài đặt.
+- **Bỏ (18 mục):** app không có phần đó, hoặc CSS / ảnh sẵn có đã đủ.
+  - App không có thanh điều hướng dưới, nút nổi, ô tìm kiếm, dấu trang: M-05, M-07, M-46, M-50, M-51.
+  - App không có thanh công cụ trên bàn phím: M-55.
+  - Lật chương ở chế độ Đọc dùng lại ô chìm 07, dấu kết chương dùng lại `deco/seal`: M-47, M-48.
+  - Giấy đọc dùng vân giấy/lụa sẵn có: M-45.
+  - Thanh cuộn và menu giữ CSS: M-03, M-04.
+  - Icon khay dùng icon app: M-01.
+  - Các mục lẻ không cần: M-06, M-39, M-41, M-43, M-54, M-59.
+- **Checkbox, radio, công tắc, thanh trượt** (mục E, 🟡): app hiện không có ô nào loại này, nên chưa cần gắn.
+
+---
+
 ## Tóm tắt
 
 | Nhóm | ✅ Đang dùng | 🟡 Có, chưa gắn | ❌ Còn thiếu |
