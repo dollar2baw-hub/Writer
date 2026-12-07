@@ -114,6 +114,13 @@ for p in refs:
         im = raw(r)
     if r and r.startswith(('bg-', 'tex-')):
         im = ImageOps.fit(im.convert('RGB'), size, Image.LANCZOS).convert('RGBA')
+    elif p.startswith(('deco/', 'illustrations/', 'ui/ornaments/')):
+        # Free-standing pictures: keep their shape (contain); corner pieces hug the top-right.
+        k = min(size[0] / im.width, size[1] / im.height); nw, nh = round(im.width * k), round(im.height * k)
+        canvas = Image.new('RGBA', size, (0, 0, 0, 0))
+        corner = 'corner' in p or 'peach-branch' in p
+        canvas.paste(im.resize((nw, nh), Image.LANCZOS), (size[0] - nw if corner else (size[0] - nw) // 2, 0 if corner else (size[1] - nh) // 2))
+        im = canvas
     elif not p.startswith(('buttons/', 'ui/buttons/', 'ui/controls/chip', 'ui/controls/segment')):
         im = im.resize(size, Image.LANCZOS)
     else:

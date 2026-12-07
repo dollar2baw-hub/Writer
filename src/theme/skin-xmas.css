@@ -35,8 +35,8 @@ html.skin-xmas.skin-xmas.writree .fixed.inset-0 button.border:not(.bg-amber-500)
   padding-left: 22px; padding-right: 22px;
 }
 html.skin-xmas.skin-xmas.desktop .dk-btn.is-primary,
-html.skin-xmas.skin-xmas.writree button.bg-amber-500, html.skin-xmas.skin-xmas.writree button.bg-amber-400, html.skin-xmas.skin-xmas.writree button.bg-amber-600,
-html.skin-xmas.skin-xmas.writree button.bg-rose-600, html.skin-xmas.skin-xmas.writree button.bg-rose-500, html.skin-xmas.skin-xmas.writree button.bg-emerald-600, html.skin-xmas.skin-xmas.writree button.bg-purple-600,
+html.skin-xmas.skin-xmas.writree button.bg-amber-500:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-amber-400:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-amber-600:not(.tt-tb-save),
+html.skin-xmas.skin-xmas.writree button.bg-rose-600:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-rose-500:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-emerald-600:not(.tt-tb-save), html.skin-xmas.skin-xmas.writree button.bg-purple-600:not(.tt-tb-save),
 html.skin-xmas.skin-xmas.writree .from-amber-500.to-rose-600 {
   border-image-slice: 30 52 30 52 fill !important;
   border-image-width: 15px 26px !important;
