@@ -1,0 +1,352 @@
+/*
+ * "Tu tiên" skin: blue-green shan-shui painting, cinnabar seal, gold hairlines.
+ *
+ * Sits on top of src/desktop/desktop.css. Images live in public/assets/theme/ (see MANIFEST.md
+ * there and docs/theme-tu-tien/). Frames and buttons are 9-slice PNGs drawn at @2x, so every
+ * slice number below is the image's pixel cut and every width is half of it.
+ *
+ * The border-image widths are larger than the real border widths on purpose: the art draws into
+ * the padding area, so swapping a plain 1px border for a framed one never moves the layout.
+ */
+
+/* ---------- 1. Theme variables: which image set to use ---------- */
+
+html.writree {
+  --tt-bg: url('/assets/theme/backgrounds/bg-mountains-dark-desktop.webp');
+  --tt-bg-mobile: url('/assets/theme/backgrounds/bg-mountains-dark-mobile.webp');
+  --tt-tex: url('/assets/theme/textures/tex-silk-dark.webp');
+  --tt-empty: url('/assets/theme/illustrations/ill-empty-scroll-dark.webp');
+  --tt-seal: url('/assets/theme/brand/brand-seal.svg');
+  --tt-frame-panel: url('/assets/theme/ui/frames/frame-panel-normal-dark.png');
+  --tt-frame-page: url('/assets/theme/ui/frames/frame-page-normal-dark.png');
+  --tt-frame-card: url('/assets/theme/ui/frames/frame-card-normal-dark.png');
+  --tt-frame-card-hover: url('/assets/theme/ui/frames/frame-card-hover-dark.png');
+  --tt-frame-modal: url('/assets/theme/ui/frames/frame-modal-normal-dark.png');
+  --tt-frame-confirm: url('/assets/theme/ui/frames/frame-confirm-normal-dark.png');
+  --tt-frame-toast: url('/assets/theme/ui/frames/frame-toast-normal-dark.png');
+  --tt-input: url('/assets/theme/ui/inputs/input-field-normal-dark.png');
+  --tt-input-hover: url('/assets/theme/ui/inputs/input-field-hover-dark.png');
+  --tt-input-focus: url('/assets/theme/ui/inputs/input-field-focus-dark.png');
+  --tt-btn: url('/assets/theme/ui/buttons/btn-secondary-normal-dark.png');
+  --tt-btn-hover: url('/assets/theme/ui/buttons/btn-secondary-hover-dark.png');
+  --tt-btn-pressed: url('/assets/theme/ui/buttons/btn-secondary-pressed-dark.png');
+  --tt-btn-disabled: url('/assets/theme/ui/buttons/btn-secondary-disabled-dark.png');
+  --tt-primary: url('/assets/theme/ui/buttons/btn-primary-normal-dark.png');
+  --tt-primary-hover: url('/assets/theme/ui/buttons/btn-primary-hover-dark.png');
+  --tt-primary-pressed: url('/assets/theme/ui/buttons/btn-primary-pressed-dark.png');
+  --tt-primary-disabled: url('/assets/theme/ui/buttons/btn-primary-disabled-dark.png');
+  --tt-icon-hover: url('/assets/theme/ui/buttons/btn-icon-hover-dark.png');
+  --tt-icon-on: url('/assets/theme/ui/buttons/btn-icon-on-dark.png');
+  --tt-chip: url('/assets/theme/ui/controls/chip-normal-dark.png');
+  --tt-seg-track: url('/assets/theme/ui/controls/segment-track-normal-dark.png');
+  --tt-seg-thumb: url('/assets/theme/ui/controls/segment-thumb-normal-dark.png');
+  --tt-progress-track: url('/assets/theme/ui/controls/progress-track-normal-dark.png');
+  --tt-progress-fill: url('/assets/theme/ui/controls/progress-fill-normal-dark.png');
+  --tt-row-mark: url('/assets/theme/ui/controls/row-selected-mark-normal-dark.png');
+  --tt-divider: url('/assets/theme/ui/ornaments/orn-divider-dark.png');
+  --tt-peach: url('/assets/theme/ui/ornaments/orn-peach-branch-dark.png');
+
+  --tt-paper: rgba(20, 26, 34, 0.9);
+  --tt-paper-solid: #161c25;
+  --tt-glass: rgba(15, 19, 25, 0.72);
+  --tt-cinnabar: #d2553c;
+}
+
+html.writree.light {
+  --tt-bg: url('/assets/theme/backgrounds/bg-mountains-light-desktop.webp');
+  --tt-bg-mobile: url('/assets/theme/backgrounds/bg-mountains-light-mobile.webp');
+  --tt-tex: url('/assets/theme/textures/tex-rice-paper-light.webp');
+  --tt-empty: url('/assets/theme/illustrations/ill-empty-scroll-light.webp');
+  --tt-frame-panel: url('/assets/theme/ui/frames/frame-panel-normal-light.png');
+  --tt-frame-page: url('/assets/theme/ui/frames/frame-page-normal-light.png');
+  --tt-frame-card: url('/assets/theme/ui/frames/frame-card-normal-light.png');
+  --tt-frame-card-hover: url('/assets/theme/ui/frames/frame-card-hover-light.png');
+  --tt-frame-modal: url('/assets/theme/ui/frames/frame-modal-normal-light.png');
+  --tt-frame-confirm: url('/assets/theme/ui/frames/frame-confirm-normal-light.png');
+  --tt-frame-toast: url('/assets/theme/ui/frames/frame-toast-normal-light.png');
+  --tt-input: url('/assets/theme/ui/inputs/input-field-normal-light.png');
+  --tt-input-hover: url('/assets/theme/ui/inputs/input-field-hover-light.png');
+  --tt-input-focus: url('/assets/theme/ui/inputs/input-field-focus-light.png');
+  --tt-btn: url('/assets/theme/ui/buttons/btn-secondary-normal-light.png');
+  --tt-btn-hover: url('/assets/theme/ui/buttons/btn-secondary-hover-light.png');
+  --tt-btn-pressed: url('/assets/theme/ui/buttons/btn-secondary-pressed-light.png');
+  --tt-btn-disabled: url('/assets/theme/ui/buttons/btn-secondary-disabled-light.png');
+  --tt-primary: url('/assets/theme/ui/buttons/btn-primary-normal-light.png');
+  --tt-primary-hover: url('/assets/theme/ui/buttons/btn-primary-hover-light.png');
+  --tt-primary-pressed: url('/assets/theme/ui/buttons/btn-primary-pressed-light.png');
+  --tt-primary-disabled: url('/assets/theme/ui/buttons/btn-primary-disabled-light.png');
+  --tt-icon-hover: url('/assets/theme/ui/buttons/btn-icon-hover-light.png');
+  --tt-icon-on: url('/assets/theme/ui/buttons/btn-icon-on-light.png');
+  --tt-chip: url('/assets/theme/ui/controls/chip-normal-light.png');
+  --tt-seg-track: url('/assets/theme/ui/controls/segment-track-normal-light.png');
+  --tt-seg-thumb: url('/assets/theme/ui/controls/segment-thumb-normal-light.png');
+  --tt-progress-track: url('/assets/theme/ui/controls/progress-track-normal-light.png');
+  --tt-progress-fill: url('/assets/theme/ui/controls/progress-fill-normal-light.png');
+  --tt-row-mark: url('/assets/theme/ui/controls/row-selected-mark-normal-light.png');
+  --tt-divider: url('/assets/theme/ui/ornaments/orn-divider-light.png');
+  --tt-peach: url('/assets/theme/ui/ornaments/orn-peach-branch-light.png');
+
+  --tt-paper: rgba(250, 246, 237, 0.9);
+  --tt-paper-solid: #f7f2e7;
+  --tt-glass: rgba(244, 239, 227, 0.72);
+  --tt-cinnabar: #b8432f;
+}
+
+/* Palette for the desktop shell: shan-shui blue-green instead of plain jade. */
+html.desktop {
+  --dk-accent: #6fc2b0;
+  --dk-accent-strong: #3e7c74;
+  --dk-accent-soft: rgba(111, 194, 176, 0.14);
+  --dk-line: rgba(216, 178, 90, 0.22);
+}
+html.desktop.light {
+  --dk-text: #2b2a28;
+  --dk-muted: #5a5550;
+  --dk-accent: #2f6f67;
+  --dk-accent-strong: #3e7c74;
+  --dk-accent-soft: rgba(62, 124, 116, 0.12);
+  --dk-line: rgba(196, 154, 69, 0.3);
+}
+
+/* ---------- 2. Painted background behind the whole app ---------- */
+
+html.writree body {
+  background-image: var(--tt-bg-mobile);
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+}
+html.desktop body {
+  background-image: var(--tt-bg);
+  background-position: center;
+}
+html.desktop .dk-shell,
+html.desktop .app-shell {
+  background: transparent;
+}
+
+/* ---------- 3. Desktop shell: floating framed panels over the painting ---------- */
+
+html.desktop .dk-toolbar {
+  background: var(--tt-glass) var(--tt-tex);
+  backdrop-filter: blur(6px);
+}
+html.desktop .dk-brand-mark {
+  background: var(--tt-seal) center / contain no-repeat;
+  color: transparent;
+  border-radius: 0;
+  width: 24px;
+  height: 24px;
+}
+
+html.desktop .dk-body {
+  gap: 12px;
+  padding: 12px;
+}
+html.desktop .dk-panel,
+html.desktop .dk-center {
+  border: 1px solid transparent;
+  border-image: var(--tt-frame-panel) 48 fill / 24px round;
+  background: var(--tt-paper) var(--tt-tex);
+  background-clip: padding-box;
+  backdrop-filter: blur(4px);
+}
+html.desktop .dk-panel-left,
+html.desktop .dk-panel-right {
+  border-left-width: 1px;
+  border-right-width: 1px;
+}
+html.desktop .dk-center {
+  border-image: var(--tt-frame-page) 96 fill / 48px round;
+  background-color: var(--tt-paper-solid);
+}
+/* The right column is a stack of framed cards floating over the painting, not one more box. */
+html.desktop .dk-panel-right {
+  border: 0;
+  border-image: none;
+  background: none;
+  backdrop-filter: none;
+}
+html.desktop .dk-panel-right .dk-card {
+  margin: 0 0 12px;
+  background: var(--tt-paper) var(--tt-tex);
+  background-clip: padding-box;
+  backdrop-filter: blur(4px);
+}
+/* The fill slice of the frames is transparent; paint the panel colour under it. */
+html.desktop .dk-panel::-webkit-scrollbar-thumb {
+  background: rgba(196, 154, 69, 0.35);
+}
+
+html.desktop .dk-library {
+  border-bottom: 0;
+  background: var(--tt-divider) center bottom / 100% 16px no-repeat;
+  padding-bottom: 10px;
+}
+
+html.desktop .dk-section-head {
+  font-family: var(--font-serif);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 12.5px;
+  color: var(--dk-muted);
+}
+
+html.desktop .dk-row.is-on::before {
+  width: 6px;
+  left: -1px;
+  background: var(--tt-row-mark) center / 100% 100% no-repeat;
+}
+
+/* Cards in the right column */
+html.desktop .dk-card {
+  margin: 10px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-image: var(--tt-frame-card) 32 fill / 16px round;
+}
+html.desktop .dk-card:hover {
+  border-image-source: var(--tt-frame-card-hover);
+}
+html.desktop .dk-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-size: 13px;
+  color: var(--dk-text);
+}
+
+/* Inputs */
+html.desktop .dk-textarea,
+html.desktop .dk-row-input {
+  border: 1px solid transparent;
+  border-image: var(--tt-input) 22 fill / 11px stretch;
+  background: transparent;
+}
+html.desktop .dk-textarea:hover,
+html.desktop .dk-row-input:hover {
+  border-image-source: var(--tt-input-hover);
+}
+html.desktop .dk-textarea:focus,
+html.desktop .dk-row-input:focus {
+  border-image-source: var(--tt-input-focus);
+}
+
+/* Buttons */
+html.desktop .dk-btn {
+  border: 1px solid transparent;
+  border-image: var(--tt-btn) 24 44 fill / 12px 22px stretch;
+  background: transparent;
+  height: 38px;
+}
+html.desktop .dk-btn:hover:not(:disabled) {
+  background: transparent;
+  border-image-source: var(--tt-btn-hover);
+}
+html.desktop .dk-btn:active:not(:disabled) {
+  border-image-source: var(--tt-btn-pressed);
+}
+html.desktop .dk-btn:disabled {
+  opacity: 1;
+  border-image-source: var(--tt-btn-disabled);
+  color: var(--dk-faint);
+}
+html.desktop .dk-btn.is-primary {
+  border-image-source: var(--tt-primary);
+  background: transparent;
+  color: #fffaf0;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+html.desktop .dk-btn.is-primary:hover:not(:disabled) {
+  filter: none;
+  border-image-source: var(--tt-primary-hover);
+}
+html.desktop .dk-btn.is-primary:active:not(:disabled) {
+  border-image-source: var(--tt-primary-pressed);
+}
+html.desktop .dk-btn.is-primary:disabled {
+  border-image-source: var(--tt-primary-disabled);
+}
+
+html.desktop .dk-icon-btn:hover {
+  background: var(--tt-icon-hover) center / contain no-repeat;
+}
+html.desktop .dk-icon-btn.is-on {
+  background: var(--tt-icon-on) center / contain no-repeat;
+}
+
+html.desktop .dk-segment {
+  border: 1px solid transparent;
+  border-image: var(--tt-seg-track) 24 fill / 12px stretch;
+  background: transparent;
+  padding: 3px;
+}
+html.desktop .dk-segment button.is-on {
+  border: 1px solid transparent;
+  border-image: var(--tt-seg-thumb) 20 fill / 10px stretch;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.desktop .dk-chip {
+  border: 1px solid transparent;
+  border-image: var(--tt-chip) 20 30 fill / 8px 12px stretch;
+  border-radius: 0;
+  padding: 3px 10px;
+}
+
+html.desktop .dk-progress {
+  height: 8px;
+  border-radius: 0;
+  background: var(--tt-progress-track) center / 100% 100% no-repeat;
+}
+html.desktop .dk-progress > div {
+  border-radius: 0;
+  background: var(--tt-progress-fill) left center / auto 100% repeat-x;
+}
+
+/* Welcome screen (no story yet): the open-scroll illustration replaces the book icon. */
+html.desktop .dk-welcome > svg {
+  display: none;
+}
+html.desktop .dk-welcome::before {
+  content: '';
+  width: min(420px, 80%);
+  aspect-ratio: 4 / 3;
+  background: var(--tt-empty) center / contain no-repeat;
+}
+
+/* ---------- 4. Dialogs, sheets and confirm boxes (phone and desktop) ---------- */
+
+html.writree .fixed.inset-0 > .shadow-2xl.border {
+  border-image: var(--tt-frame-modal) 112 fill / 56px round;
+  background-image: var(--tt-tex);
+}
+html.writree .fixed.inset-0 > .shadow-2xl.border.max-w-sm {
+  border-image-source: var(--tt-frame-confirm);
+  border-image-slice: 64 fill;
+  border-image-width: 32px;
+}
+/* On phones the dialogs slide up from the bottom: no frame along the screen edge. */
+@media (max-width: 639px) {
+  html.writree .fixed.inset-0 > .shadow-2xl.border:not(.max-w-sm) {
+    border-image-width: 56px 24px 0 24px;
+  }
+}
+
+/* The phone UI's main action buttons (amber-to-rose gradient) become cinnabar seal buttons. */
+html.writree .from-amber-500.to-rose-600,
+html.writree .from-amber-500.to-rose-600:hover {
+  background: transparent;
+  border: 1px solid transparent;
+  border-image: var(--tt-primary) 24 44 fill / 12px 22px stretch;
+  color: #fffaf0;
+  box-shadow: none;
+  filter: none;
+}
+html.writree .from-amber-500.to-rose-600:hover:not(:disabled) {
+  border-image-source: var(--tt-primary-hover);
+}
+html.writree .from-amber-500.to-rose-600:active:not(:disabled) {
+  border-image-source: var(--tt-primary-pressed);
+}
