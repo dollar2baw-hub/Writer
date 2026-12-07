@@ -659,3 +659,142 @@ html.desktop .dk-center h1,
 html.desktop .dk-center input[class*='font-serif'] {
   color: var(--tt-heading);
 }
+
+/* ------------------------------------------------------------------------------------------
+ * 6. Codex round 04 preview: shaped buttons (lệnh bài, cuộn thư, ấn son, ngọc bội, hạt châu,
+ *    chip ngọc, rãnh ngọc). Assets in /assets/theme/buttons/, slices from its MANIFEST.md.
+ * ------------------------------------------------------------------------------------------ */
+html.writree {
+  --tt-btn: url('/assets/theme/buttons/text/btn-cuon-thu-normal-dark.png');
+  --tt-btn-hover: url('/assets/theme/buttons/text/btn-cuon-thu-hover-dark.png');
+  --tt-btn-pressed: url('/assets/theme/buttons/text/btn-cuon-thu-pressed-dark.png');
+  --tt-btn-disabled: url('/assets/theme/buttons/text/btn-cuon-thu-disabled-dark.png');
+  --tt-primary: url('/assets/theme/buttons/text/btn-lenh-bai-normal-dark.png');
+  --tt-primary-hover: url('/assets/theme/buttons/text/btn-lenh-bai-hover-dark.png');
+  --tt-primary-pressed: url('/assets/theme/buttons/text/btn-lenh-bai-pressed-dark.png');
+  --tt-primary-disabled: url('/assets/theme/buttons/text/btn-lenh-bai-disabled-dark.png');
+  --tt-ai: url('/assets/theme/buttons/text/btn-ngoc-phu-normal-dark.png');
+  --tt-ai-hover: url('/assets/theme/buttons/text/btn-ngoc-phu-hover-dark.png');
+  --tt-danger: url('/assets/theme/buttons/text/btn-an-son-normal-dark.png');
+  --tt-danger-hover: url('/assets/theme/buttons/text/btn-an-son-hover-dark.png');
+  --tt-ib: url('/assets/theme/buttons/icon/icon-ngoc-boi-normal-dark.png');
+  --tt-ib-hover: url('/assets/theme/buttons/icon/icon-ngoc-boi-hover-dark.png');
+  --tt-ib-on: url('/assets/theme/buttons/icon/icon-ngoc-boi-on-dark.png');
+  --tt-ib-sm: url('/assets/theme/buttons/icon/icon-hat-chau-normal-dark.png');
+  --tt-ib-sm-hover: url('/assets/theme/buttons/icon/icon-hat-chau-hover-dark.png');
+  --tt-ib-sm-danger: url('/assets/theme/buttons/icon/icon-hat-chau-danger-dark.png');
+  --tt-chip: url('/assets/theme/buttons/group/chip-ngoc-normal-dark.png');
+  --tt-chip-hover: url('/assets/theme/buttons/group/chip-ngoc-hover-dark.png');
+  --tt-chip-on: url('/assets/theme/buttons/group/chip-ngoc-selected-dark.png');
+  --tt-seg-track: url('/assets/theme/buttons/group/segment-rail-normal-dark.png');
+  --tt-seg-thumb: url('/assets/theme/buttons/group/segment-pick-normal-dark.png');
+}
+html.writree.light {
+  --tt-btn: url('/assets/theme/buttons/text/btn-cuon-thu-normal-light.png');
+  --tt-btn-hover: url('/assets/theme/buttons/text/btn-cuon-thu-hover-light.png');
+  --tt-btn-pressed: url('/assets/theme/buttons/text/btn-cuon-thu-pressed-light.png');
+  --tt-btn-disabled: url('/assets/theme/buttons/text/btn-cuon-thu-disabled-light.png');
+  --tt-primary: url('/assets/theme/buttons/text/btn-lenh-bai-normal-light.png');
+  --tt-primary-hover: url('/assets/theme/buttons/text/btn-lenh-bai-hover-light.png');
+  --tt-primary-pressed: url('/assets/theme/buttons/text/btn-lenh-bai-pressed-light.png');
+  --tt-primary-disabled: url('/assets/theme/buttons/text/btn-lenh-bai-disabled-light.png');
+  --tt-ai: url('/assets/theme/buttons/text/btn-ngoc-phu-normal-light.png');
+  --tt-ai-hover: url('/assets/theme/buttons/text/btn-ngoc-phu-hover-light.png');
+  --tt-danger: url('/assets/theme/buttons/text/btn-an-son-normal-light.png');
+  --tt-danger-hover: url('/assets/theme/buttons/text/btn-an-son-hover-light.png');
+  --tt-ib: url('/assets/theme/buttons/icon/icon-ngoc-boi-normal-light.png');
+  --tt-ib-hover: url('/assets/theme/buttons/icon/icon-ngoc-boi-hover-light.png');
+  --tt-ib-on: url('/assets/theme/buttons/icon/icon-ngoc-boi-on-light.png');
+  --tt-ib-sm: url('/assets/theme/buttons/icon/icon-hat-chau-normal-light.png');
+  --tt-ib-sm-hover: url('/assets/theme/buttons/icon/icon-hat-chau-hover-light.png');
+  --tt-ib-sm-danger: url('/assets/theme/buttons/icon/icon-hat-chau-danger-light.png');
+  --tt-chip: url('/assets/theme/buttons/group/chip-ngoc-normal-light.png');
+  --tt-chip-hover: url('/assets/theme/buttons/group/chip-ngoc-hover-light.png');
+  --tt-chip-on: url('/assets/theme/buttons/group/chip-ngoc-selected-light.png');
+  --tt-seg-track: url('/assets/theme/buttons/group/segment-rail-normal-light.png');
+  --tt-seg-thumb: url('/assets/theme/buttons/group/segment-pick-normal-light.png');
+}
+
+/* Text buttons: new slice numbers (art @2x, so CSS widths are half). */
+html.desktop .dk-btn,
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600) {
+  border-image-slice: 26 72 26 72 fill !important;
+  border-image-width: 13px 36px !important;
+  border-image-repeat: stretch !important;
+  min-height: 40px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+html.desktop .dk-btn.is-primary,
+html.writree button.bg-amber-500, html.writree button.bg-amber-400, html.writree button.bg-amber-600,
+html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600,
+html.writree .from-amber-500.to-rose-600 {
+  border-image-slice: 30 80 30 80 fill !important;
+  border-image-width: 15px 40px !important;
+  border-image-repeat: stretch !important;
+  min-height: 42px;
+  padding-left: 34px !important;
+  padding-right: 34px !important;
+  color: #fff9e6 !important;
+}
+/* AI action ("Viết tiếp") gets the jade talisman. */
+html.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) {
+  border-image-source: var(--tt-ai) !important;
+  color: inherit !important;
+  text-shadow: none;
+}
+html.desktop .dk-panel-right .dk-btn.is-primary:has(kbd):hover:not(:disabled) {
+  border-image-source: var(--tt-ai-hover) !important;
+}
+/* Destructive confirm buttons: cinnabar seal. */
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500 {
+  border-image: var(--tt-danger) 28 48 28 48 fill / 14px 24px stretch !important;
+  color: #b8432f !important;
+  text-shadow: none;
+}
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-500 { color: #e7765f !important; }
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600:hover,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500:hover {
+  border-image-source: var(--tt-danger-hover) !important;
+}
+
+/* Icon buttons: jade pendant (toolbar), pearl (small row actions). */
+html.desktop .dk-icon-btn {
+  width: 34px;
+  height: 36px;
+  border-radius: 0;
+  background: var(--tt-ib) center / contain no-repeat;
+  padding-bottom: 3px;
+}
+html.desktop .dk-icon-btn:hover { background: var(--tt-ib-hover) center / contain no-repeat; }
+html.desktop .dk-icon-btn.is-on { background: var(--tt-ib-on) center / contain no-repeat; }
+html.desktop .dk-icon-btn svg { width: 14px; height: 14px; }
+html.desktop .dk-icon-btn.is-small {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: var(--tt-ib-sm) center / contain no-repeat;
+}
+html.desktop .dk-icon-btn.is-small:hover { background: var(--tt-ib-sm-hover) center / contain no-repeat; }
+html.desktop .dk-icon-btn.is-small.is-danger:hover { background: var(--tt-ib-sm-danger) center / contain no-repeat; }
+html.desktop .dk-icon-btn.is-small svg { width: 12px; height: 12px; }
+
+/* Chips and segments. */
+html.desktop .dk-chip {
+  border-image: var(--tt-chip) 24 36 fill / 12px 18px stretch;
+  padding: 4px 16px;
+}
+html.desktop .dk-chip:hover { border-image-source: var(--tt-chip-hover); }
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) {
+  border-image-slice: 24 36 fill !important;
+  border-image-width: 12px 18px !important;
+}
+html.desktop .dk-segment {
+  border-image: var(--tt-seg-track) 28 56 fill / 14px 28px stretch;
+  padding: 4px 8px;
+}
+html.desktop .dk-segment button.is-on {
+  border-image: var(--tt-seg-thumb) 24 40 fill / 12px 20px stretch;
+}
