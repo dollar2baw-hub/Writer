@@ -12,27 +12,36 @@
 
 ## Phong cách
 
-- Giáng sinh ấm áp, cổ điển, sang:
-  - gỗ thông;
-  - nhung đỏ, ruy băng;
-  - kim nhũ;
-  - tuyết phủ;
-  - lá nhựa ruồi (holly) và quả đỏ;
-  - đèn dây vàng ấm.
-- Bảng màu:
+> **Cập nhật:** người dùng muốn phong cách **anime / manhwa Hàn Quốc**, không chân thực. Ảnh nào đã tạo theo kiểu chân thực, nhiều chi tiết thì **tạo lại**.
+
+- **Nét vẽ:** minh hoạ 2D kiểu anime / manhwa (webtoon Hàn):
+  - đường viền (lineart) rõ, mảnh, đều;
+  - tô màu cel-shading 2–3 tầng sáng tối;
+  - highlight trắng gọn trên vật bóng (quả châu, nơ, kim nhũ).
+- **Ít chi tiết:**
+  - hình khối đơn giản, mảng màu sạch;
+  - không vân gỗ/vân nhung chân thực, không nhiễu hạt;
+  - chất liệu chỉ gợi bằng vài nét.
+- **Màu:** tươi, sáng, hơi pastel. Mảng màu phẳng có chuyển sắc nhẹ, ánh sáng mềm kiểu ảnh bìa webtoon.
 
   | Màu | Mã |
   |---|---|
-  | Đỏ nhung | #B3122E |
-  | Xanh thông | #1E5631 |
-  | Kim nhũ | #D4AF37 |
-  | Trắng tuyết | #F8F4EC |
-  | Đêm xanh | #0E1A2B |
+  | Đỏ | #D7263D |
+  | Xanh thông | #2E8B57 |
+  | Kim | #F2C14E |
+  | Trắng tuyết | #FFF8F0 |
+  | Đêm xanh tím | #1B1F3B |
 
-- Chất liệu thật (vân gỗ, nhung, tuyết, ánh kim), không phẳng như vẽ bằng code. **Không chữ.**
-- Khung, nút, ô: hoạ tiết chỉ ở **góc hoặc hai đầu**, phần cạnh và lòng **trơn đều** để kéo dài được.
+- **Không khí:** Giáng sinh ấm, dễ thương, gọn gàng:
+  - tuyết rơi thành chấm tròn;
+  - ánh đèn là đốm sáng bokeh tròn;
+  - sao 4–5 cánh đơn giản.
+- Ảnh nền (1–4) như tranh nền anime: phong cảnh vẽ tay, chiều sâu bằng các lớp màu, không giống ảnh chụp.
+- **Không chữ.** Không nhân vật người (riêng ảnh 15 chỉ là bóng xe tuần lộc xa).
+- Khung, nút, ô: hoạ tiết chỉ ở **góc hoặc hai đầu**, phần cạnh và lòng **trơn đều** (một mảng màu) để kéo dài được.
 - Nhìn chính diện, không phối cảnh, không bóng đổ ra ngoài vật. Vật nằm giữa ảnh, lề trong suốt 2–4%.
 - Cạnh dài ≥ 1024 px, đúng tỉ lệ ghi ở từng ảnh.
+- Các mô tả bên dưới ("gỗ thông", "nhung"…) chỉ để biết **là vật gì**. Vẽ chúng theo phong cách anime ở trên, không vẽ chân thực.
 
 ## A. Nền và thương hiệu
 
@@ -120,4 +129,5 @@ Icon: dùng lại bộ 60 icon nét mực hiện có (code tự tô màu), **kh�
 - [ ] Khung, nút, ô: hoạ tiết chỉ ở góc/hai đầu, cạnh và lòng trơn.
 - [ ] Các cặp chồng khít: 10–11, 12–13, 32–33.
 - [ ] Ảnh 17 thẳng, ảnh 24 nối đầu với đuôi không thấy vết.
+- [ ] Đúng kiểu anime/manhwa: lineart rõ, mảng màu sạch, không chân thực, không nhiều chi tiết.
 - [ ] Không chữ, không ảnh nào trông phẳng như vẽ bằng code.
