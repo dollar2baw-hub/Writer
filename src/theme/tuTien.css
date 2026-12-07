@@ -1978,3 +1978,60 @@ html.writree:not(.desktop) { -webkit-tap-highlight-color: transparent; }
 @media (hover: none) {
   html.writree:not(.desktop) button:hover { filter: none; }
 }
+
+/* ---- 11b. Phone: clean cuts and no stretched ornaments (both skins via gen-skin) ---- */
+@media (max-width: 767px) {
+  /* Top bar art: draw only the inside of the picture (its outer 4 px is a dark outline). */
+  html.writree.writree.writree:not(.desktop) header.border-b {
+    background: none !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    border-image: var(--t8-topbar) 4 4 3 4 fill / 0 stretch !important;
+  }
+  /* Writing toolbar band: skip the end ornaments, which a two-row phone band would stretch. */
+  html.writree.writree.writree.writree:not(.desktop) div.tt-tb.tt-tb {
+    background: none !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    border-image: var(--t7-band) 2 150 2 150 fill / 0 stretch !important;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Options inside dialogs (themes, language, models, formats, age, scene count…): sunken wells,
+   * a clean 9-slice at any size; the selected one turns cinnabar. Footer actions keep their plaques. */
+  html.writree.writree.writree.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button:is(.border, .bg-amber-500, .bg-amber-400, .bg-amber-600, .bg-rose-600, .bg-rose-500, .bg-emerald-600, .bg-purple-600):not(.tt-add-box) {
+    border-style: solid !important;
+    border-width: 6px !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    border-image: var(--t7-well) 24 fill / 6px stretch !important;
+    border-image-outset: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    color: #efe3c8 !important;
+    padding: 6px 10px !important;
+    margin: 0 !important;
+    min-height: 40px;
+    filter: none;
+  }
+  html.writree.writree.writree.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button:is(.bg-amber-500, .bg-amber-400, .bg-amber-600, .bg-rose-600, .bg-rose-500, .bg-emerald-600, .bg-purple-600, .border-amber-500, [aria-checked='true']):not(.tt-add-box) {
+    border-image: var(--t7-well-on) 24 fill / 6px stretch !important;
+    color: #fff6e2 !important;
+  }
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button.border *:not(svg):not(svg *) { color: inherit !important; }
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button.border span[class*='text-[10px]'] { opacity: 0.75; }
+  /* Icon tiles inside option cards (TXT / DOCX) were dark squares on the well: let the well show. */
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button div.w-8.h-8 {
+    background: none !important;
+    color: inherit !important;
+    width: 22px;
+    height: 22px;
+  }
+  /* Tailwind focus/selection rings drew a square outline around the art. */
+  html.writree:not(.desktop) .fixed.inset-0 button { --tw-ring-shadow: 0 0 #0000 !important; outline: none; }
+  /* Age rating row in Story setup: label above, four equal options below. */
+  html.writree:not(.desktop) .fixed.inset-0 .tt-age-row { flex-wrap: wrap; }
+  html.writree:not(.desktop) .fixed.inset-0 .tt-age-row > .grid { width: 100%; gap: 6px; }
+}

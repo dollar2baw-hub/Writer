@@ -1998,3 +1998,234 @@ html.skin-xmas.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-b
 }
 html.skin-xmas.writree .fixed.inset-0 button.bg-amber-500:not(.tt-tb-save) { border-image-outset: 5px 0 !important; box-shadow: none !important
 }
+html.skin-xmas.writree:not(.desktop) header button.tt-m-key,
+html.skin-xmas.writree:not(.desktop) header button.tt-m-chapter {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  min-height: 42px
+}
+html.skin-xmas.writree:not(.desktop) header button.tt-m-key {
+  color: #e9dcc0 !important;
+  min-width: 42px;
+  padding: 0 6px !important
+}
+html.skin-xmas.writree.writree:not(.desktop) header button.tt-m-key {
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important
+}
+html.skin-xmas.writree.writree:not(.desktop) header button.tt-m-key.is-on {
+  border-image: var(--t7-well-sq-on) 24 fill / 6px stretch !important;
+  color: #fff3d6 !important
+}
+html.skin-xmas.writree.writree:not(.desktop) header button.tt-m-chapter {
+  border-image: var(--t7-well) 24 fill / 6px stretch !important;
+  padding: 0 8px !important;
+  color: #f1e7d2 !important
+}
+html.skin-xmas.writree:not(.desktop) header button.tt-m-age { font-size: 12px; letter-spacing: 0.02em
+}
+html.skin-xmas.writree:not(.desktop) header button:is(.tt-m-key,
+html.skin-xmas .tt-m-chapter):active { filter: brightness(0.85)
+}
+html.skin-xmas.writree:not(.desktop) header button.tt-m-chapter .text-amber-500 { color: #f6d98b !important
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree.writree:not(.desktop) div.tt-tb.tt-tb {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px 10px 8px !important;
+    row-gap: 6px !important;
+    column-gap: 6px !important;
+    background-size: 100% 100% !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div {
+    gap: 6px !important;
+    height: auto !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div:first-child {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: center;
+    gap: 6px !important;
+    justify-content: flex-start !important;
+    padding-left: 4px;
+    font-size: 12px;
+    white-space: nowrap
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div:first-child > span { display: inline !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 {
+    width: 100% !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree:not(.desktop) .tt-tb .tt-tb-slip { padding: 0 7px !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 > button.tt-tb-slip { width: 46px !important; min-width: 46px; padding: 0 !important; justify-content: center
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree:not(.desktop) .tt-tb .tt-tb-key { min-width: 34px !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree.writree:not(.desktop) .tt-tb.tt-tb .tt-tb-slip.is-on { padding: 0 7px !important
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div,
+html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb .tt-tb-tray { gap: 3px !important
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree.writree.writree.writree:not(.desktop) .tt-tb.tt-tb .tt-tb-slip { padding: 0 5px !important
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 > button.tt-tb-slip { width: 40px !important; min-width: 40px
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree:not(.desktop) .tt-tb .tt-tb-key { min-width: 30px !important
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree:not(.desktop) header button.tt-m-key { min-width: 38px; padding: 0 4px !important
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree:not(.desktop) header > div:first-child { gap: 4px !important; padding-left: 6px !important; padding-right: 6px !important
+  }
+}
+@media (max-width: 389px) {
+  html.skin-xmas.writree:not(.desktop) header > div:first-child > div { gap: 4px !important
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl.border::after {
+    top: -2px;
+    right: 6px;
+    width: 120px;
+    height: 80px;
+    opacity: 0.55
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 h2 { font-size: 19px
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .border-t button { padding-left: 26px !important; padding-right: 26px !important
+  }
+}
+html.skin-xmas.writree:not(.desktop) { -webkit-tap-highlight-color: transparent
+}
+@media (hover: none) {
+  html.skin-xmas.writree:not(.desktop) button:hover { filter: none
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree.writree:not(.desktop) header.border-b {
+    background: none !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    border-image: var(--t8-topbar) 4 4 3 4 fill / 0 stretch !important
+  }
+}
+@media (max-width: 767px) {
+  html.skin-xmas.writree.writree.writree.writree:not(.desktop) div.tt-tb.tt-tb {
+    background: none !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    border-image: var(--t7-band) 2 150 2 150 fill / 0 stretch !important
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree.writree.writree.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button:is(.border,
+html.skin-xmas .bg-amber-500,
+html.skin-xmas .bg-amber-400,
+html.skin-xmas .bg-amber-600,
+html.skin-xmas .bg-rose-600,
+html.skin-xmas .bg-rose-500,
+html.skin-xmas .bg-emerald-600,
+html.skin-xmas .bg-purple-600):not(.tt-add-box) {
+    border-style: solid !important;
+    border-width: 6px !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    border-image: var(--t7-well) 24 fill / 6px stretch !important;
+    border-image-outset: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    color: #efe3c8 !important;
+    padding: 6px 10px !important;
+    margin: 0 !important;
+    min-height: 40px;
+    filter: none
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree.writree.writree.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button:is(.bg-amber-500,
+html.skin-xmas .bg-amber-400,
+html.skin-xmas .bg-amber-600,
+html.skin-xmas .bg-rose-600,
+html.skin-xmas .bg-rose-500,
+html.skin-xmas .bg-emerald-600,
+html.skin-xmas .bg-purple-600,
+html.skin-xmas .border-amber-500,
+html.skin-xmas [aria-checked='true']):not(.tt-add-box) {
+    border-image: var(--t7-well-on) 24 fill / 6px stretch !important;
+    color: #fff6e2 !important
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button.border *:not(svg):not(svg *) { color: inherit !important
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button.border span[class*='text-[10px]'] { opacity: 0.75
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .overflow-y-auto button div.w-8.h-8 {
+    background: none !important;
+    color: inherit !important;
+    width: 22px;
+    height: 22px
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 button { --tw-ring-shadow: 0 0 #0000 !important; outline: none
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 .tt-age-row { flex-wrap: wrap
+  }
+}
+@media (max-width: 639px) {
+  html.skin-xmas.writree:not(.desktop) .fixed.inset-0 .tt-age-row > .grid { width: 100%; gap: 6px
+  }
+}
