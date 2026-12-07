@@ -114,8 +114,20 @@ for p in refs:
         im = raw(r)
     if r and r.startswith(('bg-', 'tex-')):
         im = ImageOps.fit(im.convert('RGB'), size, Image.LANCZOS).convert('RGBA')
-    else:
+    elif not p.startswith(('buttons/', 'ui/buttons/', 'ui/controls/chip', 'ui/controls/segment')):
         im = im.resize(size, Image.LANCZOS)
+    else:
+        # Fit into the tu tien art's own opaque box, so its transparent margins (which the CSS
+        # compensates with border-image-outset) are kept and nothing overflows the button box.
+        bb = Image.open(SRC + p).convert('RGBA').split()[3].point(lambda a: 255 if a > 16 else 0).getbbox() or (0, 0) + size
+        canvas = Image.new('RGBA', size, (0, 0, 0, 0))
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        if abs((im.width / im.height) / (bw / bh) - 1) > 0.15:   # very different shape: contain, don't squash
+            k = min(bw / im.width, bh / im.height); nw, nh = round(im.width * k), round(im.height * k)
+            canvas.paste(im.resize((nw, nh), Image.LANCZOS), ((size[0] - nw) // 2, bb[1] + (bh - nh) // 2))
+        else:
+            canvas.paste(im.resize((bw, bh), Image.LANCZOS), bb[:2])
+        im = canvas
     if st == 'danger':
         im = ImageEnhance.Color(im).enhance(0.4); im = Image.blend(im, Image.new('RGBA', size, (190, 30, 50, 255)), 0.25); 
     im = state(im, st)
