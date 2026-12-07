@@ -886,3 +886,336 @@ html.desktop .dk-segment button.is-on {
 }
 html.desktop .dk-segment button.is-on:hover { border-image-source: var(--tt-seg-on-hover); }
 html.desktop .dk-segment button.is-on svg { color: #fff9e6; }
+
+/* ------------------------------------------------------------------------------------------
+ * 7. Codex round 05: writing toolbar ("văn phòng tứ bảo") and fields/cards.
+ *    Assets in /assets/theme/toolbar/ and /assets/theme/fields/, slices from their MANIFESTs.
+ * ------------------------------------------------------------------------------------------ */
+html.writree {
+  --t5-tb-bar-normal: url('/assets/theme/toolbar/tb-bar-normal-dark.png');
+  --t5-tb-tray-normal: url('/assets/theme/toolbar/tb-tray-normal-dark.png');
+  --t5-tb-key-normal: url('/assets/theme/toolbar/tb-key-normal-dark.png');
+  --t5-tb-key-hover: url('/assets/theme/toolbar/tb-key-hover-dark.png');
+  --t5-tb-key-pressed: url('/assets/theme/toolbar/tb-key-pressed-dark.png');
+  --t5-tb-key-on: url('/assets/theme/toolbar/tb-key-on-dark.png');
+  --t5-tb-key-disabled: url('/assets/theme/toolbar/tb-key-disabled-dark.png');
+  --t5-tb-slip-normal: url('/assets/theme/toolbar/tb-slip-normal-dark.png');
+  --t5-tb-slip-hover: url('/assets/theme/toolbar/tb-slip-hover-dark.png');
+  --t5-tb-slip-pressed: url('/assets/theme/toolbar/tb-slip-pressed-dark.png');
+  --t5-tb-slip-on: url('/assets/theme/toolbar/tb-slip-on-dark.png');
+  --t5-tb-counter-normal: url('/assets/theme/toolbar/tb-counter-normal-dark.png');
+  --t5-tb-seal-save-normal: url('/assets/theme/toolbar/tb-seal-save-normal-dark.png');
+  --t5-tb-seal-save-hover: url('/assets/theme/toolbar/tb-seal-save-hover-dark.png');
+  --t5-tb-seal-save-pressed: url('/assets/theme/toolbar/tb-seal-save-pressed-dark.png');
+  --t5-tb-seal-save-saved: url('/assets/theme/toolbar/tb-seal-save-saved-dark.png');
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-dark.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-dark.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-dark.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-dark.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-dark.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-dark.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-dark.png');
+  --t5-card-board-normal: url('/assets/theme/fields/card-board-normal-dark.png');
+  --t5-card-title-band-normal: url('/assets/theme/fields/card-title-band-normal-dark.png');
+  --t5-stat-tile-normal: url('/assets/theme/fields/stat-tile-normal-dark.png');
+  --t5-progress-track-normal: url('/assets/theme/fields/progress-track-normal-dark.png');
+  --t5-progress-fill-normal: url('/assets/theme/fields/progress-fill-normal-dark.png');
+  --t5-progress-cap-normal: url('/assets/theme/fields/progress-cap-normal-dark.png');
+}
+html.writree.light {
+  --t5-tb-bar-normal: url('/assets/theme/toolbar/tb-bar-normal-light.png');
+  --t5-tb-tray-normal: url('/assets/theme/toolbar/tb-tray-normal-light.png');
+  --t5-tb-key-normal: url('/assets/theme/toolbar/tb-key-normal-light.png');
+  --t5-tb-key-hover: url('/assets/theme/toolbar/tb-key-hover-light.png');
+  --t5-tb-key-pressed: url('/assets/theme/toolbar/tb-key-pressed-light.png');
+  --t5-tb-key-on: url('/assets/theme/toolbar/tb-key-on-light.png');
+  --t5-tb-key-disabled: url('/assets/theme/toolbar/tb-key-disabled-light.png');
+  --t5-tb-slip-normal: url('/assets/theme/toolbar/tb-slip-normal-light.png');
+  --t5-tb-slip-hover: url('/assets/theme/toolbar/tb-slip-hover-light.png');
+  --t5-tb-slip-pressed: url('/assets/theme/toolbar/tb-slip-pressed-light.png');
+  --t5-tb-slip-on: url('/assets/theme/toolbar/tb-slip-on-light.png');
+  --t5-tb-counter-normal: url('/assets/theme/toolbar/tb-counter-normal-light.png');
+  --t5-tb-seal-save-normal: url('/assets/theme/toolbar/tb-seal-save-normal-light.png');
+  --t5-tb-seal-save-hover: url('/assets/theme/toolbar/tb-seal-save-hover-light.png');
+  --t5-tb-seal-save-pressed: url('/assets/theme/toolbar/tb-seal-save-pressed-light.png');
+  --t5-tb-seal-save-saved: url('/assets/theme/toolbar/tb-seal-save-saved-light.png');
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-light.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-light.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-light.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-light.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-light.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-light.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-light.png');
+  --t5-card-board-normal: url('/assets/theme/fields/card-board-normal-light.png');
+  --t5-card-title-band-normal: url('/assets/theme/fields/card-title-band-normal-light.png');
+  --t5-stat-tile-normal: url('/assets/theme/fields/stat-tile-normal-light.png');
+  --t5-progress-track-normal: url('/assets/theme/fields/progress-track-normal-light.png');
+  --t5-progress-fill-normal: url('/assets/theme/fields/progress-fill-normal-light.png');
+  --t5-progress-cap-normal: url('/assets/theme/fields/progress-cap-normal-light.png');
+}
+
+/* Toolbar bar: rosewood desk edge. The wood is dark in both themes, so text on it is light. */
+html.writree .tt-tb {
+  background: transparent !important;
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-image: var(--t5-tb-bar-normal) 0 160 0 160 fill / 0 80px stretch;
+  border-image-outset: 6px 4px;
+  margin: 10px 8px 6px;
+  min-height: 46px;
+  padding-left: 54px !important;
+  padding-right: 54px !important;
+  color: #f1e7d2 !important;
+}
+html.writree .tt-tb .text-neutral-400,
+html.writree .tt-tb .text-neutral-500 { color: rgba(241, 231, 210, 0.7) !important; }
+html.writree .tt-tb .text-amber-600 { color: #f6d98b !important; }
+
+/* Trays holding a group of keys. */
+html.writree .tt-tb .tt-tb-tray {
+  background: transparent !important;
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-tb-tray-normal) 28 40 28 40 fill / 14px 20px stretch;
+  border-image-outset: 8px 4px;
+  padding: 0 6px !important;
+  gap: 2px;
+}
+
+/* Ivory keys (icon / + / −). */
+html.writree .tt-tb .tt-tb-key {
+  width: 34px;
+  height: 34px;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--t5-tb-key-normal) center / contain no-repeat !important;
+  color: #3a281b !important;
+  opacity: 1 !important;
+}
+html.writree .tt-tb .tt-tb-key svg { color: #3a281b !important; }
+html.writree .tt-tb .tt-tb-key:hover:not(:disabled) { background-image: var(--t5-tb-key-hover) !important; }
+html.writree .tt-tb .tt-tb-key:active:not(:disabled) { background-image: var(--t5-tb-key-pressed) !important; }
+html.writree .tt-tb .tt-tb-key:disabled { background-image: var(--t5-tb-key-disabled) !important; color: rgba(58, 40, 27, 0.45) !important; }
+html.writree .tt-tb .tt-tb-key:disabled svg { color: rgba(58, 40, 27, 0.45) !important; }
+
+/* Font-size counter on an ink stone. */
+html.writree .tt-tb .tt-tb-counter {
+  width: 40px;
+  height: 34px;
+  line-height: 34px;
+  padding: 0 !important;
+  background: var(--t5-tb-counter-normal) center / contain no-repeat;
+  color: #f6d98b !important;
+}
+
+/* Bamboo slips: "Tạo cảnh" and Serif / Sans / Mono (selected slip is lacquered cinnabar). */
+html.writree .tt-tb .tt-tb-slip {
+  background: transparent !important;
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-image: var(--t5-tb-slip-normal) 24 56 24 56 fill / 12px 28px stretch !important;
+  border-image-outset: 4px 0 !important;
+  min-height: 30px !important;
+  padding: 0 18px !important;
+  color: #3a281b !important;
+  text-shadow: none !important;
+  font-weight: 700;
+}
+html.writree .tt-tb .tt-tb-slip svg { color: #3a281b !important; }
+html.writree .tt-tb .tt-tb-slip:hover { border-image-source: var(--t5-tb-slip-hover) !important; }
+html.writree .tt-tb .tt-tb-slip:active { border-image-source: var(--t5-tb-slip-pressed) !important; }
+html.writree .tt-tb .tt-tb-slip.is-on {
+  border-image-source: var(--t5-tb-slip-on) !important;
+  color: #fff3d6 !important;
+}
+
+/* Save: a cinnabar seal; the label stays for screen readers, the seal shows the icon. */
+html.writree .tt-tb .tt-tb-save {
+  width: 44px;
+  height: 44px;
+  min-height: 44px !important;
+  padding: 0 !important;
+  justify-content: center;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--t5-tb-seal-save-normal) center / contain no-repeat !important;
+  color: #f6d98b !important;
+}
+html.writree .tt-tb .tt-tb-save > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+html.writree .tt-tb .tt-tb-save svg { width: 18px; height: 18px; color: #f6d98b !important; }
+html.writree .tt-tb .tt-tb-save:hover { background-image: var(--t5-tb-seal-save-hover) !important; }
+html.writree .tt-tb .tt-tb-save:active { background-image: var(--t5-tb-seal-save-pressed) !important; }
+html.writree .tt-tb .tt-tb-save.is-saved { background-image: var(--t5-tb-seal-save-saved) !important; }
+
+/* Fields: xuan paper mounted on a wood frame with bronze corners. */
+html.desktop .dk-textarea,
+html.writree .fixed.inset-0 textarea {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-field-area-normal) 40 fill / 20px stretch !important;
+  background: transparent !important;
+  padding: 22px 24px !important;
+  color: #3a281b !important;
+}
+html.writree.dark .dk-textarea,
+html.writree.dark .fixed.inset-0 textarea { color: #f1e7d2 !important; }
+html.desktop .dk-textarea:hover,
+html.writree .fixed.inset-0 textarea:hover { border-image-source: var(--t5-field-area-hover) !important; }
+html.desktop .dk-textarea:focus,
+html.writree .fixed.inset-0 textarea:focus { border-image-source: var(--t5-field-area-focus) !important; outline: none; }
+html.desktop .dk-textarea:disabled { border-image-source: var(--t5-field-area-disabled) !important; }
+html.desktop .dk-row-input,
+html.writree .fixed.inset-0 input[type='text'],
+html.writree .fixed.inset-0 input:not([type]),
+html.writree .fixed.inset-0 input[type='number'],
+html.writree .fixed.inset-0 select {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-field-line-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  border-image-outset: 4px 0 !important;
+  background-color: transparent !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  color: #3a281b !important;
+}
+html.writree.dark .fixed.inset-0 input,
+html.writree.dark .fixed.inset-0 select,
+html.writree.dark .dk-row-input { color: #f1e7d2 !important; }
+html.writree .fixed.inset-0 input:hover,
+html.desktop .dk-row-input:hover { border-image-source: var(--t5-field-line-hover) !important; }
+html.writree .fixed.inset-0 input:focus,
+html.desktop .dk-row-input:focus { border-image-source: var(--t5-field-line-focus) !important; outline: none; }
+html.writree .fixed.inset-0 ::placeholder,
+html.desktop .dk-textarea::placeholder { color: rgba(120, 100, 80, 0.85) !important; }
+html.writree.dark .fixed.inset-0 ::placeholder,
+html.writree.dark .dk-textarea::placeholder { color: rgba(241, 231, 210, 0.55) !important; }
+
+/* Right-column cards: hanging rosewood boards with a silk title band. */
+html.desktop .dk-panel-right .dk-card {
+  border: 1px solid transparent;
+  border-image: var(--t5-card-board-normal) 72 56 56 56 fill / 36px 28px 28px 28px stretch;
+  background: none;
+  backdrop-filter: none;
+  padding: 30px 24px 24px;
+  color: #f1e7d2;
+  --dk-muted: rgba(241, 231, 210, 0.72);
+  --dk-faint: rgba(241, 231, 210, 0.5);
+  --dk-text: #f1e7d2;
+}
+html.desktop .dk-panel-right .dk-card:hover { border-image-source: var(--t5-card-board-normal); }
+html.desktop .dk-panel-right .dk-card .dk-note,
+html.desktop .dk-panel-right .dk-card .dk-stat-label,
+html.desktop .dk-panel-right .dk-card p { color: rgba(241, 231, 210, 0.78); }
+html.desktop .dk-panel-right .dk-card .dk-stat-value { color: #f6d98b; }
+html.desktop .dk-panel-right .dk-card-title {
+  margin: -18px auto 12px;
+  width: fit-content;
+  min-width: 70%;
+  justify-content: center;
+  text-align: center;
+  border: 0 solid transparent;
+  border-image: var(--t5-card-title-band-normal) 0 120 0 120 fill / 0 60px stretch;
+  background: none;
+  padding: 8px 52px !important;
+  color: #f6d98b;
+}
+html.desktop .dk-panel-right .dk-card-title > span:first-child::before { display: none; }
+
+/* Stats: small jade tablets. */
+html.desktop .dk-panel-right .dk-stats > div {
+  background: var(--t5-stat-tile-normal) center / 100% 100% no-repeat;
+  padding: 18px 6px 12px;
+  min-height: 84px;
+  text-align: center;
+  align-items: center;
+}
+html.desktop .dk-panel-right .dk-stats .dk-stat-value { color: #20392f; }
+html.desktop .dk-panel-right .dk-stats .dk-stat-label { color: rgba(32, 57, 47, 0.8); }
+
+/* Progress: split bamboo groove, glowing jade ink, pearl at the head. */
+html.desktop .dk-progress {
+  height: 20px;
+  border: 0 solid transparent;
+  border-image: var(--t5-progress-track-normal) 0 48 0 48 fill / 0 24px stretch;
+  background: none;
+  overflow: visible;
+  position: relative;
+}
+html.desktop .dk-progress > div {
+  height: 100%;
+  min-width: 0;
+  background: none;
+  border: 0 solid transparent;
+  border-image: var(--t5-progress-fill-normal) 0 24 0 24 fill / 0 12px stretch;
+  position: relative;
+}
+html.desktop .dk-progress > div::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: -2px;
+  width: 24px;
+  height: 24px;
+  background: var(--t5-progress-cap-normal) center / contain no-repeat;
+}
+/* Separate, more specific rules: the minifier folds border-width/style/color back into a
+ * `border` shorthand, which would otherwise reset border-image in the same rule. */
+html.writree div.tt-tb.tt-tb {
+  border-image: var(--t5-tb-bar-normal) 0 160 0 160 fill / 0 80px stretch !important;
+  border-image-outset: 6px 4px !important;
+}
+html.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  border-image: var(--t5-tb-tray-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  border-image-outset: 8px 4px !important;
+}
+html.writree .tt-tb > div:first-child { min-width: 52px; }
+html.writree .tt-tb > div:first-child > span:not(:first-child) { display: none; }
+html.writree div.tt-tb.tt-tb { padding-left: 46px !important; padding-right: 46px !important; }
+/* The dark-theme field art (slate panel inside a wide beige frame) leaves too little room for text;
+ * use the paper version in both themes until Codex redraws it. Text on paper is ink. */
+html.writree.dark {
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-light.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-light.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-light.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-light.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-light.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-light.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-light.png');
+}
+html.writree.dark .dk-textarea,
+html.writree.dark .fixed.inset-0 textarea,
+html.writree.dark .fixed.inset-0 input,
+html.writree.dark .fixed.inset-0 select,
+html.writree.dark .dk-row-input { color: #3a281b !important; }
+html.writree.dark .fixed.inset-0 ::placeholder,
+html.writree.dark .dk-textarea::placeholder { color: rgba(90, 70, 50, 0.75) !important; }
+html.writree div.tt-tb.tt-tb { flex-wrap: nowrap !important; column-gap: 6px !important; }
+html.writree .tt-tb > div { width: auto !important; gap: 6px !important; flex-shrink: 1; }
+html.writree .tt-tb > div:first-child { flex: 0 1 auto !important; overflow: hidden; }
+html.writree .tt-tb .tt-tb-slip > span { display: inline !important; }
+@media (max-width: 1360px) {
+  html.writree .tt-tb > div:first-child { display: none; }
+  html.writree .tt-tb button.tt-tb-slip:first-child > span { display: none !important; }
+  html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 14px !important; }
+  html.writree .tt-tb .tt-tb-slip { padding: 0 12px !important; }
+}
