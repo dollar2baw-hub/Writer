@@ -1,0 +1,23 @@
+/* Christmas skin: colour fixes on top of the generated skin-xmas.gen.css (same slots, new art). */
+html.skin-xmas.skin-xmas .tt-ai-foot > button,
+html.skin-xmas.skin-xmas .tt-ai-foot > button svg,
+html.skin-xmas.skin-xmas div.tt-ai-foot > button.from-amber-500,
+html.skin-xmas.skin-xmas div.tt-ai-foot > button.from-amber-500 svg,
+html.skin-xmas.skin-xmas.desktop .dk-panel-right .dk-btn.is-primary:has(kbd),
+html.skin-xmas.skin-xmas.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) svg,
+html.skin-xmas.skin-xmas.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) kbd {
+  color: #fff8f0 !important;
+  text-shadow: 0 1px 1px rgba(0, 40, 20, 0.5) !important;
+}
+/* Pine-green rails: unselected options in snow white. */
+html.skin-xmas.skin-xmas.desktop .dk-segment button:not(.is-on),
+html.skin-xmas.skin-xmas.desktop .dk-segment button:not(.is-on) svg { color: rgba(255, 248, 240, 0.8) !important; }
+/* Bauble buttons: white glyphs. */
+html.skin-xmas.skin-xmas.desktop .dk-icon-btn svg { color: #fff8f0 !important; filter: drop-shadow(0 1px 1px rgba(60, 0, 10, 0.6)); }
+/* Phone sheet: rounded corners need a wider cut than the tu tiên sheet. */
+@media (max-width: 639px) {
+  html.skin-xmas.skin-xmas.writree .fixed.inset-0 > .shadow-2xl.border:not(.max-w-sm) {
+    border-image-slice: 44 fill !important;
+    border-image-width: 16px 16px 0 16px !important;
+  }
+}

@@ -6,7 +6,7 @@ export type SkinId = 'tutien' | 'xmas';
 export const SKINS: { id: SkinId; vi: string; en: string; ready: boolean }[] = [
   { id: 'tutien', vi: 'Tu tiên', en: 'Xianxia', ready: true },
   // Flip to true once the Christmas image set is in public/assets/theme-xmas/.
-  { id: 'xmas', vi: 'Giáng sinh', en: 'Christmas', ready: false },
+  { id: 'xmas', vi: 'Giáng sinh', en: 'Christmas', ready: true },
 ];
 
 const KEY = 'writree_skin_v1';

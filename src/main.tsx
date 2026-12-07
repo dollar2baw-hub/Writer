@@ -5,6 +5,7 @@ import { applyUiScale, loadUiScale } from './utils/uiScale';
 import { isDesktop } from './desktop/env';
 import { applySkin, loadSkin } from './theme/skin';
 import './theme/skin-xmas.gen.css';
+import './theme/skin-xmas.css';
 
 // Theme classes must be on <html> before the first paint: the shared Writree palette everywhere,
 // plus the desktop-only layer inside the desktop app.
