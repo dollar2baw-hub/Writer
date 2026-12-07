@@ -1,192 +1,236 @@
-# Writree · Bộ nút bấm có hình (Brief 04)
+# MANIFEST — Bộ nút có hình
 
-| Tên file | Kích thước · dung lượng | Số cắt T-P-D-T (px) | Trạng thái | Ghi chú |
+Nguồn làm việc: `public/assets/theme/buttons/` · nhánh `ui-thuy-mac`. Tất cả ảnh thành phẩm là PNG; không có SVG. Kích thước pixel theo brief, định dạng @2x. Bảng kê dung lượng là kích thước file hiện tại.
+
+## Tệp thành phẩm
+
+| Tên file | Kích thước | Số cắt T-P-D-T | Trạng thái | Ghi chú |
 |---|---:|---:|---|---|
-| `_mock-toolbar.png` | 1000 × 510 · 33,509 B | — | — | Toolbar và hàng nút Huỷ/Lưu truyện ở hai theme. |
-| `_preview.png` | 1040 × 4930 · 522,367 B | — | — | Toàn bộ PNG trên cả hai nền, có nhãn mẫu. |
-| `_stretch-test.png` | 1120 × 2250 · 137,653 B | — | — | 12 họ nút/nhóm thử 160 / 360 / 720 px. |
-| `fx/fx-glow-gold-dark.png` | 400 × 160 · 4,122 B | — | — | Asset hỗ trợ duyệt. |
-| `fx/fx-glow-gold-light.png` | 400 × 160 · 4,117 B | — | — | Asset hỗ trợ duyệt. |
-| `fx/fx-glow-jade-dark.png` | 400 × 160 · 4,121 B | — | — | Asset hỗ trợ duyệt. |
-| `fx/fx-glow-jade-light.png` | 400 × 160 · 4,121 B | — | — | Asset hỗ trợ duyệt. |
-| `fx/fx-loading-cloud.svg` | SVG · 346 B | — | — | Vòng mây SVG currentColor cho trạng thái loading. |
-| `fx/fx-sparkle-dark.png` | 64 × 64 · 245 B | — | — | Asset hỗ trợ duyệt. |
-| `fx/fx-sparkle-light.png` | 64 × 64 · 246 B | — | — | Asset hỗ trợ duyệt. |
-| `group/chip-ngoc-disabled-dark.png` | 200 × 72 · 4,392 B | 24 / 36 / 24 / 36 | disabled / dark | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-disabled-light.png` | 200 × 72 · 3,980 B | 24 / 36 / 24 / 36 | disabled / light | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-hover-dark.png` | 200 × 72 · 3,855 B | 24 / 36 / 24 / 36 | hover / dark | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-hover-light.png` | 200 × 72 · 3,910 B | 24 / 36 / 24 / 36 | hover / light | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-normal-dark.png` | 200 × 72 · 4,606 B | 24 / 36 / 24 / 36 | normal / dark | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-normal-light.png` | 200 × 72 · 4,520 B | 24 / 36 / 24 / 36 | normal / light | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-selected-dark.png` | 200 × 72 · 4,702 B | 24 / 36 / 24 / 36 | selected / dark | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/chip-ngoc-selected-light.png` | 200 × 72 · 4,661 B | 24 / 36 / 24 / 36 | selected / light | Chip ngọc dẹt cho nhân vật/thể loại. |
-| `group/segment-pick-hover-dark.png` | 200 × 72 · 3,815 B | 24 / 40 / 24 / 40 | hover / dark | Thẻ ngọc trượt cho lựa chọn hiện hành. |
-| `group/segment-pick-hover-light.png` | 200 × 72 · 3,878 B | 24 / 40 / 24 / 40 | hover / light | Thẻ ngọc trượt cho lựa chọn hiện hành. |
-| `group/segment-pick-normal-dark.png` | 200 × 72 · 4,674 B | 24 / 40 / 24 / 40 | normal / dark | Thẻ ngọc trượt cho lựa chọn hiện hành. |
-| `group/segment-pick-normal-light.png` | 200 × 72 · 4,684 B | 24 / 40 / 24 / 40 | normal / light | Thẻ ngọc trượt cho lựa chọn hiện hành. |
-| `group/segment-rail-normal-dark.png` | 320 × 88 · 6,151 B | 28 / 56 / 28 / 56 | normal / dark | Rãnh ngọc cho nhóm lựa chọn. |
-| `group/segment-rail-normal-light.png` | 320 × 88 · 5,798 B | 28 / 56 / 28 / 56 | normal / light | Rãnh ngọc cho nhóm lựa chọn. |
-| `group/tab-the-lua-hover-dark.png` | 200 × 96 · 1,865 B | 24 / 40 / 32 / 40 | hover / dark | Thẻ lụa đuôi én dùng làm tab. |
-| `group/tab-the-lua-hover-light.png` | 200 × 96 · 2,085 B | 24 / 40 / 32 / 40 | hover / light | Thẻ lụa đuôi én dùng làm tab. |
-| `group/tab-the-lua-normal-dark.png` | 200 × 96 · 1,763 B | 24 / 40 / 32 / 40 | normal / dark | Thẻ lụa đuôi én dùng làm tab. |
-| `group/tab-the-lua-normal-light.png` | 200 × 96 · 2,002 B | 24 / 40 / 32 / 40 | normal / light | Thẻ lụa đuôi én dùng làm tab. |
-| `group/tab-the-lua-selected-dark.png` | 200 × 96 · 1,850 B | 24 / 40 / 32 / 40 | selected / dark | Thẻ lụa đuôi én dùng làm tab. |
-| `group/tab-the-lua-selected-light.png` | 200 × 96 · 1,850 B | 24 / 40 / 32 / 40 | selected / light | Thẻ lụa đuôi én dùng làm tab. |
-| `group/toolbar-rail-normal-dark.png` | 480 × 112 · 6,785 B | 0 / 64 / 0 / 64 | normal / dark | Thanh gỗ sơn mài đỡ nhóm nút icon. |
-| `group/toolbar-rail-normal-light.png` | 480 × 112 · 6,766 B | 0 / 64 / 0 / 64 | normal / light | Thanh gỗ sơn mài đỡ nhóm nút icon. |
-| `icon/icon-an-trien-disabled-dark.png` | 96 × 96 · 1,945 B | — | disabled / dark | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-disabled-light.png` | 96 × 96 · 1,945 B | — | disabled / light | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-hover-dark.png` | 96 × 96 · 2,222 B | — | hover / dark | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-hover-light.png` | 96 × 96 · 2,254 B | — | hover / light | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-normal-dark.png` | 96 × 96 · 1,948 B | — | normal / dark | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-normal-light.png` | 96 × 96 · 2,014 B | — | normal / light | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-on-dark.png` | 96 × 96 · 2,242 B | — | on / dark | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-on-light.png` | 96 × 96 · 2,255 B | — | on / light | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-pressed-dark.png` | 96 × 96 · 1,948 B | — | pressed / dark | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-an-trien-pressed-light.png` | 96 × 96 · 2,014 B | — | pressed / light | Ấn triện vát góc, mặt dành cho icon code. |
-| `icon/icon-bat-giac-disabled-dark.png` | 88 × 88 · 3,352 B | — | disabled / dark | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-disabled-light.png` | 88 × 88 · 3,381 B | — | disabled / light | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-hover-dark.png` | 88 × 88 · 3,857 B | — | hover / dark | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-hover-light.png` | 88 × 88 · 4,028 B | — | hover / light | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-normal-dark.png` | 88 × 88 · 3,515 B | — | normal / dark | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-normal-light.png` | 88 × 88 · 3,515 B | — | normal / light | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-pressed-dark.png` | 88 × 88 · 3,515 B | — | pressed / dark | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-bat-giac-pressed-light.png` | 88 × 88 · 3,515 B | — | pressed / light | Khung bát giác, lòng dành cho icon code. |
-| `icon/icon-hat-chau-danger-dark.png` | 56 × 56 · 3,011 B | — | danger / dark | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-danger-light.png` | 56 × 56 · 3,005 B | — | danger / light | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-disabled-dark.png` | 56 × 56 · 2,449 B | — | disabled / dark | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-disabled-light.png` | 56 × 56 · 2,449 B | — | disabled / light | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-hover-dark.png` | 56 × 56 · 3,011 B | — | hover / dark | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-hover-light.png` | 56 × 56 · 3,005 B | — | hover / light | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-normal-dark.png` | 56 × 56 · 2,277 B | — | normal / dark | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-normal-light.png` | 56 × 56 · 2,309 B | — | normal / light | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-pressed-dark.png` | 56 × 56 · 2,277 B | — | pressed / dark | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-hat-chau-pressed-light.png` | 56 × 56 · 2,309 B | — | pressed / light | Hạt châu; trạng thái danger dùng chu sa. |
-| `icon/icon-ngoc-boi-disabled-dark.png` | 104 × 112 · 7,150 B | — | disabled / dark | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-disabled-light.png` | 104 × 112 · 7,150 B | — | disabled / light | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-hover-dark.png` | 104 × 112 · 8,013 B | — | hover / dark | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-hover-light.png` | 104 × 112 · 8,067 B | — | hover / light | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-normal-dark.png` | 104 × 112 · 7,698 B | — | normal / dark | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-normal-light.png` | 104 × 112 · 7,761 B | — | normal / light | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-on-dark.png` | 104 × 112 · 8,179 B | — | on / dark | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-on-light.png` | 104 × 112 · 8,055 B | — | on / light | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-pressed-dark.png` | 104 × 112 · 7,698 B | — | pressed / dark | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-ngoc-boi-pressed-light.png` | 104 × 112 · 7,761 B | — | pressed / light | Ngọc bội tròn, tâm dành cho icon code. |
-| `icon/icon-tron-cuon-hover-dark.png` | 144 × 144 · 13,942 B | — | hover / dark | Trận bàn tròn cho nút nổi. |
-| `icon/icon-tron-cuon-hover-light.png` | 144 × 144 · 13,456 B | — | hover / light | Trận bàn tròn cho nút nổi. |
-| `icon/icon-tron-cuon-normal-dark.png` | 144 × 144 · 13,602 B | — | normal / dark | Trận bàn tròn cho nút nổi. |
-| `icon/icon-tron-cuon-normal-light.png` | 144 × 144 · 13,487 B | — | normal / light | Trận bàn tròn cho nút nổi. |
-| `icon/icon-tron-cuon-pressed-dark.png` | 144 × 144 · 13,602 B | — | pressed / dark | Trận bàn tròn cho nút nổi. |
-| `icon/icon-tron-cuon-pressed-light.png` | 144 × 144 · 13,487 B | — | pressed / light | Trận bàn tròn cho nút nổi. |
-| `icons/_sheet.png` | 1080 × 588 · 78,389 B | — | — | Bảng đối chiếu glyph biểu tượng 16 / 24 / 32 px, hai nền. |
-| `icons/alert.svg` | SVG · 249 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/book.svg` | SVG · 347 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/brush.svg` | SVG · 286 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/check.svg` | SVG · 217 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/chevron-down.svg` | SVG · 214 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/close.svg` | SVG · 232 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/export.svg` | SVG · 243 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/eye-off.svg` | SVG · 302 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/eye.svg` | SVG · 291 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/fullscreen.svg` | SVG · 278 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/link.svg` | SVG · 258 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/menu.svg` | SVG · 251 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/moon.svg` | SVG · 283 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/network.svg` | SVG · 325 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/plus.svg` | SVG · 218 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/read.svg` | SVG · 335 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/redo.svg` | SVG · 240 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/save.svg` | SVG · 241 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/scroll.svg` | SVG · 283 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/search.svg` | SVG · 253 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/settings.svg` | SVG · 341 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/sidebar-left.svg` | SVG · 280 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/sidebar-right.svg` | SVG · 287 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/sparkles.svg` | SVG · 264 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/sun.svg` | SVG · 301 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/trash.svg` | SVG · 252 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/undo.svg` | SVG · 237 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `icons/users.svg` | SVG · 304 B | — | — | Icon nét bút SVG 24×24, một màu currentColor. |
-| `text/btn-an-son-disabled-dark.png` | 280 × 96 · 1,683 B | 28 / 48 / 28 / 48 | disabled / dark | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-disabled-light.png` | 280 × 96 · 1,633 B | 28 / 48 / 28 / 48 | disabled / light | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-focus-dark.png` | 280 × 96 · 1,583 B | 28 / 48 / 28 / 48 | focus / dark | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-focus-light.png` | 280 × 96 · 1,684 B | 28 / 48 / 28 / 48 | focus / light | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-hover-dark.png` | 280 × 96 · 1,614 B | 28 / 48 / 28 / 48 | hover / dark | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-hover-light.png` | 280 × 96 · 1,668 B | 28 / 48 / 28 / 48 | hover / light | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-normal-dark.png` | 280 × 96 · 1,695 B | 28 / 48 / 28 / 48 | normal / dark | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-normal-light.png` | 280 × 96 · 1,730 B | 28 / 48 / 28 / 48 | normal / light | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-pressed-dark.png` | 280 × 96 · 1,696 B | 28 / 48 / 28 / 48 | pressed / dark | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-an-son-pressed-light.png` | 280 × 96 · 1,732 B | 28 / 48 / 28 / 48 | pressed / light | Nút nguy hiểm · ấn son lòng giấy. |
-| `text/btn-cuon-thu-disabled-dark.png` | 320 × 96 · 2,794 B | 26 / 72 / 26 / 72 | disabled / dark | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-disabled-light.png` | 320 × 96 · 2,683 B | 26 / 72 / 26 / 72 | disabled / light | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-focus-dark.png` | 320 × 96 · 2,797 B | 26 / 72 / 26 / 72 | focus / dark | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-focus-light.png` | 320 × 96 · 2,772 B | 26 / 72 / 26 / 72 | focus / light | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-hover-dark.png` | 320 × 96 · 2,744 B | 26 / 72 / 26 / 72 | hover / dark | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-hover-light.png` | 320 × 96 · 2,764 B | 26 / 72 / 26 / 72 | hover / light | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-normal-dark.png` | 320 × 96 · 3,009 B | 26 / 72 / 26 / 72 | normal / dark | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-normal-light.png` | 320 × 96 · 2,931 B | 26 / 72 / 26 / 72 | normal / light | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-pressed-dark.png` | 320 × 96 · 3,009 B | 26 / 72 / 26 / 72 | pressed / dark | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-pressed-light.png` | 320 × 96 · 2,930 B | 26 / 72 / 26 / 72 | pressed / light | Nút phụ · cuộn thư lụa ngà. |
-| `text/btn-cuon-thu-sm-disabled-dark.png` | 200 × 72 · 1,963 B | 20 / 44 / 20 / 44 | disabled / dark | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-disabled-light.png` | 200 × 72 · 1,950 B | 20 / 44 / 20 / 44 | disabled / light | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-hover-dark.png` | 200 × 72 · 2,013 B | 20 / 44 / 20 / 44 | hover / dark | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-hover-light.png` | 200 × 72 · 2,056 B | 20 / 44 / 20 / 44 | hover / light | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-normal-dark.png` | 200 × 72 · 2,118 B | 20 / 44 / 20 / 44 | normal / dark | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-normal-light.png` | 200 × 72 · 2,134 B | 20 / 44 / 20 / 44 | normal / light | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-pressed-dark.png` | 200 × 72 · 2,119 B | 20 / 44 / 20 / 44 | pressed / dark | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-cuon-thu-sm-pressed-light.png` | 200 × 72 · 2,134 B | 20 / 44 / 20 / 44 | pressed / light | Cuộn thư nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-dai-lua-disabled-dark.png` | 240 × 88 · 2,291 B | 24 / 56 / 24 / 56 | disabled / dark | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-disabled-light.png` | 240 × 88 · 2,291 B | 24 / 56 / 24 / 56 | disabled / light | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-hover-dark.png` | 240 × 88 · 2,332 B | 24 / 56 / 24 / 56 | hover / dark | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-hover-light.png` | 240 × 88 · 2,327 B | 24 / 56 / 24 / 56 | hover / light | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-normal-dark.png` | 240 × 88 · 2,315 B | 24 / 56 / 24 / 56 | normal / dark | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-normal-light.png` | 240 × 88 · 2,297 B | 24 / 56 / 24 / 56 | normal / light | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-pressed-dark.png` | 240 × 88 · 2,315 B | 24 / 56 / 24 / 56 | pressed / dark | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-dai-lua-pressed-light.png` | 240 × 88 · 2,296 B | 24 / 56 / 24 / 56 | pressed / light | Nút nhẹ · dải lụa chu sa mảnh. |
-| `text/btn-lenh-bai-disabled-dark.png` | 320 × 104 · 5,492 B | 30 / 80 / 30 / 80 | disabled / dark | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-disabled-light.png` | 320 × 104 · 5,492 B | 30 / 80 / 30 / 80 | disabled / light | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-focus-dark.png` | 320 × 104 · 5,493 B | 30 / 80 / 30 / 80 | focus / dark | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-focus-light.png` | 320 × 104 · 5,534 B | 30 / 80 / 30 / 80 | focus / light | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-hover-dark.png` | 320 × 104 · 5,318 B | 30 / 80 / 30 / 80 | hover / dark | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-hover-light.png` | 320 × 104 · 5,483 B | 30 / 80 / 30 / 80 | hover / light | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-normal-dark.png` | 320 × 104 · 6,141 B | 30 / 80 / 30 / 80 | normal / dark | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-normal-light.png` | 320 × 104 · 6,143 B | 30 / 80 / 30 / 80 | normal / light | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-pressed-dark.png` | 320 × 104 · 6,352 B | 30 / 80 / 30 / 80 | pressed / dark | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-pressed-light.png` | 320 × 104 · 6,288 B | 30 / 80 / 30 / 80 | pressed / light | Nút chính · lệnh bài sơn son, chữ #FFF9E6. |
-| `text/btn-lenh-bai-sm-disabled-dark.png` | 200 × 72 · 4,211 B | 20 / 48 / 20 / 48 | disabled / dark | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-disabled-light.png` | 200 × 72 · 4,211 B | 20 / 48 / 20 / 48 | disabled / light | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-hover-dark.png` | 200 × 72 · 4,378 B | 20 / 48 / 20 / 48 | hover / dark | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-hover-light.png` | 200 × 72 · 4,398 B | 20 / 48 / 20 / 48 | hover / light | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-normal-dark.png` | 200 × 72 · 4,771 B | 20 / 48 / 20 / 48 | normal / dark | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-normal-light.png` | 200 × 72 · 4,770 B | 20 / 48 / 20 / 48 | normal / light | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-pressed-dark.png` | 200 × 72 · 4,847 B | 20 / 48 / 20 / 48 | pressed / dark | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-lenh-bai-sm-pressed-light.png` | 200 × 72 · 4,830 B | 20 / 48 / 20 / 48 | pressed / light | Lệnh bài nhỏ; bọc vùng bấm CSS cao ≥88 px. |
-| `text/btn-ngoc-phu-disabled-dark.png` | 320 × 104 · 2,789 B | 30 / 80 / 30 / 80 | disabled / dark | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-disabled-light.png` | 320 × 104 · 2,503 B | 30 / 80 / 30 / 80 | disabled / light | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-focus-dark.png` | 320 × 104 · 3,254 B | 30 / 80 / 30 / 80 | focus / dark | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-focus-light.png` | 320 × 104 · 2,865 B | 30 / 80 / 30 / 80 | focus / light | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-hover-dark.png` | 320 × 104 · 3,222 B | 30 / 80 / 30 / 80 | hover / dark | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-hover-light.png` | 320 × 104 · 2,863 B | 30 / 80 / 30 / 80 | hover / light | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-normal-dark.png` | 320 × 104 · 3,331 B | 30 / 80 / 30 / 80 | normal / dark | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-normal-light.png` | 320 × 104 · 2,939 B | 30 / 80 / 30 / 80 | normal / light | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-pressed-dark.png` | 320 × 104 · 3,334 B | 30 / 80 / 30 / 80 | pressed / dark | Nút AI · ngọc bích, chữ mực/trăng. |
-| `text/btn-ngoc-phu-pressed-light.png` | 320 × 104 · 2,939 B | 30 / 80 / 30 / 80 | pressed / light | Nút AI · ngọc bích, chữ mực/trăng. |
+| `_mock-toolbar.png` | 1320×1190 | — | evidence | Ảnh bằng chứng; giảm palette để dưới 80 KB; 70,921 B |
+| `_preview.png` | 1716×2103 | — | evidence | Ảnh bằng chứng; giảm palette để dưới 80 KB; 68,852 B |
+| `_stretch-test.png` | 1833×1290 | — | evidence | Ảnh bằng chứng; giảm palette để dưới 80 KB; 74,106 B |
+| `fx/fx-glow-gold-dark.png` | 400×160 | 0-80-0-80 | dark | PNG RGBA, đã tách nền; 51,657 B |
+| `fx/fx-glow-gold-light.png` | 400×160 | 0-80-0-80 | light | PNG RGBA, đã tách nền; 51,766 B |
+| `fx/fx-glow-jade-dark.png` | 400×160 | 0-80-0-80 | dark | PNG RGBA, đã tách nền; 52,192 B |
+| `fx/fx-glow-jade-light.png` | 400×160 | 0-80-0-80 | light | PNG RGBA, đã tách nền; 52,382 B |
+| `fx/fx-loading-cloud-dark.png` | 96×96 | — | dark | PNG RGBA, đã tách nền; 5,471 B |
+| `fx/fx-loading-cloud-light.png` | 96×96 | — | light | PNG RGBA, đã tách nền; 5,432 B |
+| `fx/fx-sparkle-dark.png` | 64×64 | — | dark | PNG RGBA, đã tách nền; 771 B |
+| `fx/fx-sparkle-light.png` | 64×64 | — | light | PNG RGBA, đã tách nền; 762 B |
+| `group/chip-ngoc-disabled-dark.png` | 200×72 | 24-36-24-36 | disabled / dark | PNG RGBA, đã tách nền; 20,397 B |
+| `group/chip-ngoc-disabled-light.png` | 200×72 | 24-36-24-36 | disabled / light | PNG RGBA, đã tách nền; 20,521 B |
+| `group/chip-ngoc-hover-dark.png` | 200×72 | 24-36-24-36 | hover / dark | PNG RGBA, đã tách nền; 20,964 B |
+| `group/chip-ngoc-hover-light.png` | 200×72 | 24-36-24-36 | hover / light | PNG RGBA, đã tách nền; 20,923 B |
+| `group/chip-ngoc-normal-dark.png` | 200×72 | 24-36-24-36 | normal / dark | PNG RGBA, đã tách nền; 20,113 B |
+| `group/chip-ngoc-normal-light.png` | 200×72 | 24-36-24-36 | normal / light | PNG RGBA, đã tách nền; 20,259 B |
+| `group/chip-ngoc-selected-dark.png` | 200×72 | 24-36-24-36 | selected / dark | PNG RGBA, đã tách nền; 20,797 B |
+| `group/chip-ngoc-selected-light.png` | 200×72 | 24-36-24-36 | selected / light | PNG RGBA, đã tách nền; 20,899 B |
+| `group/segment-pick-hover-dark.png` | 200×72 | 24-40-24-40 | hover / dark | PNG RGBA, đã tách nền; 12,955 B |
+| `group/segment-pick-hover-light.png` | 200×72 | 24-40-24-40 | hover / light | PNG RGBA, đã tách nền; 13,049 B |
+| `group/segment-pick-normal-dark.png` | 200×72 | 24-40-24-40 | normal / dark | PNG RGBA, đã tách nền; 12,443 B |
+| `group/segment-pick-normal-light.png` | 200×72 | 24-40-24-40 | normal / light | PNG RGBA, đã tách nền; 12,499 B |
+| `group/segment-rail-normal-dark.png` | 320×88 | 28-56-28-56 | normal / dark | PNG RGBA, đã tách nền; 29,868 B |
+| `group/segment-rail-normal-light.png` | 320×88 | 28-56-28-56 | normal / light | PNG RGBA, đã tách nền; 30,106 B |
+| `group/tab-the-lua-hover-dark.png` | 200×96 | 24-40-32-40 | hover / dark | PNG RGBA, đã tách nền; 14,317 B |
+| `group/tab-the-lua-hover-light.png` | 200×96 | 24-40-32-40 | hover / light | PNG RGBA, đã tách nền; 10,579 B |
+| `group/tab-the-lua-normal-dark.png` | 200×96 | 24-40-32-40 | normal / dark | PNG RGBA, đã tách nền; 14,926 B |
+| `group/tab-the-lua-normal-light.png` | 200×96 | 24-40-32-40 | normal / light | PNG RGBA, đã tách nền; 14,430 B |
+| `group/tab-the-lua-selected-dark.png` | 200×96 | 24-40-32-40 | selected / dark | PNG RGBA, đã tách nền; 15,765 B |
+| `group/tab-the-lua-selected-light.png` | 200×96 | 24-40-32-40 | selected / light | PNG RGBA, đã tách nền; 13,092 B |
+| `group/toolbar-rail-normal-dark.png` | 480×112 | 0-64-0-64 | normal / dark | PNG RGBA, đã tách nền; 31,168 B |
+| `group/toolbar-rail-normal-light.png` | 480×112 | 0-64-0-64 | normal / light | PNG RGBA, đã tách nền; 31,487 B |
+| `icon/icon-an-trien-disabled-dark.png` | 96×96 | — | disabled / dark | PNG RGBA, đã tách nền; 17,022 B |
+| `icon/icon-an-trien-disabled-light.png` | 96×96 | — | disabled / light | PNG RGBA, đã tách nền; 17,244 B |
+| `icon/icon-an-trien-hover-dark.png` | 96×96 | — | hover / dark | PNG RGBA, đã tách nền; 17,480 B |
+| `icon/icon-an-trien-hover-light.png` | 96×96 | — | hover / light | PNG RGBA, đã tách nền; 17,024 B |
+| `icon/icon-an-trien-normal-dark.png` | 96×96 | — | normal / dark | PNG RGBA, đã tách nền; 16,912 B |
+| `icon/icon-an-trien-normal-light.png` | 96×96 | — | normal / light | PNG RGBA, đã tách nền; 17,038 B |
+| `icon/icon-an-trien-on-dark.png` | 96×96 | — | on / dark | PNG RGBA, đã tách nền; 17,343 B |
+| `icon/icon-an-trien-on-light.png` | 96×96 | — | on / light | PNG RGBA, đã tách nền; 17,419 B |
+| `icon/icon-an-trien-pressed-dark.png` | 96×96 | — | pressed / dark | PNG RGBA, đã tách nền; 16,170 B |
+| `icon/icon-an-trien-pressed-light.png` | 96×96 | — | pressed / light | PNG RGBA, đã tách nền; 16,288 B |
+| `icon/icon-bat-giac-disabled-dark.png` | 88×88 | — | disabled / dark | PNG RGBA, đã tách nền; 14,004 B |
+| `icon/icon-bat-giac-disabled-light.png` | 88×88 | — | disabled / light | PNG RGBA, đã tách nền; 14,118 B |
+| `icon/icon-bat-giac-hover-dark.png` | 88×88 | — | hover / dark | PNG RGBA, đã tách nền; 14,427 B |
+| `icon/icon-bat-giac-hover-light.png` | 88×88 | — | hover / light | PNG RGBA, đã tách nền; 13,660 B |
+| `icon/icon-bat-giac-normal-dark.png` | 88×88 | — | normal / dark | PNG RGBA, đã tách nền; 13,934 B |
+| `icon/icon-bat-giac-normal-light.png` | 88×88 | — | normal / light | PNG RGBA, đã tách nền; 13,972 B |
+| `icon/icon-bat-giac-pressed-dark.png` | 88×88 | — | pressed / dark | PNG RGBA, đã tách nền; 13,517 B |
+| `icon/icon-bat-giac-pressed-light.png` | 88×88 | — | pressed / light | PNG RGBA, đã tách nền; 13,565 B |
+| `icon/icon-hat-chau-danger-dark.png` | 56×56 | — | danger / dark | PNG RGBA, đã tách nền; 7,079 B |
+| `icon/icon-hat-chau-danger-light.png` | 56×56 | — | danger / light | PNG RGBA, đã tách nền; 7,145 B |
+| `icon/icon-hat-chau-disabled-dark.png` | 56×56 | — | disabled / dark | PNG RGBA, đã tách nền; 7,206 B |
+| `icon/icon-hat-chau-disabled-light.png` | 56×56 | — | disabled / light | PNG RGBA, đã tách nền; 7,233 B |
+| `icon/icon-hat-chau-hover-dark.png` | 56×56 | — | hover / dark | PNG RGBA, đã tách nền; 7,210 B |
+| `icon/icon-hat-chau-hover-light.png` | 56×56 | — | hover / light | PNG RGBA, đã tách nền; 7,218 B |
+| `icon/icon-hat-chau-normal-dark.png` | 56×56 | — | normal / dark | PNG RGBA, đã tách nền; 7,059 B |
+| `icon/icon-hat-chau-normal-light.png` | 56×56 | — | normal / light | PNG RGBA, đã tách nền; 7,123 B |
+| `icon/icon-hat-chau-pressed-dark.png` | 56×56 | — | pressed / dark | PNG RGBA, đã tách nền; 6,864 B |
+| `icon/icon-hat-chau-pressed-light.png` | 56×56 | — | pressed / light | PNG RGBA, đã tách nền; 6,937 B |
+| `icon/icon-ngoc-boi-disabled-dark.png` | 104×112 | — | disabled / dark | PNG RGBA, đã tách nền; 14,089 B |
+| `icon/icon-ngoc-boi-disabled-light.png` | 104×112 | — | disabled / light | PNG RGBA, đã tách nền; 14,144 B |
+| `icon/icon-ngoc-boi-hover-dark.png` | 104×112 | — | hover / dark | PNG RGBA, đã tách nền; 14,245 B |
+| `icon/icon-ngoc-boi-hover-light.png` | 104×112 | — | hover / light | PNG RGBA, đã tách nền; 13,865 B |
+| `icon/icon-ngoc-boi-normal-dark.png` | 104×112 | — | normal / dark | PNG RGBA, đã tách nền; 13,841 B |
+| `icon/icon-ngoc-boi-normal-light.png` | 104×112 | — | normal / light | PNG RGBA, đã tách nền; 13,924 B |
+| `icon/icon-ngoc-boi-on-dark.png` | 104×112 | — | on / dark | PNG RGBA, đã tách nền; 14,123 B |
+| `icon/icon-ngoc-boi-on-light.png` | 104×112 | — | on / light | PNG RGBA, đã tách nền; 14,153 B |
+| `icon/icon-ngoc-boi-pressed-dark.png` | 104×112 | — | pressed / dark | PNG RGBA, đã tách nền; 13,438 B |
+| `icon/icon-ngoc-boi-pressed-light.png` | 104×112 | — | pressed / light | PNG RGBA, đã tách nền; 13,589 B |
+| `icon/icon-tron-cuon-hover-dark.png` | 144×144 | — | hover / dark | PNG RGBA, đã tách nền; 41,967 B |
+| `icon/icon-tron-cuon-hover-light.png` | 144×144 | — | hover / light | PNG RGBA, đã tách nền; 42,103 B |
+| `icon/icon-tron-cuon-normal-dark.png` | 144×144 | — | normal / dark | PNG RGBA, đã tách nền; 40,682 B |
+| `icon/icon-tron-cuon-normal-light.png` | 144×144 | — | normal / light | PNG RGBA, đã tách nền; 40,936 B |
+| `icon/icon-tron-cuon-pressed-dark.png` | 144×144 | — | pressed / dark | PNG RGBA, đã tách nền; 39,151 B |
+| `icon/icon-tron-cuon-pressed-light.png` | 144×144 | — | pressed / light | PNG RGBA, đã tách nền; 39,582 B |
+| `icons/_sheet.png` | 1080×1460 | — | evidence | Ảnh bằng chứng; giảm palette để dưới 80 KB; 64,762 B |
+| `icons/alert.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,117 B |
+| `icons/book.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,085 B |
+| `icons/brush.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,068 B |
+| `icons/check.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 1,516 B |
+| `icons/chevron-down.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 1,428 B |
+| `icons/close.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,732 B |
+| `icons/export.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,520 B |
+| `icons/eye-off.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,865 B |
+| `icons/eye.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,540 B |
+| `icons/fullscreen.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,003 B |
+| `icons/link.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,128 B |
+| `icons/menu.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,790 B |
+| `icons/moon.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,301 B |
+| `icons/network.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,839 B |
+| `icons/plus.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,021 B |
+| `icons/read.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 4,172 B |
+| `icons/redo.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,517 B |
+| `icons/save.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,279 B |
+| `icons/scroll.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,772 B |
+| `icons/search.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,042 B |
+| `icons/settings.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,839 B |
+| `icons/sidebar-left.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,990 B |
+| `icons/sidebar-right.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,994 B |
+| `icons/sparkles.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,365 B |
+| `icons/sun.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 3,029 B |
+| `icons/trash.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 4,075 B |
+| `icons/undo.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,488 B |
+| `icons/users.png` | 96×96 | — | mask | Mask đen, alpha lũy tiến; 2,240 B |
+| `text/btn-an-son-disabled-dark.png` | 280×96 | 28-48-28-48 | disabled / dark | PNG RGBA, đã tách nền; 35,869 B |
+| `text/btn-an-son-disabled-light.png` | 280×96 | 28-48-28-48 | disabled / light | PNG RGBA, đã tách nền; 34,964 B |
+| `text/btn-an-son-focus-dark.png` | 280×96 | 28-48-28-48 | focus / dark | PNG RGBA, đã tách nền; 36,401 B |
+| `text/btn-an-son-focus-light.png` | 280×96 | 28-48-28-48 | focus / light | PNG RGBA, đã tách nền; 34,005 B |
+| `text/btn-an-son-hover-dark.png` | 280×96 | 28-48-28-48 | hover / dark | PNG RGBA, đã tách nền; 36,212 B |
+| `text/btn-an-son-hover-light.png` | 280×96 | 28-48-28-48 | hover / light | PNG RGBA, đã tách nền; 34,104 B |
+| `text/btn-an-son-normal-dark.png` | 280×96 | 28-48-28-48 | normal / dark | PNG RGBA, đã tách nền; 35,063 B |
+| `text/btn-an-son-normal-light.png` | 280×96 | 28-48-28-48 | normal / light | PNG RGBA, đã tách nền; 35,341 B |
+| `text/btn-an-son-pressed-dark.png` | 280×96 | 28-48-28-48 | pressed / dark | PNG RGBA, đã tách nền; 33,194 B |
+| `text/btn-an-son-pressed-light.png` | 280×96 | 28-48-28-48 | pressed / light | PNG RGBA, đã tách nền; 33,952 B |
+| `text/btn-cuon-thu-disabled-dark.png` | 320×96 | 26-72-26-72 | disabled / dark | PNG RGBA, đã tách nền; 33,293 B |
+| `text/btn-cuon-thu-disabled-light.png` | 320×96 | 26-72-26-72 | disabled / light | PNG RGBA, đã tách nền; 33,506 B |
+| `text/btn-cuon-thu-focus-dark.png` | 320×96 | 26-72-26-72 | focus / dark | PNG RGBA, đã tách nền; 34,465 B |
+| `text/btn-cuon-thu-focus-light.png` | 320×96 | 26-72-26-72 | focus / light | PNG RGBA, đã tách nền; 33,279 B |
+| `text/btn-cuon-thu-hover-dark.png` | 320×96 | 26-72-26-72 | hover / dark | PNG RGBA, đã tách nền; 34,588 B |
+| `text/btn-cuon-thu-hover-light.png` | 320×96 | 26-72-26-72 | hover / light | PNG RGBA, đã tách nền; 31,891 B |
+| `text/btn-cuon-thu-normal-dark.png` | 320×96 | 26-72-26-72 | normal / dark | PNG RGBA, đã tách nền; 33,189 B |
+| `text/btn-cuon-thu-normal-light.png` | 320×96 | 26-72-26-72 | normal / light | PNG RGBA, đã tách nền; 33,194 B |
+| `text/btn-cuon-thu-pressed-dark.png` | 320×96 | 26-72-26-72 | pressed / dark | PNG RGBA, đã tách nền; 31,520 B |
+| `text/btn-cuon-thu-pressed-light.png` | 320×96 | 26-72-26-72 | pressed / light | PNG RGBA, đã tách nền; 31,958 B |
+| `text/btn-cuon-thu-sm-disabled-dark.png` | 200×72 | 20-44-20-44 | disabled / dark | PNG RGBA, đã tách nền; 17,023 B |
+| `text/btn-cuon-thu-sm-disabled-light.png` | 200×72 | 20-44-20-44 | disabled / light | PNG RGBA, đã tách nền; 17,212 B |
+| `text/btn-cuon-thu-sm-hover-dark.png` | 200×72 | 20-44-20-44 | hover / dark | PNG RGBA, đã tách nền; 17,605 B |
+| `text/btn-cuon-thu-sm-hover-light.png` | 200×72 | 20-44-20-44 | hover / light | PNG RGBA, đã tách nền; 16,553 B |
+| `text/btn-cuon-thu-sm-normal-dark.png` | 200×72 | 20-44-20-44 | normal / dark | PNG RGBA, đã tách nền; 16,927 B |
+| `text/btn-cuon-thu-sm-normal-light.png` | 200×72 | 20-44-20-44 | normal / light | PNG RGBA, đã tách nền; 17,083 B |
+| `text/btn-cuon-thu-sm-pressed-dark.png` | 200×72 | 20-44-20-44 | pressed / dark | PNG RGBA, đã tách nền; 16,176 B |
+| `text/btn-cuon-thu-sm-pressed-light.png` | 200×72 | 20-44-20-44 | pressed / light | PNG RGBA, đã tách nền; 16,448 B |
+| `text/btn-dai-lua-disabled-dark.png` | 240×88 | 24-56-24-56 | disabled / dark | PNG RGBA, đã tách nền; 14,652 B |
+| `text/btn-dai-lua-disabled-light.png` | 240×88 | 24-56-24-56 | disabled / light | PNG RGBA, đã tách nền; 14,697 B |
+| `text/btn-dai-lua-hover-dark.png` | 240×88 | 24-56-24-56 | hover / dark | PNG RGBA, đã tách nền; 14,734 B |
+| `text/btn-dai-lua-hover-light.png` | 240×88 | 24-56-24-56 | hover / light | PNG RGBA, đã tách nền; 14,743 B |
+| `text/btn-dai-lua-normal-dark.png` | 240×88 | 24-56-24-56 | normal / dark | PNG RGBA, đã tách nền; 14,272 B |
+| `text/btn-dai-lua-normal-light.png` | 240×88 | 24-56-24-56 | normal / light | PNG RGBA, đã tách nền; 14,329 B |
+| `text/btn-dai-lua-pressed-dark.png` | 240×88 | 24-56-24-56 | pressed / dark | PNG RGBA, đã tách nền; 13,711 B |
+| `text/btn-dai-lua-pressed-light.png` | 240×88 | 24-56-24-56 | pressed / light | PNG RGBA, đã tách nền; 13,879 B |
+| `text/btn-lenh-bai-disabled-dark.png` | 320×104 | 30-80-30-80 | disabled / dark | PNG RGBA, đã tách nền; 43,380 B |
+| `text/btn-lenh-bai-disabled-light.png` | 320×104 | 30-80-30-80 | disabled / light | PNG RGBA, đã tách nền; 43,642 B |
+| `text/btn-lenh-bai-focus-dark.png` | 320×104 | 30-80-30-80 | focus / dark | PNG RGBA, đã tách nền; 44,211 B |
+| `text/btn-lenh-bai-focus-light.png` | 320×104 | 30-80-30-80 | focus / light | PNG RGBA, đã tách nền; 44,127 B |
+| `text/btn-lenh-bai-hover-dark.png` | 320×104 | 30-80-30-80 | hover / dark | PNG RGBA, đã tách nền; 44,529 B |
+| `text/btn-lenh-bai-hover-light.png` | 320×104 | 30-80-30-80 | hover / light | PNG RGBA, đã tách nền; 44,617 B |
+| `text/btn-lenh-bai-normal-dark.png` | 320×104 | 30-80-30-80 | normal / dark | PNG RGBA, đã tách nền; 42,808 B |
+| `text/btn-lenh-bai-normal-light.png` | 320×104 | 30-80-30-80 | normal / light | PNG RGBA, đã tách nền; 43,040 B |
+| `text/btn-lenh-bai-pressed-dark.png` | 320×104 | 30-80-30-80 | pressed / dark | PNG RGBA, đã tách nền; 40,865 B |
+| `text/btn-lenh-bai-pressed-light.png` | 320×104 | 30-80-30-80 | pressed / light | PNG RGBA, đã tách nền; 41,329 B |
+| `text/btn-lenh-bai-sm-disabled-dark.png` | 200×72 | 20-48-20-48 | disabled / dark | PNG RGBA, đã tách nền; 19,756 B |
+| `text/btn-lenh-bai-sm-disabled-light.png` | 200×72 | 20-48-20-48 | disabled / light | PNG RGBA, đã tách nền; 19,866 B |
+| `text/btn-lenh-bai-sm-hover-dark.png` | 200×72 | 20-48-20-48 | hover / dark | PNG RGBA, đã tách nền; 20,121 B |
+| `text/btn-lenh-bai-sm-hover-light.png` | 200×72 | 20-48-20-48 | hover / light | PNG RGBA, đã tách nền; 20,092 B |
+| `text/btn-lenh-bai-sm-normal-dark.png` | 200×72 | 20-48-20-48 | normal / dark | PNG RGBA, đã tách nền; 19,432 B |
+| `text/btn-lenh-bai-sm-normal-light.png` | 200×72 | 20-48-20-48 | normal / light | PNG RGBA, đã tách nền; 19,611 B |
+| `text/btn-lenh-bai-sm-pressed-dark.png` | 200×72 | 20-48-20-48 | pressed / dark | PNG RGBA, đã tách nền; 18,645 B |
+| `text/btn-lenh-bai-sm-pressed-light.png` | 200×72 | 20-48-20-48 | pressed / light | PNG RGBA, đã tách nền; 18,896 B |
+| `text/btn-ngoc-phu-disabled-dark.png` | 320×104 | 30-80-30-80 | disabled / dark | PNG RGBA, đã tách nền; 34,428 B |
+| `text/btn-ngoc-phu-disabled-light.png` | 320×104 | 30-80-30-80 | disabled / light | PNG RGBA, đã tách nền; 34,503 B |
+| `text/btn-ngoc-phu-focus-dark.png` | 320×104 | 30-80-30-80 | focus / dark | PNG RGBA, đã tách nền; 36,110 B |
+| `text/btn-ngoc-phu-focus-light.png` | 320×104 | 30-80-30-80 | focus / light | PNG RGBA, đã tách nền; 36,095 B |
+| `text/btn-ngoc-phu-hover-dark.png` | 320×104 | 30-80-30-80 | hover / dark | PNG RGBA, đã tách nền; 36,496 B |
+| `text/btn-ngoc-phu-hover-light.png` | 320×104 | 30-80-30-80 | hover / light | PNG RGBA, đã tách nền; 36,125 B |
+| `text/btn-ngoc-phu-normal-dark.png` | 320×104 | 30-80-30-80 | normal / dark | PNG RGBA, đã tách nền; 34,257 B |
+| `text/btn-ngoc-phu-normal-light.png` | 320×104 | 30-80-30-80 | normal / light | PNG RGBA, đã tách nền; 34,258 B |
+| `text/btn-ngoc-phu-pressed-dark.png` | 320×104 | 30-80-30-80 | pressed / dark | PNG RGBA, đã tách nền; 32,929 B |
+| `text/btn-ngoc-phu-pressed-light.png` | 320×104 | 30-80-30-80 | pressed / light | PNG RGBA, đã tách nền; 33,170 B |
 
 ## Lệch khỏi brief
 
-- `btn-lenh-bai-sm` và `btn-cuon-thu-sm` có kích thước 200 × 72 theo bảng asset, thấp hơn tiêu chí chung 88 px; khi dùng cần bọc trong hit area CSS cao tối thiểu 88 px.
-- Icon sheet là bảng glyph đối chiếu ở ba kích thước; SVG gốc nằm riêng trong `icons/`.
-- Nét SVG dùng `currentColor`, viewBox 24 × 24, stroke 1.85 px để giữ độ rõ ở 16 px.
+- `btn-lenh-bai-sm` và `btn-cuon-thu-sm` giữ đúng kích thước đã tích hợp 200×72, thấp hơn quy tắc chung tối thiểu 88 px @2x. Khi gắn CSS cần giữ vùng chạm tối thiểu 88 px.
+- `toolbar-rail` và `tab-the-lua` giữ đúng canvas/cắt đã chốt; vật thể được căn giữa và giữ tỷ lệ từ ảnh nguồn AI nên có vùng trong suốt quanh vật thể.
+- Trạng thái được dẫn xuất từ cùng một ảnh gốc bằng chỉnh sáng/màu; focus có viền ánh ngọc được xử lý trên alpha silhouette. Các bản light/dark dùng chung hình gốc.
+- Ảnh `_preview.png`, `_stretch-test.png`, `_mock-toolbar.png` và `icons/_sheet.png` là ảnh bằng chứng đã giảm bảng màu/độ phân giải để giữ giới hạn 80 KB; asset giao diện không bị giảm độ phân giải. Màu chữ mẫu: trắng ngà trên lệnh bài/dải lụa; xanh mực trên ngọc phù; nâu mực trên cuộn thư/ấn son.
 
-## Màu chữ gợi ý
+## Prompt
 
-- `btn-lenh-bai`: `#FFF9E6` trên chu sa.
-- `btn-ngoc-phu`, `btn-cuon-thu`, `btn-an-son`: `#2B2A28` trên light và `#E6E1D5` trên dark.
-- Màu chữ phụ thuộc trạng thái; kiểm tra trên đúng nền khi tích hợp.
+Prompt được dùng theo các họ ảnh gốc trong `_source/`:
 
-## Proof
+1. **Nút vật thể và lệnh bài:** “Front view game UI button, original Chinese xianxia command token, cinnabar red lacquer plate, engraved gold rim, raised gold cloud scroll ornaments on both ends, quiet smooth center for text, symmetrical, flat orthographic, isolated on pure green background, no text.” Sheet phối cùng họ gồm ngọc phù xanh ngọc, cuộn thư ngà có trục gỗ bọc kim, dải lụa chu sa có tua ở hai đầu và bản lệnh bài nhỏ.
+2. **Ấn son:** “Single wide frontal cinnabar seal plaque, worn real stamped lacquer edge with small irregularities, pale calm paper center, centered, no readable characters, no text, isolated on flat green background.”
+3. **Nút icon vật thể:** “Five separate frontal xianxia UI objects in a clean 3×2 sprite sheet on pure chroma green: round jade pendant with small red tassel, square cinnabar seal, gold octagonal frame, small jade bead with red accent, large circular jade formation with cloud relief and eight gold points; orthographic, centered per cell, no text, no perspective.”
+4. **Rãnh/tab/chip nhóm:** “Original xianxia interface parts in a 3×2 sprite sheet on pure green: long cinnabar lacquer toolbar rail with gold-capped ends, jade selection rail, flat jade chip, hanging ivory silk swallowtail tab, compact jade selection plaque; front view, separated objects, restrained gold details, calm centers, no text.”
+5. **Thẻ lụa ngang (nguồn riêng):** “Create one high resolution isolated game UI asset, a horizontal landscape silk bookmark tab for an original xianxia interface. Target shape ratio about 2.1:1: pale warm ivory silk plaque, perfectly flat straight top edge, shallow centered swallowtail V notch cut upward from the bottom edge, slim fine gold piping only around the silhouette, very small red thread knots tucked completely inside the left and right end cap zones, calm blank silk center with only extremely subtle paper weave and no motif so text can be overlaid. Straight-on orthographic frontal view, perfectly symmetrical, no perspective, no tilt, no shadow beyond natural material edge, no text, no characters, no symbols, no watermark. Isolated on a perfectly flat pure chroma green #00FF00 background. Render the single object large, centered with even margins.”
+6. **Icon nét bút (4 sheets):** “Original black Chinese brushstroke UI glyphs on pure white background, consistent bold tapered ink strokes, hand-painted edge variation, centered, one symbol per cell, no labels, no extra marks.” Các glyph được tách thành PNG 96×96 trong suốt, nét đen và chừa lề 8 px.
+7. **FX:** “Soft translucent gold/jade glow ring with hollow center, isolated on transparency”; “single small four-point gold sparkle on transparency”; “symmetrical rotating gold cloud-scroll ring spinner, no background, centered.”
 
-- `_preview.png`: tất cả PNG ở hai theme, có chữ mẫu cho các nút chữ.
-- `_stretch-test.png`: 7 loại nút chữ và 5 loại nhóm/tab ở ba chiều rộng.
-- `_mock-toolbar.png`: thanh công cụ và hàng hành động ở light/dark.
-- `icons/_sheet.png`: glyph đối chiếu của 28 SVG ở 16 / 24 / 32 px trên hai nền.
+## Nguồn AI
+
+Ảnh gốc và các crop trước khi thu nhỏ được giữ trong `_source/`; thư mục này không tính vào tổng dung lượng sản phẩm theo brief.
+- `btn-an-son-extracted.png` — 2172×724, 2,394,170 B
+- `btn-cuon-thu-extracted.png` — 831×161, 254,858 B
+- `btn-cuon-thu-sm-extracted.png` — 549×128, 130,301 B
+- `btn-dai-lua-extracted.png` — 817×138, 202,249 B
+- `btn-lenh-bai-extracted.png` — 814×173, 272,796 B
+- `btn-lenh-bai-sm-extracted.png` — 566×132, 146,166 B
+- `btn-ngoc-phu-extracted.png` — 816×164, 201,376 B
+- `button-families-sheet.png` — 1774×887, 1,844,626 B
+- `chip-ngoc-extracted.png` — 379×106, 70,371 B
+- `danger-seal-source.png` — 2172×724, 2,099,744 B
+- `fx-cloud-source.png` — 1536×1024, 1,464,805 B
+- `fx-glow-gold-source.png` — 1983×793, 1,267,279 B
+- `fx-glow-jade-source.png` — 1983×793, 1,170,750 B
+- `fx-sparkle-source.png` — 1536×1024, 704,666 B
+- `glyphs-01-settings-to-save.png` — 1774×887, 1,194,046 B
+- `glyphs-02-trash-to-sidebars.png` — 1774×887, 1,227,955 B
+- `glyphs-03-eye-to-chevron.png` — 1774×887, 1,113,868 B
+- `glyphs-04-alert-to-link.png` — 1774×887, 1,249,591 B
+- `group-objects-sheet.png` — 2172×724, 1,394,223 B
+- `icon-an-trien-extracted.png` — 341×376, 252,321 B
+- `icon-bat-giac-extracted.png` — 375×372, 269,432 B
+- `icon-hat-chau-extracted.png` — 275×278, 151,660 B
+- `icon-ngoc-boi-extracted.png` — 294×464, 249,492 B
+- `icon-objects-sheet.png` — 1536×1024, 1,873,401 B
+- `icon-tron-cuon-extracted.png` — 425×440, 361,357 B
+- `segment-pick-extracted.png` — 554×94, 81,955 B
+- `segment-rail-extracted.png` — 664×111, 113,753 B
+- `tab-the-lua-source.png` — 1817×866, 2,086,436 B
+- `toolbar-rail-extracted.png` — 705×245, 252,020 B
+
+## Ghi chú dùng ảnh
+
+- Chữ mẫu chỉ xuất hiện trong `_preview.png` và `_mock-toolbar.png`; không có chữ trong asset nút.
+- Icon trong `icons/*.png` là mask RGBA 96×96, điểm màu đen thuần với alpha nét bút; `_sheet.png` hiển thị đủ 28 icon ở 16/24/32 px trên nền sáng và tối.
+- Các số cắt được ghi theo thứ tự trên–phải–dưới–trái. Bằng chứng 9-slice ghép cố định hai đầu và chỉ kéo vùng giữa ở 160/360/720 px.
