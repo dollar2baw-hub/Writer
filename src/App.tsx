@@ -743,6 +743,7 @@ export default function App() {
         onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
         onOpenDownload={() => setIsDownloadModalOpen(true)}
         onOpenChapterSetup={(autoScan) => setChapterSetup({ autoScan })}
+        activeChapterId={activeChapterId}
         lang={lang}
         themeMode={themeMode}
       />
