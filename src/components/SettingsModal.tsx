@@ -365,7 +365,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <button
                 type="button"
                 onClick={handleBackup}
-                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1.5 ${
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] whitespace-nowrap flex items-center justify-center gap-1.5 ${
                   isLight ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100' : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
                 }`}
               >
@@ -375,7 +375,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <button
                 type="button"
                 onClick={() => restoreInputRef.current?.click()}
-                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1.5 ${
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] whitespace-nowrap flex items-center justify-center gap-1.5 ${
                   isLight ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100' : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
                 }`}
               >

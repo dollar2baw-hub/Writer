@@ -1935,6 +1935,18 @@ html.writree:not(.desktop) header button.tt-m-chapter .text-amber-500 { color: #
   html.writree:not(.desktop) .tt-tb .tt-tb-slip { padding: 0 7px !important; }
   html.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 > button.tt-tb-slip { width: 46px !important; min-width: 46px; padding: 0 !important; justify-content: center; }
   html.writree:not(.desktop) .tt-tb .tt-tb-key { min-width: 34px !important; }
+  html.writree.writree.writree:not(.desktop) .tt-tb.tt-tb .tt-tb-slip.is-on { padding: 0 7px !important; }
+}
+/* Small phones (360 px): tighter gaps so the second toolbar row and the top bar still fit. */
+@media (max-width: 389px) {
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div,
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb .tt-tb-tray { gap: 3px !important; }
+  html.writree.writree.writree.writree:not(.desktop) .tt-tb.tt-tb .tt-tb-slip { padding: 0 5px !important; }
+  html.writree.writree:not(.desktop) .tt-tb.tt-tb > div.order-3 > button.tt-tb-slip { width: 40px !important; min-width: 40px; }
+  html.writree:not(.desktop) .tt-tb .tt-tb-key { min-width: 30px !important; }
+  html.writree:not(.desktop) header button.tt-m-key { min-width: 38px; padding: 0 4px !important; }
+  html.writree:not(.desktop) header > div:first-child { gap: 4px !important; padding-left: 6px !important; padding-right: 6px !important; }
+  html.writree:not(.desktop) header > div:first-child > div { gap: 4px !important; }
 }
 
 /* Dialogs: a smaller peach branch tucked into the corner so it never sits on the title. */

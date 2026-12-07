@@ -49,11 +49,6 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.WRITREE_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then # CI-TEST
-            keytool -genkeypair -keystore t.ks -alias writree -keyalg RSA -keysize 2048 -validity 100 -storepass testpass -dname CN=test -noprompt
-            KEYSTORE_BASE64=$(base64 -w0 t.ks); rm t.ks
-            echo "WRITREE_KEYSTORE_PASSWORD=testpass" >> "$GITHUB_ENV"; echo "WRITREE_KEY_ALIAS=writree" >> "$GITHUB_ENV"
-          fi
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "signed=false" >> "$GITHUB_OUTPUT"
             echo "::warning title=APK chưa ký bằng key cố định::Chưa có secret WRITREE_KEYSTORE_BASE64, nên chỉ build bản debug. Bản này KHÔNG cài đè được lên bản khác. Xem docs/BUILD-APK.md."
@@ -67,8 +62,8 @@ jobs:
         if: steps.key.outputs.signed == 'true'
         working-directory: android
         env:
-          WRITREE_KEYSTORE_PASSWORD: testpass
-          WRITREE_KEY_ALIAS: writree
+          WRITREE_KEYSTORE_PASSWORD: ${{ secrets.WRITREE_KEYSTORE_PASSWORD }}
+          WRITREE_KEY_ALIAS: ${{ secrets.WRITREE_KEY_ALIAS }}
           WRITREE_KEY_PASSWORD: ${{ secrets.WRITREE_KEY_PASSWORD }}
         run: |
           ./gradlew assembleRelease --no-daemon
