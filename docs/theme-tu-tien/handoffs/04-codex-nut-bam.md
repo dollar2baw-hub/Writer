@@ -5,7 +5,25 @@
 - **Đọc trước:** [`../PHAN-CONG.md`](../PHAN-CONG.md) (mục 4–6), [`02-codex-khung-nut.md`](02-codex-khung-nut.md) mục 2–3 (quy tắc 9-slice), [`03-codex-hoa-tiet-dam.md`](03-codex-hoa-tiet-dam.md) mục 2 (độ đậm). Ảnh mẫu: `docs/ref/ui-mau-tien-hiep.webp`.
 - **Thay cho phần nút của brief 03:** bỏ qua `btn-*-ornate`, `btn-round-ornate` ở 03 mục 4B. Các phần khác của 03 (khung, ô nhập, biển tên, dải lụa...) vẫn làm. Nếu đã vẽ nút ở 03 thì chuyển sang đây và đổi tên theo bảng dưới.
 
-> **Cách làm hình:** vẽ bằng **công cụ tạo ảnh AI**, không dựng bằng code. Code chỉ để tách nền, cắt 9-slice, tạo trạng thái, nén, làm preview. Chi tiết: [PHAN-CONG.md mục 4, "Cách tạo hình"](../PHAN-CONG.md).
+> **LÀM LẠI (2026-12-07).** Bộ nộp lần 1 bị loại: dựng bằng code (mỗi file 1–8 KB, nét phẳng, viền bo góc trơn), không đúng yêu cầu. Người dùng chốt: **"không cần SVG, ảnh cứng cũng được, nhưng phải cân chỉnh để cắt ra được."** Giữ nguyên **tên file, kích thước, số cắt** như lần 1 để code đã gắn sẵn nhận ảnh mới ngay. Làm theo mục 2A dưới đây.
+
+## 2A. Quy trình làm hình (bắt buộc)
+
+**Không dùng SVG** ở đợt này, kể cả icon và vòng xoay chờ. Mọi file là **PNG RGBA**.
+
+1. **Tạo ảnh bằng công cụ tạo ảnh AI** (imagegen / gpt-image), không vẽ bằng Pillow, canvas, SVG hay gradient. Mỗi vật thể tạo **một ảnh gốc lớn** (ít nhất gấp 3–4 lần kích thước đích), chụp chính diện, không phối cảnh, không nghiêng, nằm giữa nền **một màu phẳng** (xanh lá #00FF00 hoặc trắng tinh) để dễ tách. Prompt gợi ý cho nút lệnh bài: *"front view game UI button, Chinese xianxia command token, cinnabar red lacquer plate with engraved gold rim, gold cloud scroll ornaments on both ends, empty smooth center for text, symmetrical, flat orthographic, isolated on pure green background, no text"*.
+2. **Tách nền** thành trong suốt thật (không viền xanh/trắng ở mép; khử halo bằng defringe 1–2 px).
+3. **Thu về đúng kích thước đích** trong bảng mục 3 (giữ nguyên tỉ lệ, rồi đặt vào canvas đúng cỡ, căn giữa).
+4. **Cân chỉnh để cắt được (9-slice):**
+   - Vẽ lên ảnh 4 đường cắt theo số cắt của file (ví dụ lệnh bài 30-80-30-80). **Toàn bộ hoạ tiết hai đầu (mây, trục cuộn, nút thắt) phải nằm trọn trong vùng góc/đầu**, không vượt qua đường cắt.
+   - Vùng **cạnh giữa** (giữa hai đường cắt dọc) phải **đồng đều theo chiều ngang**: cột pixel nào cũng giống nhau về độ dày viền, màu và vân. Cách làm: lấy một dải hẹp sạch ở giữa ảnh, làm cho nó lặp liền mạch (offset + vá chỗ nối), rồi lấp lại toàn bộ vùng cạnh bằng dải đó. Nút kéo cao được thì làm tương tự theo chiều dọc.
+   - **Lòng nút** (ô giữa) phải yên: đồng màu hoặc chỉ có vân rất nhẹ, không có hoạ tiết riêng, vì nó sẽ bị kéo giãn.
+   - Viền ngoài cách mép canvas 2–4 px, giống nhau ở mọi file cùng họ.
+5. **Tạo trạng thái từ cùng một ảnh gốc** (chỉnh sáng/màu/độ bão hoà, thêm ánh kim cho hover, tối + lún cho pressed, vầng ngọc cho focus). Không tạo ảnh AI riêng cho từng trạng thái, vì sẽ lệch từng pixel.
+6. **Tự kiểm tra trước khi nộp:** ghép thử 9-slice ở 160 / 360 / 720 px (ảnh `_stretch-test.png`), phóng to 200% chỗ nối cạnh–góc; không được thấy vết nối, góc méo hay hoạ tiết bị kéo dài.
+7. Bản `-light` và `-dark` có thể dùng chung ảnh gốc nhưng chỉnh lại độ sáng/viền cho hợp nền (#F4EFE3 / #0F1319).
+8. Mỗi file PNG thường sẽ nặng 10–60 KB; **file dưới 5 KB là dấu hiệu dựng bằng code**, Claude sẽ trả lại.
+9. Ghi prompt đã dùng của từng họ nút vào `MANIFEST.md`, mục "Prompt", và kèm `_source/` chứa ảnh gốc AI trước khi cắt (không tính vào dung lượng).
 
 ## 1. Vì sao có đợt này
 
@@ -63,15 +81,15 @@ Yêu cầu: kéo từ **rộng 160 px đến 720 px** (@2x) không méo hai đ�
 | `fx-glow-gold` | 400 × 160, cắt trái/phải 80 | Vầng sáng kim mềm, đặt sau nút chính khi hover. Trong mờ, tâm rỗng. |
 | `fx-glow-jade` | 400 × 160, cắt trái/phải 80 | Như trên, màu ngọc, cho nút AI. |
 | `fx-sparkle` | 64 × 64 | Một đốm ánh kim 4 cánh nhỏ; code rải 2–3 đốm lên nút khi hover. |
-| `fx-loading-cloud` | 96 × 96, **SVG** | Vòng mây cuộn để code cho xoay khi nút đang chạy (AI đang viết). Một màu `currentColor`. |
+| `fx-loading-cloud` | 96 × 96, PNG | Vòng mây cuộn kim nhũ để code cho xoay khi nút đang chạy (AI đang viết). Đối xứng xoay quanh tâm. Bản `-light`/`-dark`. |
 
 ### E. Bộ icon nét bút — `buttons/icons/` (bắt buộc ở đợt này)
 
-Tạo bằng công cụ tạo ảnh (nét bút lông đen trên nền trắng), rồi vector hoá (trace) thành SVG 24 × 24 viewBox, một màu `currentColor`, nét như bút lông (đầu nét thon, độ dày không đều nhẹ), cùng độ dày cho cả bộ, không nền. Cần đủ:
+Tạo bằng công cụ tạo ảnh: nét bút lông đen trên nền trắng, rồi tách nền thành **PNG 96 × 96 chỉ có kênh alpha** (nét màu đen, nền trong suốt; code dùng làm mask để tô màu theo theme). Nét như bút lông (đầu nét thon, độ dày không đều nhẹ), cùng độ dày cho cả bộ, chừa lề 8 px. Tên `icons/<ten>.png`. Cần đủ:
 
 `settings, menu, close, sun, moon, plus, save, trash, sparkles (AI), undo, redo, fullscreen, sidebar-left, sidebar-right, eye, eye-off, users (nhân vật), network (sơ đồ quan hệ), export, check, chevron-down, alert, search, book (truyện), scroll (chương), brush (viết), read (đọc), link`.
 
-Mỗi icon phải nhận ra được ngay ở 16 px. Kèm `buttons/icons/_sheet.png` hiển thị cả bộ ở 16, 24, 32 px trên cả 2 nền.
+Mỗi icon phải nhận ra được ngay ở 16 px. Xoá các file `.svg` của lần 1. Kèm `buttons/icons/_sheet.png` hiển thị cả bộ ở 16, 24, 32 px trên cả 2 nền.
 
 ## 4. Bằng chứng
 
@@ -95,7 +113,9 @@ Mỗi icon phải nhận ra được ngay ở 16 px. Kèm `buttons/icons/_sheet.
 - [ ] Vùng giữa yên, chữ/icon đặt lên đọc rõ; tương phản chữ ≥ 4.5:1 với màu chữ ghi trong MANIFEST.
 - [ ] Kéo 160–720 px không méo đầu, không lộ vết nối.
 - [ ] Nút cao ≥ 88 px @2x (trừ `icon-hat-chau` 56 px, dùng trong hàng có vùng bấm lớn hơn).
-- [ ] Icon SVG một màu, cùng độ dày, đọc được ở 16 px.
+- [ ] Icon PNG alpha một màu, cùng độ dày, đọc được ở 16 px.
+- [ ] Không còn file SVG; không file PNG nào dưới 5 KB (trừ icon và `fx-sparkle`).
+- [ ] Có `_source/` (ảnh gốc AI) và mục "Prompt" trong MANIFEST.
 - [ ] Mỗi PNG ≤ 80 KB; tổng `buttons/` ≤ 6 MB.
 
 ## 7. Claude làm song song

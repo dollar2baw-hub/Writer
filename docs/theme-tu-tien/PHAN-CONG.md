@@ -66,7 +66,7 @@ Vite phục vụ `public/` ở gốc, nên code gọi bằng đường dẫn `/a
 | Hình nền, minh hoạ có nhiều chuyển sắc | **WebP** (chất lượng ~80) | Kèm 1 bản PNG gốc trong `_source/` nếu muốn |
 | Minh hoạ cần nền trong suốt | **WebP có alpha** (hoặc PNG nếu WebP bị viền) | Không để viền trắng/răng cưa quanh nét |
 | Khung, nút, hoạ tiết trang trí (mây, cành đào, viền chạm trổ) | **PNG/WebP có alpha**, vẽ bằng công cụ tạo ảnh | Xem mục "Cách tạo hình" dưới. Không dựng bằng code vector. |
-| Logo ấn triện, icon đơn sắc, vòng xoay chờ | SVG dùng `currentColor` | Tạo hình bằng công cụ tạo ảnh rồi vector hoá (trace), tối ưu SVGO; không vẽ tay bằng lệnh SVG |
+| Icon đơn sắc, vòng xoay chờ | **PNG** (icon: PNG chỉ kênh alpha để code làm mask tô màu) | Tạo bằng công cụ tạo ảnh rồi tách nền. **Từ đợt 04 không dùng SVG** (người dùng chốt: ảnh raster là được, miễn cắt được). |
 | Favicon / app icon / màn chờ | PNG + `favicon.svg` | Kích thước ghi trong brief tương ứng |
 
 ### Cách tạo hình (bắt buộc)
@@ -80,7 +80,7 @@ Vite phục vụ `public/` ở gốc, nên code gọi bằng đường dẫn `/a
 - Hình nền desktop ≤ **400 KB**, mobile ≤ **250 KB**.
 - Texture lặp ≤ **150 KB**.
 - Minh hoạ ≤ **300 KB**.
-- Mỗi SVG ≤ **30 KB**.
+- (SVG cũ của đợt 01 giữ nguyên; đợt mới không làm SVG.)
 - Icon app và màn chờ (chỉ dùng lúc build) không tính vào ngân sách, nhưng mỗi file ≤ **1.5 MB**.
 - Tổng asset hiển thị trong app của một đợt ≤ **3 MB**.
 
@@ -148,4 +148,4 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 01 | [handoffs/01-codex-nen-tang.md](handoffs/01-codex-nen-tang.md) | Codex | 18/18 đạt (11 file Claude sửa) — xem [reviews/01-review.md](reviews/01-review.md); đã gắn vào app |
 | 02 | [handoffs/02-codex-khung-nut.md](handoffs/02-codex-khung-nut.md) | Codex | Xong, đã gắn vào app (trừ `frame-sheet` lệch nét) |
 | 03 | [handoffs/03-codex-hoa-tiet-dam.md](handoffs/03-codex-hoa-tiet-dam.md) | Codex | Chờ bắt đầu — người dùng thấy bộ 02 còn đơn điệu (phần nút chuyển sang 04) |
-| 04 | [handoffs/04-codex-nut-bam.md](handoffs/04-codex-nut-bam.md) | Codex | Chờ bắt đầu — bộ nút có hình (lệnh bài, cuộn thư, ngọc bội, ấn triện) + icon nét bút |
+| 04 | [handoffs/04-codex-nut-bam.md](handoffs/04-codex-nut-bam.md) | Codex | Lần 1 bị loại (dựng bằng code, phẳng) — LÀM LẠI bằng công cụ tạo ảnh, PNG, cân chỉnh 9-slice |

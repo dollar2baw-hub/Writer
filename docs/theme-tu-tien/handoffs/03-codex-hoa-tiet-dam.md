@@ -71,7 +71,7 @@ Tất cả cần bản `-light` (trên giấy `#F4EFE3`) và `-dark` (trên `#0F
 
 ### D. Bộ icon nét bút (tuỳ chọn, làm nếu còn thời gian) — `ui3/icons/`
 
-SVG 24 × 24, một màu (`currentColor`), nét như bút lông, cùng nét dày: `settings, menu, close, sun, moon, plus, book, chapter, write, read, sparkle (AI), export, trash, search, character, chart`. Không bắt buộc ở đợt này.
+(Đã chuyển sang brief 04 mục E, dạng PNG.) Nét như bút lông, cùng nét dày: `settings, menu, close, sun, moon, plus, book, chapter, write, read, sparkle (AI), export, trash, search, character, chart`. Không bắt buộc ở đợt này.
 
 ## 5. Bằng chứng
 
