@@ -5,6 +5,8 @@
 - **Đọc trước:** [`../PHAN-CONG.md`](../PHAN-CONG.md) (mục 4–6), [`02-codex-khung-nut.md`](02-codex-khung-nut.md) mục 2–3 (quy tắc 9-slice), [`03-codex-hoa-tiet-dam.md`](03-codex-hoa-tiet-dam.md) mục 2 (độ đậm). Ảnh mẫu: `docs/ref/ui-mau-tien-hiep.webp`.
 - **Thay cho phần nút của brief 03:** bỏ qua `btn-*-ornate`, `btn-round-ornate` ở 03 mục 4B. Các phần khác của 03 (khung, ô nhập, biển tên, dải lụa...) vẫn làm. Nếu đã vẽ nút ở 03 thì chuyển sang đây và đổi tên theo bảng dưới.
 
+> **Cách làm hình:** vẽ bằng **công cụ tạo ảnh AI**, không dựng bằng code. Code chỉ để tách nền, cắt 9-slice, tạo trạng thái, nén, làm preview. Chi tiết: [PHAN-CONG.md mục 4, "Cách tạo hình"](../PHAN-CONG.md).
+
 ## 1. Vì sao có đợt này
 
 Người dùng đã chạy bản mới và nhận xét: **"chỉ khoanh tròn thì hơi đơn điệu quá"**. Nút hiện tại chỉ là viền bo góc hoặc vòng tròn. Đợt này cho mỗi loại nút **một hình vật thể riêng** trong thế giới tu tiên (lệnh bài, cuộn thư, ngọc bội, ấn triện...), để nhìn là biết đó là nút và biết nút đó quan trọng cỡ nào.
@@ -65,7 +67,7 @@ Yêu cầu: kéo từ **rộng 160 px đến 720 px** (@2x) không méo hai đ�
 
 ### E. Bộ icon nét bút — `buttons/icons/` (bắt buộc ở đợt này)
 
-SVG 24 × 24 viewBox, một màu `currentColor`, nét như bút lông (đầu nét thon, độ dày không đều nhẹ), cùng độ dày cho cả bộ, không nền. Cần đủ:
+Tạo bằng công cụ tạo ảnh (nét bút lông đen trên nền trắng), rồi vector hoá (trace) thành SVG 24 × 24 viewBox, một màu `currentColor`, nét như bút lông (đầu nét thon, độ dày không đều nhẹ), cùng độ dày cho cả bộ, không nền. Cần đủ:
 
 `settings, menu, close, sun, moon, plus, save, trash, sparkles (AI), undo, redo, fullscreen, sidebar-left, sidebar-right, eye, eye-off, users (nhân vật), network (sơ đồ quan hệ), export, check, chevron-down, alert, search, book (truyện), scroll (chương), brush (viết), read (đọc), link`.
 

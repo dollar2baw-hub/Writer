@@ -4,6 +4,8 @@
 - **Nơi làm việc:** `D:\App\Write`. Chỉ lưu file, **không** commit, không đổi nhánh, không sửa file ngoài `public/assets/theme/ui3/`.
 - **Đọc trước:** [`../PHAN-CONG.md`](../PHAN-CONG.md) (mục 4–6), [`02-codex-khung-nut.md`](02-codex-khung-nut.md) (quy tắc 9-slice mục 2–3 vẫn giữ nguyên). Ảnh mẫu tinh thần: `docs/ref/ui-mau-tien-hiep.webp`.
 
+> **Cách làm hình:** vẽ bằng **công cụ tạo ảnh AI**, không dựng bằng code. Code chỉ để tách nền, cắt 9-slice, tạo trạng thái, nén, làm preview. Chi tiết: [PHAN-CONG.md mục 4, "Cách tạo hình"](../PHAN-CONG.md).
+
 ## 1. Vì sao có đợt này
 
 Bộ 02 đã gắn vào app thật. Người dùng chạy thử và nhận xét: **"vẫn hơi đơn điệu, nút bấm, ô nhập, cả layout đều đơn giản quá mức, cần nhiều hơn thế"**.

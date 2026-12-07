@@ -65,9 +65,16 @@ Vite phục vụ `public/` ở gốc, nên code gọi bằng đường dẫn `/a
 |---|---|---|
 | Hình nền, minh hoạ có nhiều chuyển sắc | **WebP** (chất lượng ~80) | Kèm 1 bản PNG gốc trong `_source/` nếu muốn |
 | Minh hoạ cần nền trong suốt | **WebP có alpha** (hoặc PNG nếu WebP bị viền) | Không để viền trắng/răng cưa quanh nét |
-| Hoạ tiết, viền, logo, icon | **SVG** | Đã tối ưu (SVGO), không nhúng ảnh raster, không font nhúng |
-| Icon đơn sắc | SVG dùng `currentColor` | Để code đổi màu theo theme |
+| Khung, nút, hoạ tiết trang trí (mây, cành đào, viền chạm trổ) | **PNG/WebP có alpha**, vẽ bằng công cụ tạo ảnh | Xem mục "Cách tạo hình" dưới. Không dựng bằng code vector. |
+| Logo ấn triện, icon đơn sắc, vòng xoay chờ | SVG dùng `currentColor` | Tạo hình bằng công cụ tạo ảnh rồi vector hoá (trace), tối ưu SVGO; không vẽ tay bằng lệnh SVG |
 | Favicon / app icon / màn chờ | PNG + `favicon.svg` | Kích thước ghi trong brief tương ứng |
+
+### Cách tạo hình (bắt buộc)
+- **Mọi hình có tính hội hoạ** (nền, texture, minh hoạ, khung, nút, hoạ tiết, ornament) phải tạo bằng **công cụ tạo ảnh AI** (image generation, ví dụ imagegen / gpt-image). **Không** dựng hình bằng code (Python/Pillow, SVG viết tay, canvas, gradient) vì ra nét phẳng, máy móc, không có chất thuỷ mặc.
+- Code/script **chỉ dùng để hậu kỳ**: tách nền thành trong suốt, cắt, đổi cỡ, nén, ghép 9-slice, kiểm tra vết nối, làm ảnh preview, vector hoá (trace) icon/logo.
+- Cách làm 9-slice từ ảnh AI: tạo **cả vật thể** (ví dụ cả nút lệnh bài, cả khung hộp thoại) ở cỡ lớn trên nền một màu → tách nền → giữ nguyên 4 góc → lấy một đoạn cạnh sạch ở giữa, làm cho lặp liền mạch (offset + vá) → ghép lại đúng số cắt. Nếu cạnh có hoạ tiết khó lặp, tạo riêng một dải cạnh bằng công cụ tạo ảnh với yêu cầu "seamless horizontal tile".
+- Các trạng thái (hover, pressed, disabled...) làm từ **cùng một ảnh gốc** bằng chỉnh màu/sáng trong hậu kỳ, để cùng kích thước và khớp từng pixel.
+- Ghi câu lệnh (prompt) đã dùng cho mỗi nhóm vào `MANIFEST.md`, mục "Prompt".
 
 ### Ngân sách dung lượng (để app nhẹ trên điện thoại)
 - Hình nền desktop ≤ **400 KB**, mobile ≤ **250 KB**.
