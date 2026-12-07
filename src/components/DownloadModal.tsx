@@ -11,10 +11,14 @@ import {
 } from 'lucide-react';
 import { BookProject, Chapter, AppLanguage, AppThemeMode } from '../types/story';
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, PageBreak } from 'docx';
+import { useBackHandler } from '../native/backButton';
+import { saveBlob } from '../native/saveFile';
 
 interface DownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Called with a short message once the file has been stored on the device. */
+  onExported?: (message: string) => void;
   currentBook?: BookProject;
   lang: AppLanguage;
   themeMode: AppThemeMode;
@@ -23,6 +27,7 @@ interface DownloadModalProps {
 export const DownloadModal: React.FC<DownloadModalProps> = ({
   isOpen,
   onClose,
+  onExported,
   currentBook,
   lang,
   themeMode,
@@ -35,6 +40,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   // Selected chapters: array of chapter IDs
   const [selectedChapterIds, setSelectedChapterIds] = React.useState<string[]>([]);
   const [isExporting, setIsExporting] = React.useState(false);
+  const [exportError, setExportError] = React.useState<string | null>(null);
 
   const chapters: Chapter[] = React.useMemo(() => {
     return currentBook?.chapters || [];
@@ -46,6 +52,8 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       setSelectedChapterIds(chapters.map((ch) => ch.id));
     }
   }, [isOpen, chapters]);
+
+  useBackHandler(isOpen, onClose);
 
   if (!isOpen || !currentBook) return null;
 
@@ -79,17 +87,6 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     0
   );
 
-  const triggerBrowserDownload = (blob: Blob, filename: string) => {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
   const sanitizeFilename = (name: string) => {
     return (name || 'manuscript')
       .replace(/[\\/:*?"<>|]/g, '_')
@@ -100,7 +97,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     if (selectedChapters.length === 0) return;
 
     setIsExporting(true);
+    setExportError(null);
     try {
+      let saved: { location?: string } = {};
       const baseFilename = sanitizeFilename(currentBook.title || 'truyen');
 
       if (format === 'txt') {
@@ -120,7 +119,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         });
 
         const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        triggerBrowserDownload(blob, `${baseFilename}.txt`);
+        saved = await saveBlob(blob, `${baseFilename}.txt`);
       } else {
         // DOCX format using docx library
         const docChildren: any[] = [];
@@ -247,31 +246,37 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         });
 
         const blob = await Packer.toBlob(doc);
-        triggerBrowserDownload(
-          blob,
-          `${baseFilename}.docx`
-        );
+        saved = await saveBlob(blob, `${baseFilename}.docx`);
       }
 
+      if (saved.location) {
+        onExported?.(
+          lang === 'vi' ? `Đã lưu vào ${saved.location}` : `Saved to ${saved.location}`
+        );
+      }
       onClose();
     } catch (err: any) {
       console.error('Error exporting manuscript:', err);
+      setExportError(
+        (lang === 'vi' ? 'Không xuất được tệp: ' : 'Could not export the file: ') +
+          (err?.message || String(err))
+      );
     } finally {
       setIsExporting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
+    <div className="fixed inset-0 z-50 flex items-end @min-[640px]:items-center justify-center overlay-safe bg-black/75 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className={`relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] transition-colors pb-safe ${
+        className={`relative w-full @min-[640px]:max-w-lg rounded-t-3xl @min-[640px]:rounded-2xl shadow-2xl border overflow-hidden flex flex-col sheet-safe transition-colors ${
           isLight
             ? 'bg-white text-neutral-900 border-neutral-300'
             : 'bg-neutral-900 text-neutral-100 border-neutral-800'
         }`}
       >
         {/* Mobile handle */}
-        <div className="sm:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
+        <div className="@min-[640px]:hidden w-10 h-1 bg-neutral-400/40 rounded-full mx-auto my-2.5" />
 
         {/* Modal Header */}
         <div
@@ -279,15 +284,15 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
           }`}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white shrink-0 shadow-sm">
               <Download className="w-4 h-4" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-base font-bold">
                 {lang === 'vi' ? 'Tải truyện về máy' : 'Download Manuscript'}
               </h2>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate max-w-[240px] sm:max-w-xs">
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
                 {currentBook.title}
               </p>
             </div>
@@ -302,7 +307,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 custom-scrollbar text-xs">
+        <div className="flex-1 overflow-y-auto p-4 @min-[640px]:p-5 space-y-4 custom-scrollbar text-xs">
           {/* 1. Chọn định dạng: TXT hoặc DOCX */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
@@ -425,7 +430,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       key={ch.id}
                       type="button"
                       onClick={() => toggleChapter(ch.id)}
-                      className={`w-full p-2.5 sm:p-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                      className={`w-full p-2.5 @min-[640px]:p-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                         isChecked
                           ? isLight
                             ? 'bg-amber-500/5'
@@ -481,6 +486,11 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         </div>
 
         {/* Modal Footer */}
+        {exportError && (
+          <p role="alert" className="px-4 py-2 text-xs text-rose-500 border-t border-rose-500/30 bg-rose-500/10 shrink-0 break-words">
+            {exportError}
+          </p>
+        )}
         <div
           className={`p-4 border-t flex items-center justify-between gap-2 shrink-0 ${
             isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
@@ -502,7 +512,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             type="button"
             onClick={handleDownload}
             disabled={selectedChapters.length === 0 || isExporting}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50 min-h-[42px] active:scale-95"
+            className="flex-1 @min-[640px]:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50 min-h-[42px] active:scale-95"
           >
             <Download className="w-4 h-4" />
             <span>

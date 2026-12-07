@@ -1,0 +1,616 @@
+/*
+ * Desktop look: "paper, ink & jade".
+ *
+ * Two layers:
+ *   1. Tailwind's colour / font tokens are re-pointed under `html.writree` (set on every
+ *      platform), which re-skins every existing screen and dialog without touching their markup.
+ *   2. `html.desktop` (set only inside the desktop app) adds crisper corners, and the `.dk-*`
+ *      classes style the three-column desktop shell itself.
+ */
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource-variable/literata/wght.css";
+@import "@fontsource-variable/literata/wght-italic.css";
+
+/* ---------- 1. Tokens ---------- */
+
+/* Crisper corners than the phone UI (touch screens keep the rounder, larger shapes). */
+html.desktop {
+  --radius-lg: 0.3125rem;
+  --radius-xl: 0.4375rem;
+  --radius-2xl: 0.5625rem;
+  --radius-3xl: 0.75rem;
+}
+
+/* The Writree palette and fonts are shared by the desktop app and the Android app. */
+html.writree {
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Literata Variable', 'Crimson Pro Variable', Georgia, serif;
+
+  /* Low end of the grey scale is warm paper, high end is blue-black ink. */
+  --color-white: #fffdf8;
+  --color-neutral-50: #fbf8f1;
+  --color-neutral-100: #f4efe3;
+  --color-neutral-200: #e6dfcf;
+  --color-neutral-300: #d5ccb8;
+  --color-neutral-400: #a29c8e;
+  --color-neutral-500: #76746b;
+  --color-neutral-600: #54575c;
+  --color-neutral-700: #343d4b;
+  --color-neutral-800: #262e3a;
+  --color-neutral-900: #171c25;
+  --color-neutral-950: #0f1319;
+
+  /* The accent the app calls "amber" becomes jade. */
+  --color-amber-50: #e9f6f2;
+  --color-amber-100: #d3efe8;
+  --color-amber-200: #b9eee2;
+  --color-amber-300: #8be0cf;
+  --color-amber-400: #5fd0bb;
+  --color-amber-500: #2bb39b;
+  --color-amber-600: #0f8a76;
+  --color-amber-700: #0b6e5e;
+}
+
+html.desktop {
+  /* Shell tokens (dark is the default theme). */
+  --dk-chrome: #0f1319;
+  --dk-panel: #141922;
+  --dk-page: #191f29;
+  --dk-line: #252d39;
+  --dk-hover: rgba(255, 255, 255, 0.05);
+  --dk-text: #e6e1d5;
+  --dk-muted: #8a93a0;
+  --dk-faint: #5d6672;
+  --dk-accent: #3fc4ab;
+  --dk-accent-strong: #0f8a76;
+  --dk-accent-soft: rgba(63, 196, 171, 0.13);
+  --dk-danger: #e5675a;
+  --dk-toolbar-h: 44px;
+  /* Space kept free for the native minimise / maximise / close buttons. */
+  --dk-window-controls: calc(140px / var(--ui-zoom));
+}
+
+html.desktop.light {
+  --dk-chrome: #ebe5d7;
+  --dk-panel: #f3eee2;
+  --dk-page: #fbf8f1;
+  --dk-line: #d9d1bf;
+  --dk-hover: rgba(29, 35, 44, 0.06);
+  --dk-text: #1d232c;
+  --dk-muted: #6b6a62;
+  --dk-faint: #9a968a;
+  --dk-accent: #0f7f6d;
+  --dk-accent-strong: #0f7f6d;
+  --dk-accent-soft: rgba(15, 127, 109, 0.12);
+  --dk-danger: #c0392b;
+}
+
+html.desktop body,
+html.desktop.light body {
+  background-color: var(--dk-chrome);
+  color: var(--dk-text);
+}
+
+/* The phone UI's amber-to-rose gradient buttons become flat jade. */
+html.writree .from-amber-500.to-rose-600,
+html.writree .from-amber-500.to-rose-600:hover {
+  background-image: none;
+  background-color: var(--color-amber-600);
+  box-shadow: none;
+}
+html.writree .from-amber-500.to-rose-600:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+/* Floating buttons must not sit under the native window buttons. */
+html.desktop .float-safe-tr {
+  top: calc(var(--dk-toolbar-h) + 0.5rem);
+}
+
+html.writree ::selection {
+  background: rgba(63, 196, 171, 0.25);
+}
+
+/* ---------- 2. Shell ---------- */
+
+.dk-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--dk-chrome);
+  color: var(--dk-text);
+  font-size: 13px;
+}
+
+.dk-toolbar {
+  height: var(--dk-toolbar-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--dk-window-controls) 0 10px;
+  border-bottom: 1px solid var(--dk-line);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+.dk-toolbar button,
+.dk-toolbar [role='tablist'] {
+  -webkit-app-region: no-drag;
+}
+
+.dk-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 6px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+.dk-brand-version {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dk-muted);
+}
+.dk-brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background: var(--dk-accent-strong);
+  color: #fffdf8;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.dk-crumbs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--dk-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dk-crumbs > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dk-crumbs .dk-crumb-current {
+  color: var(--dk-text);
+  font-weight: 600;
+}
+.dk-crumbs svg {
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.dk-icon-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--dk-muted);
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+.dk-icon-btn:hover {
+  background: var(--dk-hover);
+  color: var(--dk-text);
+}
+.dk-icon-btn.is-on {
+  color: var(--dk-accent);
+}
+.dk-icon-btn.is-danger:hover {
+  color: var(--dk-danger);
+}
+.dk-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.dk-icon-btn.is-small {
+  width: 24px;
+  height: 24px;
+}
+.dk-icon-btn.is-small svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dk-segment {
+  display: flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--dk-hover);
+  border: 1px solid var(--dk-line);
+}
+.dk-segment button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dk-muted);
+  cursor: pointer;
+}
+.dk-segment button:hover {
+  color: var(--dk-text);
+}
+.dk-segment button.is-on {
+  background: var(--dk-page);
+  color: var(--dk-accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.dk-segment svg {
+  width: 13px;
+  height: 13px;
+}
+.dk-segment.is-fill {
+  width: 100%;
+}
+.dk-segment.is-fill button {
+  flex: 1;
+  justify-content: center;
+  padding: 0;
+}
+
+.dk-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.dk-panel {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--dk-panel);
+  user-select: none;
+}
+.dk-panel-left {
+  width: 272px;
+  border-right: 1px solid var(--dk-line);
+}
+.dk-panel-right {
+  width: 312px;
+  border-left: 1px solid var(--dk-line);
+  overflow-y: auto;
+}
+
+.dk-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  background: var(--dk-page);
+}
+
+.dk-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dk-faint);
+}
+
+.dk-list {
+  overflow-y: auto;
+  padding: 0 6px 8px;
+}
+.dk-library {
+  max-height: 38%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-bottom: 1px solid var(--dk-line);
+}
+.dk-chapters {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dk-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 6px 5px 10px;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--dk-text);
+}
+.dk-row:hover {
+  background: var(--dk-hover);
+}
+.dk-row.is-on {
+  background: var(--dk-accent-soft);
+}
+.dk-row.is-on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--dk-accent);
+}
+.dk-row-main {
+  flex: 1;
+  min-width: 0;
+}
+.dk-row-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.dk-row.is-book .dk-row-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.dk-row-meta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--dk-muted);
+}
+.dk-row-num {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dk-faint);
+}
+.dk-row.is-on .dk-row-num {
+  color: var(--dk-accent);
+}
+.dk-row-actions {
+  display: none;
+  align-items: center;
+  flex-shrink: 0;
+}
+.dk-row:hover .dk-row-actions,
+.dk-row-actions.is-open {
+  display: flex;
+}
+.dk-row-input {
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--dk-accent);
+  background: var(--dk-page);
+  color: var(--dk-text);
+  outline: none;
+  font: inherit;
+  user-select: text;
+}
+
+.dk-empty {
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dk-muted);
+}
+
+.dk-card {
+  padding: 14px;
+  border-bottom: 1px solid var(--dk-line);
+}
+.dk-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dk-faint);
+}
+
+.dk-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--dk-line);
+  background: var(--dk-page);
+  color: var(--dk-text);
+  font: inherit;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+  user-select: text;
+}
+.dk-textarea:focus {
+  border-color: var(--dk-accent);
+}
+.dk-textarea::placeholder {
+  color: var(--dk-faint);
+}
+
+.dk-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--dk-line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dk-text);
+  cursor: pointer;
+  transition: background-color 0.12s, filter 0.12s;
+}
+.dk-btn:hover:not(:disabled) {
+  background: var(--dk-hover);
+}
+.dk-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dk-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.dk-btn.is-primary {
+  border-color: transparent;
+  background: var(--dk-accent-strong);
+  color: #fffdf8;
+}
+.dk-btn.is-primary:hover:not(:disabled) {
+  background: var(--dk-accent-strong);
+  filter: brightness(1.12);
+}
+.dk-btn + .dk-btn,
+.dk-textarea + .dk-btn {
+  margin-top: 8px;
+}
+.dk-btn kbd {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.dk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.dk-stat-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.dk-stat-label {
+  display: block;
+  font-size: 11px;
+  color: var(--dk-muted);
+}
+.dk-progress {
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--dk-line);
+  overflow: hidden;
+}
+.dk-progress > div {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--dk-accent);
+  transition: width 0.3s;
+}
+.dk-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--dk-muted);
+}
+
+.dk-synopsis {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dk-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0;
+}
+.dk-chip {
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--dk-line);
+  font-size: 11px;
+  color: var(--dk-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dk-keys {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  font-size: 11.5px;
+  color: var(--dk-muted);
+}
+.dk-keys kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--dk-faint);
+}
+
+.dk-welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  text-align: center;
+  user-select: none;
+}
+.dk-welcome h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+}
+.dk-welcome p {
+  max-width: 420px;
+  line-height: 1.7;
+  color: var(--dk-muted);
+}
+.dk-welcome .dk-btn {
+  width: auto;
+  height: 38px;
+  margin-top: 10px;
+  padding: 0 18px;
+}

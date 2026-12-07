@@ -1,5 +1,5 @@
 {
-  "name": "InkBound: Fiction & Novel Studio",
+  "name": "Writree: Fiction & Novel Studio",
   "description": "Comprehensive novel and story writing studio featuring advanced style morphing, mature fiction and adult rating modes, character codex, plot outliner, and AI-assisted prose engine.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

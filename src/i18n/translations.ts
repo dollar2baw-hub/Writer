@@ -3,7 +3,7 @@ import { AppLanguage } from '../types/story';
 export const TRANSLATIONS = {
   en: {
     // App Brand & Navigation
-    appTitle: 'InkBound Studio',
+    appTitle: 'Writree Studio',
     tagline: "Author's Fiction Suite",
     slideMenu: 'Side Menu',
     settings: 'Settings',
@@ -418,7 +418,7 @@ export const TRANSLATIONS = {
     adjustmentTags: 'Chapter Adjustment Tags',
     adjustmentTagsDesc: 'Adjustment tags used ONLY for this specific chapter',
     adjustmentTagsPlaceholder: 'e.g. #climax, #steamy, #rainstorm, #flashback (press Enter to add)',
-    noStoriesWelcome: 'Welcome to InkBound Studio',
+    noStoriesWelcome: 'Welcome to Writree Studio',
     noStoriesSubtitle: 'Create your first novel or manuscript to begin crafting immersive fiction with AI-assisted author tools.',
     createFirstStory: 'Create Your First Story',
 
@@ -516,7 +516,7 @@ export const TRANSLATIONS = {
 
   vi: {
     // App Brand & Navigation
-    appTitle: 'InkBound Studio',
+    appTitle: 'Writree Studio',
     tagline: 'Xưởng Viết Tiểu Thuyết Chuyên Nghiệp',
     slideMenu: 'Menu Trượt',
     settings: 'Cài Đặt',
@@ -925,7 +925,7 @@ export const TRANSLATIONS = {
     adjustmentTags: 'Thẻ Điều Chỉnh Riêng Cho Chương',
     adjustmentTagsDesc: 'Các thẻ điều chỉnh CHỈ dùng cho riêng chương này',
     adjustmentTagsPlaceholder: 'ví dụ: #cao_trao, #lang_man, #mua_bao, #hoi_tuong (nhấn Enter để thêm)',
-    noStoriesWelcome: 'Chào Mừng Đến InkBound Studio',
+    noStoriesWelcome: 'Chào Mừng Đến Writree Studio',
     noStoriesSubtitle: 'Tạo bộ truyện hoặc tiểu thuyết đầu tiên của bạn để bắt đầu sáng tác với sự đồng hành của AI.',
     createFirstStory: 'Tạo Tác Phẩm Đầu Tiên',
 

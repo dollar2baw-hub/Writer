@@ -29,6 +29,16 @@ import { SceneGenModal } from './components/SceneGenModal';
 import { DownloadModal } from './components/DownloadModal';
 import { getTranslation } from './i18n/translations';
 import { apiFetch } from './utils/apiKey';
+import { initBackButton, useBackHandler } from './native/backButton';
+import { syncSystemBars } from './native/systemBars';
+import { applyUiScale, loadUiScale, saveUiScale } from './utils/uiScale';
+import { isDesktop } from './desktop/env';
+import { DesktopShell } from './desktop/DesktopShell';
+import { RelationshipMapModal } from './components/RelationshipMapModal';
+import { buildRelationshipsContext } from './utils/relationships';
+import type { ChapterMemory, Character, RelationshipMap } from './types/story';
+import { charactersForChapter, collectStoryMemory } from './utils/storyMemory';
+import { ChapterSetupModal } from './components/ChapterSetupModal';
 
 const STORAGE_KEY = 'inkbound_studio_books_v4';
 const ACTIVE_BOOK_KEY = 'inkbound_studio_active_book_v4';
@@ -70,7 +80,27 @@ export default function App() {
       document.body.classList.remove('bg-neutral-950', 'text-neutral-100');
       document.body.classList.add('bg-neutral-100', 'text-neutral-900');
     }
+    syncSystemBars(themeMode === 'light' ? 'light' : 'dark');
   }, [themeMode]);
+
+  React.useEffect(() => {
+    initBackButton();
+  }, []);
+
+  // Interface size: applied to the whole app and re-fitted whenever the window changes
+  // (rotation, split-screen, unfolding) so the layout always stays inside the screen.
+  const [uiScale, setUiScale] = React.useState<number>(loadUiScale);
+  React.useEffect(() => {
+    const apply = () => applyUiScale(uiScale);
+    apply();
+    window.addEventListener('resize', apply);
+    return () => window.removeEventListener('resize', apply);
+  }, [uiScale]);
+
+  const handleChangeUiScale = (next: number) => {
+    setUiScale(next);
+    saveUiScale(next);
+  };
 
   const handleChangeLanguage = (newLang: AppLanguage) => {
     setLang(newLang);
@@ -90,9 +120,11 @@ export default function App() {
 
   // Toast feedback state
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
+  const toastTimer = React.useRef<number | undefined>(undefined);
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToastMessage(null), 3000);
   };
 
   // Books repository in localStorage
@@ -170,6 +202,27 @@ export default function App() {
   const [targetSetupBook, setTargetSetupBook] = React.useState<BookProject | null>(null);
   const [isSceneGenOpen, setIsSceneGenOpen] = React.useState(false);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = React.useState(false);
+  /** Chapter setup dialog; `autoScan` is set when it was opened through "AI adds information". */
+  const [chapterSetup, setChapterSetup] = React.useState<{ autoScan: boolean } | null>(null);
+  /** Id of the story whose relationship map is open, or null. */
+  const [relationshipsBookId, setRelationshipsBookId] = React.useState<string | null>(null);
+  const relationshipsBook = relationshipsBookId ? books.find((b) => b.id === relationshipsBookId) : undefined;
+
+  // "Add to story" in the relationship map
+  const handleSaveRelationshipMap = (map: RelationshipMap) => {
+    if (!relationshipsBookId) return;
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === relationshipsBookId
+          ? { ...b, relationshipMap: map, updatedAt: new Date().toISOString().split('T')[0] }
+          : b
+      )
+    );
+    showToast(lang === 'vi' ? 'Đã thêm mối quan hệ vào truyện' : 'Relationships added to the story');
+  };
+
+  // Android back leaves fullscreen first (sheets and the drawer register themselves)
+  useBackHandler(isFullscreen, () => setIsFullscreen(false));
 
   // AI loading state
   const [isGeneratingAi, setIsGeneratingAi] = React.useState(false);
@@ -385,29 +438,75 @@ export default function App() {
     showToast(`${lang === 'vi' ? 'Độ tuổi' : 'Rating'}: ${rating}`);
   };
 
+  // Keep the records the AI made while scanning chapters, so each chapter is only scanned once
+  const handleSaveChapterMemories = (bookId: string, memories: Record<string, ChapterMemory>) => {
+    if (Object.keys(memories).length === 0) return;
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id !== bookId
+          ? b
+          : { ...b, chapters: b.chapters.map((ch) => (memories[ch.id] ? { ...ch, memory: memories[ch.id] } : ch)) }
+      )
+    );
+  };
+
+  // Chapter setup: summary, notes and the characters that belong to this chapter
+  const handleUpdateChapterSetup = (
+    chapterId: string,
+    patch: { summary?: string; notes?: string; newCharacters?: Character[] }
+  ) => {
+    if (!currentBook) return;
+    setBooks((prev) =>
+      prev.map((b) => {
+        if (b.id !== currentBook.id) return b;
+        return {
+          ...b,
+          chapters: b.chapters.map((ch) => {
+            if (ch.id !== chapterId) return ch;
+            const next = { ...ch };
+            if (patch.summary !== undefined) next.summary = patch.summary;
+            if (patch.notes !== undefined) next.notes = patch.notes;
+            if (patch.newCharacters !== undefined) {
+              next.chapterAdjust = { ...ch.chapterAdjust, newCharacters: patch.newCharacters };
+            }
+            return next;
+          }),
+        };
+      })
+    );
+  };
+
   // 9. AI Continue Story
   const handleTriggerAiContinue = async (customPrompt?: string) => {
     if (!activeChapter || !currentBook) return;
     setIsGeneratingAi(true);
 
     try {
+      // Same memory pass as Scene Gen: earlier chapters are scanned (or recalled) before writing.
+      const memory = await collectStoryMemory(currentBook, activeChapter.id);
+      handleSaveChapterMemories(currentBook.id, memory.memories);
+
       const res = await apiFetch('/api/generate-prose', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt: customPrompt || '',
-          context: activeChapter.content ? activeChapter.content.slice(-2000) : '',
+          context: activeChapter.content ? activeChapter.content.slice(-4000) : '',
+          chaptersContinuity: memory.context,
+          chapterSummary: activeChapter.summary,
+          chapterNotes: activeChapter.notes,
           genre: currentBook.genre || 'Dark Fantasy Romance',
           style: currentBook.style || 'Sensual & Steamy Romance',
           maturityRating: currentBook.maturityRating || '18+',
           action: 'continue',
-          activeCharacters: currentBook.characters || [],
+          activeCharacters: charactersForChapter(currentBook, activeChapter.id),
           pov: activeChapter.povCharacter || currentBook.pov || 'Third Person Limited',
           chapterTitle: activeChapter.title,
           storyTitle: currentBook.title,
           storySynopsis: currentBook.synopsis,
           storyNotes: currentBook.notes,
           storyCustomNotes: currentBook.customNotes,
+          relationshipsContext: buildRelationshipsContext(currentBook.relationshipMap, currentBook.characters || []),
         }),
       });
 
@@ -484,9 +583,64 @@ export default function App() {
     }
   };
 
+  const selectBook = (bookId: string) => {
+    if (bookId === currentBookId) return;
+    setCurrentBookId(bookId);
+    const selected = books.find((b) => b.id === bookId);
+    if (selected?.chapters?.[0]) {
+      setActiveChapterId(selected.chapters[0].id);
+    }
+  };
+
+  const openCreateStory = () => {
+    setIsNewStoryMode(true);
+    setTargetSetupBook(null);
+    setIsStorySetupOpen(true);
+  };
+
+  const openStorySetup = (book: BookProject) => {
+    setIsNewStoryMode(false);
+    setTargetSetupBook(book);
+    setIsStorySetupOpen(true);
+  };
+
+  // The page itself, shared by the phone layout and the desktop shell.
+  const pageView =
+    activeMode === 'write' ? (
+      // CHẾ ĐỘ VIẾT (Màn hình làm việc chính của app)
+      <EditorView
+        chapter={activeChapter}
+        onUpdateContent={handleUpdateChapterContent}
+        onUpdateTitle={handleUpdateChapterTitle}
+        onSave={() => showToast(lang === 'vi' ? 'Đã lưu bản thảo thành công!' : 'Manuscript saved successfully!')}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
+        onOpenSceneGen={() => setIsSceneGenOpen(true)}
+        onTriggerAiContinue={handleTriggerAiContinue}
+        isGeneratingAi={isGeneratingAi}
+        lang={lang}
+        themeMode={themeMode}
+      />
+    ) : (
+      // CHẾ ĐỘ ĐỌC (Chỉ đọc nội dung, không thể chỉnh sửa, tránh vô tình gây lỗi)
+      <ReadingView
+        chapter={activeChapter}
+        onSwitchToWriteMode={() => setActiveMode('write')}
+        onPreviousChapter={handleGoToPrevChapter}
+        onNextChapter={handleGoToNextChapter}
+        hasPreviousChapter={hasPrevChapter}
+        hasNextChapter={hasNextChapter}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
+        onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
+        lang={lang}
+        themeMode={themeMode}
+      />
+    );
+
   return (
     <div
-      className={`flex flex-col h-screen h-[100dvh] w-screen overflow-hidden font-sans transition-colors ${
+      className={`app-shell${isFullscreen ? 'is-fullscreen' : ''} flex flex-col overflow-hidden font-sans transition-colors ${
         isLight ? 'bg-neutral-100 text-neutral-900' : 'bg-neutral-950 text-neutral-100'
       }`}
     >
@@ -498,7 +652,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="fixed bottom-6 right-6 z-60 bg-neutral-900/95 border border-amber-500/50 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md"
+            className="fixed toast-safe z-60 bg-neutral-900/95 border border-amber-500/50 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md"
           >
             <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{toastMessage}</span>
@@ -513,6 +667,48 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      {isDesktop ? (
+        // Desktop app: three columns (library + chapters / page / assistant)
+        <DesktopShell
+          lang={lang}
+          themeMode={themeMode}
+          books={books}
+          currentBook={currentBook}
+          activeChapter={activeChapter}
+          activeMode={activeMode}
+          isFullscreen={isFullscreen}
+          isGeneratingAi={isGeneratingAi}
+          isModalOpen={
+            isSettingsOpen ||
+            isChaptersModalOpen ||
+            isStorySetupOpen ||
+            isSceneGenOpen ||
+            isDownloadModalOpen ||
+            !!relationshipsBook ||
+            !!chapterSetup
+          }
+          onOpenChapterSetup={(autoScan) => setChapterSetup({ autoScan })}
+          onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
+          onChangeMode={setActiveMode}
+          onToggleTheme={() => handleChangeThemeMode(isLight ? 'dark' : 'light')}
+          onToggleFullscreen={() => setIsFullscreen((on) => !on)}
+          onSelectBook={selectBook}
+          onCreateStory={openCreateStory}
+          onEditStory={openStorySetup}
+          onSelectChapter={setActiveChapterId}
+          onCreateChapter={handleCreateNextChapter}
+          onRenameChapter={handleRenameChapter}
+          onDeleteChapter={handleDeleteChapter}
+          onChangeRating={handleChangeMaturityRating}
+          onAiContinue={handleTriggerAiContinue}
+          onOpenSceneGen={() => setIsSceneGenOpen(true)}
+          onOpenDownload={() => setIsDownloadModalOpen(true)}
+          onOpenSettings={() => setIsSettingsOpen(true)}
+        >
+          {pageView}
+        </DesktopShell>
+      ) : (
+        <>
       {/* TOPBAR (Thanh trên cùng, có thể ẩn hiện dạng trượt) */}
       {!isFullscreen && (
         <Topbar
@@ -539,24 +735,14 @@ export default function App() {
         onClose={() => setIsSidebarOpen(false)}
         books={books}
         currentBookId={currentBookId}
-        onSelectBook={(bookId) => {
-          setCurrentBookId(bookId);
-          const selected = books.find((b) => b.id === bookId);
-          if (selected?.chapters?.[0]) {
-            setActiveChapterId(selected.chapters[0].id);
-          }
-        }}
-        onOpenCreateStory={() => {
-          setIsNewStoryMode(true);
-          setTargetSetupBook(null);
-          setIsStorySetupOpen(true);
-        }}
-        onOpenStorySetup={(book) => {
-          setIsNewStoryMode(false);
-          setTargetSetupBook(book);
-          setIsStorySetupOpen(true);
-        }}
+        onSelectBook={selectBook}
+        onOpenCreateStory={openCreateStory}
+        onOpenStorySetup={openStorySetup}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenSceneGen={() => setIsSceneGenOpen(true)}
+        onOpenRelationships={() => currentBook && setRelationshipsBookId(currentBook.id)}
+        onOpenDownload={() => setIsDownloadModalOpen(true)}
+        onOpenChapterSetup={(autoScan) => setChapterSetup({ autoScan })}
         lang={lang}
         themeMode={themeMode}
       />
@@ -570,9 +756,9 @@ export default function App() {
               <BookOpen className="w-8 h-8" />
             </div>
             <h2 className="text-2xl font-serif font-bold mb-2">
-              {lang === 'vi' ? 'Chào mừng đến với Studio Viết Truyện' : 'Welcome to InkBound Studio'}
+              {lang === 'vi' ? 'Chào mừng đến với Writree' : 'Welcome to Writree'}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mb-6 leading-relaxed">
+            <p className="text-xs @min-[640px]:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mb-6 leading-relaxed">
               {lang === 'vi'
                 ? 'Ứng dụng tối ưu cho thiết bị di động với Chế độ viết, Chế độ đọc và Tạo cảnh AI.'
                 : 'Minimalist mobile-first writing studio with Write Mode, Reading Mode, and Scene Gen.'}
@@ -590,38 +776,12 @@ export default function App() {
               <span>{lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story'}</span>
             </button>
           </div>
-        ) : activeMode === 'write' ? (
-          // CHẾ ĐỘ VIẾT (Màn hình làm việc chính của app)
-          <EditorView
-            chapter={activeChapter}
-            onUpdateContent={handleUpdateChapterContent}
-            onUpdateTitle={handleUpdateChapterTitle}
-            onSave={() => showToast(lang === 'vi' ? 'Đã lưu bản thảo thành công!' : 'Manuscript saved successfully!')}
-            isFullscreen={isFullscreen}
-            onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
-            onOpenSceneGen={() => setIsSceneGenOpen(true)}
-            onTriggerAiContinue={handleTriggerAiContinue}
-            isGeneratingAi={isGeneratingAi}
-            lang={lang}
-            themeMode={themeMode}
-          />
         ) : (
-          // CHẾ ĐỘ ĐỌC (Chỉ đọc nội dung, không thể chỉnh sửa, tránh vô tình gây lỗi)
-          <ReadingView
-            chapter={activeChapter}
-            onSwitchToWriteMode={() => setActiveMode('write')}
-            onPreviousChapter={handleGoToPrevChapter}
-            onNextChapter={handleGoToNextChapter}
-            hasPreviousChapter={hasPrevChapter}
-            hasNextChapter={hasNextChapter}
-            isFullscreen={isFullscreen}
-            onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
-            onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
-            lang={lang}
-            themeMode={themeMode}
-          />
+          pageView
         )}
       </main>
+        </>
+      )}
 
       {/* MODALS */}
 
@@ -633,6 +793,8 @@ export default function App() {
         onChangeLanguage={handleChangeLanguage}
         themeMode={themeMode}
         onChangeThemeMode={handleChangeThemeMode}
+        uiScale={uiScale}
+        onChangeUiScale={handleChangeUiScale}
       />
 
       {/* 2. CHƯƠNG: Hiển thị toàn bộ số chương, số chữ/kí tự bên dưới mỗi chương, tạo chương mới */}
@@ -662,9 +824,37 @@ export default function App() {
         onSave={handleSaveStory}
         onDelete={handleDeleteStory}
         onClose={() => setIsStorySetupOpen(false)}
+        savedBook={targetSetupBook ? books.find((b) => b.id === targetSetupBook.id) : undefined}
+        onOpenRelationships={() => targetSetupBook && setRelationshipsBookId(targetSetupBook.id)}
         lang={lang}
         themeMode={themeMode}
       />
+
+      {/* 3a. THIẾT LẬP CHƯƠNG + AI THÊM THÔNG TIN: nhân vật mới của chương, tóm tắt, ghi chú */}
+      {currentBook && chapterSetup && currentBook.chapters.some((ch) => ch.id === activeChapter.id) && (
+        <ChapterSetupModal
+          isOpen
+          onClose={() => setChapterSetup(null)}
+          book={currentBook}
+          chapter={activeChapter}
+          autoScan={chapterSetup.autoScan}
+          onUpdate={handleUpdateChapterSetup}
+          lang={lang}
+          themeMode={themeMode}
+        />
+      )}
+
+      {/* 3b. MỐI QUAN HỆ: sơ đồ nối các nhân vật, dùng làm dữ kiện cho AI */}
+      {relationshipsBook && (
+        <RelationshipMapModal
+          isOpen
+          onClose={() => setRelationshipsBookId(null)}
+          book={relationshipsBook}
+          onSave={handleSaveRelationshipMap}
+          lang={lang}
+          themeMode={themeMode}
+        />
+      )}
 
       {/* 4. SCENE GEN: Bỏ chọn act, thêm ô 'thông tin khác' có thể tạo nhiều */}
       {currentBook && (
@@ -678,6 +868,7 @@ export default function App() {
             showToast(lang === 'vi' ? 'Đã chèn cảnh vào chương!' : 'Prose inserted!');
           }}
           onStartNewChapterWithProse={handleStartNewChapterWithProse}
+          onSaveChapterMemories={(memories) => handleSaveChapterMemories(currentBook.id, memories)}
           lang={lang}
           themeMode={themeMode}
         />
@@ -688,6 +879,7 @@ export default function App() {
         <DownloadModal
           isOpen={isDownloadModalOpen}
           onClose={() => setIsDownloadModalOpen(false)}
+          onExported={showToast}
           currentBook={currentBook}
           lang={lang}
           themeMode={themeMode}
