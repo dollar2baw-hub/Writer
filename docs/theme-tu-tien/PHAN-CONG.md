@@ -159,4 +159,4 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 04 | [handoffs/04-codex-nut-bam.md](handoffs/04-codex-nut-bam.md) | Codex | Lần 2 đạt, đã gắn vào app (lần 1 dựng bằng code bị loại) |
 | 05 | [handoffs/05-codex-thanh-cong-cu-o.md](handoffs/05-codex-thanh-cong-cu-o.md) | Codex | Xong, đã gắn vào app; một số ảnh cần tạo lại → 06 — xem [reviews/05-review.md](reviews/05-review.md) |
 | 06 | [handoffs/06-codex-tao-lai.md](handoffs/06-codex-tao-lai.md) | Codex | Xong 8/8 đạt; Claude hậu kỳ và gắn vào app. Ảnh thô lưu ở `design/raw/06/` (không đóng gói vào app) |
-| 07 | [handoffs/07-codex-thanh-tren-trang-tri.md](handoffs/07-codex-thanh-tren-trang-tri.md) | Codex | Đã giao: thanh trên góc vuông + nút chìm (6 ảnh), bộ trang trí đầu tiên (6 ảnh). Thanh trên tạm dùng bản CSS góc vuông trong lúc chờ |
+| 07 | [handoffs/07-codex-thanh-tren-trang-tri.md](handoffs/07-codex-thanh-tren-trang-tri.md) | Codex | Xong 12/12 đạt; Claude hậu kỳ (toolbar/tb-band*, well*, deco/) và gắn vào app. Ảnh thô ở `design/raw/07/` |
