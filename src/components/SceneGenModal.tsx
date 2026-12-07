@@ -2,7 +2,6 @@ import React from 'react';
 import {
   X,
   Sparkles,
-  Clapperboard,
   Plus,
   Copy,
   Check,
@@ -479,22 +478,12 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
 
         {/* Header */}
         <div
-          className={`flex items-center justify-between px-5 py-4 border-b shrink-0 ${
+          className={`relative flex items-center justify-end px-5 py-4 border-b shrink-0 ${
             isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
           }`}
         >
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white shrink-0 shadow-sm">
-              <Clapperboard className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold">{t.sceneGen}</h2>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                {lang === 'vi' ? 'Tạo cảnh truyện từ ý tưởng của bạn' : 'Draft novel scene from your idea'}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-1">
+          <h2 className="absolute inset-x-0 text-center text-base font-bold pointer-events-none">Scene Gen</h2>
+          <div className="relative flex items-center gap-1">
             <button
               type="button"
               onClick={handleClearDraft}
@@ -582,10 +571,11 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
               <button
                 type="button"
                 onClick={handleAddCustomInfo}
-                className="flex items-center gap-1 text-[11px] font-bold text-amber-500 hover:text-amber-400 cursor-pointer min-h-[32px] px-2 py-1 rounded-lg hover:bg-amber-500/10 transition-colors"
+                title={lang === 'vi' ? 'Thêm thông tin khác' : 'Add other info'}
+                aria-label={lang === 'vi' ? 'Thêm thông tin khác' : 'Add other info'}
+                className="tt-add-box flex items-center justify-center w-8 h-8 rounded-lg border border-amber-500/60 text-amber-500 hover:text-amber-400 hover:bg-amber-500/10 cursor-pointer transition-colors"
               >
-                <Plus className="w-3.5 h-3.5" />
-                <span>{lang === 'vi' ? 'Thêm thông tin khác (+)' : 'Add (+)'}</span>
+                <Plus className="w-4 h-4" />
               </button>
             </div>
 
@@ -701,7 +691,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
           {/* Số lượng phương án (1 - 5) */}
           <div className="flex items-center justify-between gap-3 pt-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              {lang === 'vi' ? 'Số phương án sinh' : 'Variations'}
+              {lang === 'vi' ? 'Số cảnh' : 'Scenes'}
             </span>
             <div className="grid grid-cols-5 gap-1.5 shrink-0">
               {[1, 2, 3, 4, 5].map((num) => (
@@ -741,14 +731,9 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                           : `Scanning earlier chapters (${scanProgress.done}/${scanProgress.total})...`)
                       : (lang === 'vi' ? 'Đang nhớ lại các chương trước...' : 'Recalling earlier chapters...')
                     : (lang === 'vi' ? 'Đang viết cảnh truyện...' : 'Generating Scene...')
-                  : (lang === 'vi' ? `Tạo ${variationsCount} phương án cảnh` : `Generate ${variationsCount} Scene Variations`)}
+                  : (lang === 'vi' ? 'Tạo cảnh' : 'Generate')}
               </span>
             </button>
-            <p className="mt-1.5 text-[10px] leading-normal text-neutral-500 dark:text-neutral-400">
-              {lang === 'vi'
-                ? 'Trước khi viết, AI quét các chương trước và ghi nhớ diễn biến, trạng thái nhân vật, tình tiết còn bỏ ngỏ. Chương đã quét được nhớ lại ngay, chỉ quét lại khi nội dung chương thay đổi.'
-                : 'Before writing, the AI scans the earlier chapters and remembers events, character states and open threads. Scanned chapters are reused until their text changes.'}
-            </p>
             {memoryNote && <p className="mt-1 text-[10px] font-semibold text-rose-500">{memoryNote}</p>}
           </div>
 
@@ -817,9 +802,6 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
 
                 {/* Resize Hint & Expand toggle */}
                 <div className="flex items-center justify-between px-1 text-[10px] text-neutral-400">
-                  <span className="hidden @min-[640px]:inline italic">
-                    {lang === 'vi' ? 'Kéo góc phải bên dưới để kéo dãn ô đọc' : 'Drag corner to resize height'}
-                  </span>
                   <button
                     type="button"
                     onClick={() => setIsExpandedOutput(!isExpandedOutput)}
@@ -887,11 +869,6 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
 
                 {isStep2Open && (
                   <div className="space-y-2.5 animate-in fade-in">
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-                      {lang === 'vi'
-                        ? `Model được chọn sẽ đọc lại "${getSceneTabLabel(activeVariationIndex)}" đang hiển thị ở trên, ghi nhớ nội dung rồi làm theo yêu cầu của bạn. Kết quả hiện thành một thẻ mới, bản gốc vẫn giữ nguyên.`
-                        : `The chosen model re-reads "${getSceneTabLabel(activeVariationIndex)}" shown above, then follows your request. The result opens as a new tab; the original stays.`}
-                    </p>
 
                     <ModelPicker
                       value={step2Model}
@@ -902,45 +879,11 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                       disabled={isRefining}
                     />
 
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      {(lang === 'vi'
-                        ? [
-                            ['Nâng cấp', 'Nâng cấp văn phong: câu chữ mượt hơn, miêu tả và cảm xúc sâu hơn, giữ nguyên diễn biến.'],
-                            ['Kéo dài', 'Kéo dài cảnh: giữ nguyên phần đã có, viết tiếp và đào sâu thêm tình tiết, lời thoại.'],
-                            ['Sửa lỗi', 'Rà soát và sửa lỗi: lặp từ, câu lủng củng, chi tiết mâu thuẫn với thiết lập truyện.'],
-                          ]
-                        : [
-                            ['Upgrade', 'Upgrade the prose: smoother sentences, deeper description and emotion, same events.'],
-                            ['Extend', 'Extend the scene: keep what is there, continue it and deepen the beats and dialogue.'],
-                            ['Fix', 'Review and fix: repetition, clumsy sentences, details that contradict the story setup.'],
-                          ]
-                      ).map(([label, text]) => (
-                        <button
-                          key={label}
-                          type="button"
-                          onClick={() => setStep2Prompt(text)}
-                          disabled={isRefining}
-                          className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer min-h-[32px] disabled:opacity-50 ${
-                            isLight
-                              ? 'bg-neutral-100 border-neutral-300 text-neutral-700 hover:bg-neutral-200'
-                              : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-
                     <textarea
                       value={step2Prompt}
                       onChange={(e) => setStep2Prompt(e.target.value)}
                       disabled={isRefining}
                       rows={3}
-                      placeholder={
-                        lang === 'vi'
-                          ? 'Nhập điều bạn muốn model này làm với cảnh trên (vd: kéo dài lên khoảng 2000 từ, thêm đối thoại căng thẳng hơn)...'
-                          : 'Tell this model what to do with the scene above (e.g. extend to about 2000 words, sharper dialogue)...'
-                      }
                       className={`w-full p-3 rounded-xl border text-xs outline-none resize-y leading-relaxed select-text transition-colors ${
                         isLight
                           ? 'bg-white border-neutral-300 text-neutral-900 focus:border-amber-500'
@@ -964,9 +907,7 @@ Task: Write finished narrative fiction prose for this scene in "${currentBook.st
                       <span>
                         {isRefining
                           ? (lang === 'vi' ? 'Đang xem lại & viết...' : 'Reviewing & writing...')
-                          : (lang === 'vi'
-                              ? `Chạy bước 2 với ${getModelInfo(step2Model).short}`
-                              : `Run step 2 with ${getModelInfo(step2Model).short}`)}
+                          : (lang === 'vi' ? 'Bắt đầu' : 'Start')}
                       </span>
                     </button>
                   </div>

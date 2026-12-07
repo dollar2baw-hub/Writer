@@ -229,14 +229,6 @@ export const ChapterSetupModal: React.FC<ChapterSetupModalProps> = ({
                 </span>
               </button>
             </div>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-              {hasText
-                ? tr(
-                    'AI đọc chương này và chọn ra các nhân vật mới được xây dựng trong chương nhưng chưa có trong thiết lập, kèm đặc điểm và vai trò. Bạn quyết định thêm ai.',
-                    'The AI reads this chapter and picks out new characters it builds that are not in the setup yet, with their traits and role. You decide who gets added.'
-                  )
-                : tr('Chương này chưa có nội dung để quét.', 'This chapter has no text to scan yet.')}
-            </p>
 
             {scanState === 'error' && (
               <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 flex items-start gap-2">
@@ -344,12 +336,6 @@ export const ChapterSetupModal: React.FC<ChapterSetupModalProps> = ({
                 {tr('Thêm nhân vật', 'Add character')}
               </button>
             </div>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-              {tr(
-                'Nhân vật ở đây được AI biết tới từ chương này trở đi và chọn được trong Tạo cảnh. Mọi chỉnh sửa được lưu ngay.',
-                'Characters here are known to the AI from this chapter onward and can be picked in Scene Gen. Edits are saved as you type.'
-              )}
-            </p>
 
             {characters.map((c) => {
               const open = expandedId === c.id;
@@ -446,7 +432,7 @@ export const ChapterSetupModal: React.FC<ChapterSetupModalProps> = ({
           <div className={cardClass}>
             <span className={labelClass}>{tr('Tóm tắt & ghi chú chương', 'Chapter summary & notes')}</span>
             <label className="block">
-              <span className={fieldLabel}>{tr('Tóm tắt chương (AI dùng để nhớ diễn biến)', 'Summary (helps the AI remember what happens)')}</span>
+              <span className={fieldLabel}>{tr('Tóm tắt chương', 'Summary')}</span>
               <textarea
                 className={`${inputClass} resize-y`}
                 rows={3}

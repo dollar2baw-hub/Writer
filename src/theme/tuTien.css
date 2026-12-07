@@ -1831,3 +1831,27 @@ html.writree.writree:not(.desktop) aside.fixed.top-0.left-0.bottom-0 {
   }
   html.writree .tt-ai-foot::after { display: none; }
 }
+
+/* Dialog headers: the decorative icon tile beside the title read as a dead button; drop it. */
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b div.w-8.h-8.rounded-xl.shrink-0 { display: none !important; }
+/* "+" box (Scene Gen > other info): a square sunken well with a gold plus. */
+html.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  background: none !important;
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  color: #f0c870 !important;
+  box-shadow: none !important;
+}
+html.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box {
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important;
+  border-image-outset: 0 !important;
+}
+html.writree .fixed.inset-0 button.tt-add-box:hover { filter: brightness(1.3); }
+html.writree .fixed.inset-0 button.tt-add-box svg { color: #f0c870 !important; width: 16px; height: 16px; }
+/* Left-aligned dialog titles (Chapter setup, Chapters, Download) clear the frame's corner glyph. */
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b > div.items-center:first-child:not(:only-child) { padding-left: 44px; }

@@ -55,12 +55,12 @@ export const ClaudeKeySection: React.FC<ClaudeKeySectionProps> = ({ lang, isLigh
 
   return (
     <div className="pt-3 mt-1 border-t border-neutral-200 dark:border-neutral-800 space-y-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="relative flex items-center justify-center gap-2 min-h-[24px]">
         <span className="text-xs font-bold text-neutral-700 dark:text-neutral-200">
           {vi ? 'Khóa API Claude (tùy chọn)' : 'Claude API key (optional)'}
         </span>
         <span
-          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+          className={`absolute right-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
             savedKey
               ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
               : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-500 border-neutral-300 dark:border-neutral-700'
@@ -69,12 +69,6 @@ export const ClaudeKeySection: React.FC<ClaudeKeySectionProps> = ({ lang, isLigh
           {savedKey ? (vi ? 'Đã lưu' : 'Saved') : vi ? 'Chưa cài đặt' : 'Not configured'}
         </span>
       </div>
-
-      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-        {vi
-          ? 'Dùng cho Tạo cảnh (viết cảnh và Bước 2) khi bạn chọn Claude Sonnet hoặc Haiku. Khóa chỉ lưu trên máy này và chỉ gửi tới Anthropic; chi phí tính vào tài khoản Claude của bạn.'
-          : 'Used by Scene Gen (drafting and Step 2) when you pick Claude Sonnet or Haiku. The key stays on this device and is only sent to Anthropic; usage is billed to your Claude account.'}
-      </p>
 
       <div className="relative flex items-center">
         <input
