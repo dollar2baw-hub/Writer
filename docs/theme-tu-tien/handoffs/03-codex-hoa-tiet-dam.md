@@ -6,6 +6,8 @@
 
 > **Cách làm hình:** vẽ bằng **công cụ tạo ảnh AI**, không dựng bằng code. Code chỉ để tách nền, cắt 9-slice, tạo trạng thái, nén, làm preview. Chi tiết: [PHAN-CONG.md mục 4, "Cách tạo hình"](../PHAN-CONG.md).
 
+> **Cập nhật 2026-12-07 — phân công mới:** Codex **chỉ tạo ảnh** (công cụ tạo ảnh AI, nền trong suốt, căn bố cục khi tạo, chưa đạt thì tạo lại). Mọi yêu cầu trong file này về số cắt 9-slice, trạng thái, bản sáng/tối chỉ khác độ sáng, `_preview`, `_stretch-test`, `_mock`, `MANIFEST` là **việc của Claude, Codex bỏ qua**. Xem [PHAN-CONG.md mục 4](../PHAN-CONG.md).
+
 ## 1. Vì sao có đợt này
 
 Bộ 02 đã gắn vào app thật. Người dùng chạy thử và nhận xét: **"vẫn hơi đơn điệu, nút bấm, ô nhập, cả layout đều đơn giản quá mức, cần nhiều hơn thế"**.

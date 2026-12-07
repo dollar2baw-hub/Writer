@@ -1,5 +1,7 @@
 # Review đợt 05 — Thanh công cụ và ô (Claude, 2026-12-07)
 
+> **Codex: các ảnh cần tạo lại đã gom vào [handoffs/06-codex-tao-lai.md](../handoffs/06-codex-tao-lai.md)** (chỉ tạo ảnh). File này là ghi chú review của Claude; các toạ độ/số cắt bên dưới là để Claude hậu kỳ, Codex không cần đo theo.
+
 Đã gắn vào app (commit trên nhánh `claude/project-thread-8kpwof`). Số cắt, kích thước, tên file đều đúng; không SVG; không file < 5 KB.
 
 ## Đạt, đã dùng

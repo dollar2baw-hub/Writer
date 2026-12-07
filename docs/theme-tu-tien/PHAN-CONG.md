@@ -7,12 +7,13 @@
 
 | Ai | Vai trò | Phạm vi |
 |---|---|---|
-| **Claude** | Giám sát + toàn bộ code | Lên kế hoạch, viết brief bàn giao, review & nghiệm thu asset, tích hợp asset vào code, design token (màu, font, bo góc, đổ bóng), sửa component, kiểm tra hiệu năng, mobile, sáng/tối |
-| **Codex** | Toàn bộ phần hình ảnh | Hình nền, texture giấy/lụa, minh hoạ, logo/ấn triện, hoạ tiết trang trí (mây, sóng, viền cuộn trục), bộ icon, app icon/favicon |
+| **Claude** | Giám sát + toàn bộ code + **toàn bộ hậu kỳ ảnh** | Lên kế hoạch, viết brief bàn giao, review & nghiệm thu asset; **đo đạc, cắt 9-slice, làm trạng thái (hover/pressed/…), đổi cỡ, nén, kiểm tra kéo giãn, làm mockup/preview**; tích hợp asset vào code, design token (màu, font, bo góc, đổ bóng), sửa component, kiểm tra hiệu năng, mobile, sáng/tối |
+| **Codex** | **Chỉ tạo ảnh** bằng công cụ tạo ảnh AI | Tạo đúng các ảnh trong brief: nền trong suốt, căn vị trí/bố cục ngay khi tạo, tự tạo lại nếu chưa đạt. Hình nền, texture, minh hoạ, khung, nút, hoạ tiết, icon, app icon |
 | **Người dùng (OmaGah)** | Duyệt cuối | Chọn phương án khi có nhiều bản, duyệt PR, quyết định hướng thẩm mỹ |
 
 **Ranh giới rõ ràng:**
-- Codex **không** sửa file trong `src/`, `index.html`, `vite.config.ts`, `package.json`. Chỉ thêm/sửa file trong `public/assets/theme/` và file `MANIFEST.md` của thư mục đó.
+- Codex **không** sửa file trong `src/`, `index.html`, `vite.config.ts`, `package.json`. Chỉ lưu ảnh vào `public/assets/theme/<thư mục trong brief>/`.
+- Codex **không** đo đạc, cắt 9-slice, làm trạng thái, làm mockup/preview/stretch-test hay viết MANIFEST chi tiết. Những việc đó làm Codex rất chậm và là việc của Claude (người dùng chốt 2026-12-07).
 - Claude **không** tự vẽ asset raster. Nếu cần asset tạm để code trước, Claude dùng CSS gradient/placeholder và ghi rõ `TODO(codex)` trong code.
 - Chữ (tên app, nhãn nút, tiêu đề) **luôn do code render**, không vẽ chữ vào hình (để đổi ngôn ngữ Việt/Anh và giữ chữ sắc nét).
 
@@ -30,8 +31,8 @@
 ## 3. Quy trình bàn giao
 
 1. **Claude viết brief** tại `docs/theme-tu-tien/handoffs/NN-codex-<chu-de>.md` (NN = số thứ tự 01, 02, ...) và đặt bản sao vào thư mục dự án trên máy người dùng (`D:\App\Write\docs\theme-tu-tien\`).
-2. **Codex làm asset** ngay trong `D:\App\Write`, lưu đúng thư mục và tên file, viết `public/assets/theme/MANIFEST.md`. Codex **không** commit, đổi nhánh hay sửa file nào khác. Xong thì báo người dùng.
-3. **Claude review** trực tiếp trên máy theo mục "Tiêu chí nghiệm thu" trong brief: kích thước, dung lượng, nền trong suốt, màu, độ tương phản chữ khi đặt lên giao diện thật. Kết quả ghi vào `docs/theme-tu-tien/reviews/NN-review.md`, mỗi file một dòng: ✅ đạt / 🔁 cần sửa (lý do cụ thể).
+2. **Codex tạo ảnh** ngay trong `D:\App\Write`, lưu đúng thư mục và tên file trong brief. Chỉ kèm một file `PROMPTS.md` ngắn (tên ảnh → prompt đã dùng). Codex **không** commit, đổi nhánh hay sửa file nào khác. Xong thì báo người dùng.
+3. **Claude hậu kỳ + review**: tách viền thừa, đo và cắt 9-slice, làm các trạng thái, đổi cỡ, nén, gắn thử vào app; ảnh nào nhìn chưa đạt thì ghi lại để Codex tạo lại. Kết quả ghi vào `docs/theme-tu-tien/reviews/NN-review.md`, mỗi file một dòng: ✅ đạt / 🔁 cần sửa (lý do cụ thể).
 4. **Người dùng duyệt** (có thể chọn giữa các phương án).
 5. **Claude tích hợp**: đưa asset đạt yêu cầu lên GitHub và gắn vào code trong một PR vào nhánh `desktop`, kèm ảnh chụp màn hình trước/sau ở cả sáng/tối, máy tính và điện thoại.
 6. Nếu tích hợp xong thấy cần chỉnh hình (ví dụ quá đậm sau lớp chữ), Claude ghi vào brief kế tiếp hoặc tạo `NN-codex-sua-<chu-de>.md`.
@@ -70,11 +71,18 @@ Vite phục vụ `public/` ở gốc, nên code gọi bằng đường dẫn `/a
 | Favicon / app icon / màn chờ | PNG + `favicon.svg` | Kích thước ghi trong brief tương ứng |
 
 ### Cách tạo hình (bắt buộc)
-- **Mọi hình có tính hội hoạ** (nền, texture, minh hoạ, khung, nút, hoạ tiết, ornament) phải tạo bằng **công cụ tạo ảnh AI** (image generation, ví dụ imagegen / gpt-image). **Không** dựng hình bằng code (Python/Pillow, SVG viết tay, canvas, gradient) vì ra nét phẳng, máy móc, không có chất thuỷ mặc.
-- Code/script **chỉ dùng để hậu kỳ**: tách nền thành trong suốt, cắt, đổi cỡ, nén, ghép 9-slice, kiểm tra vết nối, làm ảnh preview, vector hoá (trace) icon/logo.
-- Cách làm 9-slice từ ảnh AI: tạo **cả vật thể** (ví dụ cả nút lệnh bài, cả khung hộp thoại) ở cỡ lớn trên nền một màu → tách nền → giữ nguyên 4 góc → lấy một đoạn cạnh sạch ở giữa, làm cho lặp liền mạch (offset + vá) → ghép lại đúng số cắt. Nếu cạnh có hoạ tiết khó lặp, tạo riêng một dải cạnh bằng công cụ tạo ảnh với yêu cầu "seamless horizontal tile".
-- Các trạng thái (hover, pressed, disabled...) làm từ **cùng một ảnh gốc** bằng chỉnh màu/sáng trong hậu kỳ, để cùng kích thước và khớp từng pixel.
-- Ghi câu lệnh (prompt) đã dùng cho mỗi nhóm vào `MANIFEST.md`, mục "Prompt".
+
+**Việc của Codex (chỉ thế này):**
+1. Tạo ảnh bằng **công cụ tạo ảnh AI** (imagegen / gpt-image). Không dựng hình bằng code (Pillow, SVG viết tay, canvas, gradient).
+2. **Nền trong suốt** (hoặc nền một màu phẳng rồi tách nền), không viền trắng/xanh quanh vật.
+3. **Căn ngay lúc tạo**: nhìn chính diện, không nghiêng, không phối cảnh, đối xứng nếu brief ghi đối xứng, vật nằm giữa, lề đều, đúng **tỉ lệ khung** trong brief. Hoạ tiết đặc trưng dồn ở góc/hai đầu, phần giữa trơn để đặt chữ (theo mô tả từng ảnh).
+4. Tự nhìn lại: ảnh nào lệch, méo, phẳng như vẽ máy, sai màu hay có chữ → **tạo lại** đến khi đạt.
+5. Xuất PNG, cỡ lớn (cạnh dài ≥ 1024 px là đủ; không cần đúng từng pixel), lưu đúng tên/thư mục. Chỉ **một ảnh trạng thái thường** cho mỗi vật, trừ khi brief ghi rõ cần vẽ riêng một trạng thái (ví dụ "đang chọn" là vật khác màu).
+6. Ghi `PROMPTS.md` ngắn: tên ảnh → prompt.
+
+**Việc của Claude:** đo, cắt 9-slice, làm hover/pressed/disabled/focus, đổi cỡ về @2x, nén, làm bản sáng/tối nếu chỉ khác độ sáng, kiểm tra kéo giãn, mockup, gắn vào app.
+
+> Các brief cũ (02–05) còn ghi Codex phải cắt 9-slice, làm trạng thái, `_preview`, `_stretch-test`, `_mock`, `MANIFEST`… **Bỏ qua hết những phần đó**; chỉ làm theo mục này.
 
 ### Ngân sách dung lượng (để app nhẹ trên điện thoại)
 - Hình nền desktop ≤ **400 KB**, mobile ≤ **250 KB**.
@@ -149,4 +157,5 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | 02 | [handoffs/02-codex-khung-nut.md](handoffs/02-codex-khung-nut.md) | Codex | Xong, đã gắn vào app (trừ `frame-sheet` lệch nét) |
 | 03 | [handoffs/03-codex-hoa-tiet-dam.md](handoffs/03-codex-hoa-tiet-dam.md) | Codex | Chờ bắt đầu — người dùng thấy bộ 02 còn đơn điệu (phần nút chuyển sang 04) |
 | 04 | [handoffs/04-codex-nut-bam.md](handoffs/04-codex-nut-bam.md) | Codex | Lần 2 đạt, đã gắn vào app (lần 1 dựng bằng code bị loại) |
-| 05 | [handoffs/05-codex-thanh-cong-cu-o.md](handoffs/05-codex-thanh-cong-cu-o.md) | Codex | Chờ bắt đầu — thanh công cụ trang viết (văn phòng tứ bảo), ô nhập, thẻ, thống kê, tiến độ |
+| 05 | [handoffs/05-codex-thanh-cong-cu-o.md](handoffs/05-codex-thanh-cong-cu-o.md) | Codex | Xong, đã gắn vào app; một số ảnh cần tạo lại → 06 — xem [reviews/05-review.md](reviews/05-review.md) |
+| 06 | [handoffs/06-codex-tao-lai.md](handoffs/06-codex-tao-lai.md) | Codex | Chờ bắt đầu — tạo lại 8 ảnh (nền thanh trên, thẻ trúc, ấn Lưu, dòng tiến độ, ô nhập tối); chỉ tạo ảnh |

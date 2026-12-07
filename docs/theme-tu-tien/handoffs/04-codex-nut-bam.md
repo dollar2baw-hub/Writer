@@ -7,6 +7,8 @@
 
 > **LÀM LẠI (2026-12-07).** Bộ nộp lần 1 bị loại: dựng bằng code (mỗi file 1–8 KB, nét phẳng, viền bo góc trơn), không đúng yêu cầu. Người dùng chốt: **"không cần SVG, ảnh cứng cũng được, nhưng phải cân chỉnh để cắt ra được."** Giữ nguyên **tên file, kích thước, số cắt** như lần 1 để code đã gắn sẵn nhận ảnh mới ngay. Làm theo mục 2A dưới đây.
 
+> **Cập nhật 2026-12-07 — phân công mới:** Codex **chỉ tạo ảnh** (công cụ tạo ảnh AI, nền trong suốt, căn bố cục khi tạo, chưa đạt thì tạo lại). Mọi yêu cầu trong file này về số cắt 9-slice, trạng thái, bản sáng/tối chỉ khác độ sáng, `_preview`, `_stretch-test`, `_mock`, `MANIFEST` là **việc của Claude, Codex bỏ qua**. Xem [PHAN-CONG.md mục 4](../PHAN-CONG.md).
+
 ## 2A. Quy trình làm hình (bắt buộc)
 
 **Không dùng SVG** ở đợt này, kể cả icon và vòng xoay chờ. Mọi file là **PNG RGBA**.

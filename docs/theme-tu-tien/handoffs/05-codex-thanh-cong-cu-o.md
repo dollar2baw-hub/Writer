@@ -5,6 +5,8 @@
 - **Đọc trước:** [`04-codex-nut-bam.md`](04-codex-nut-bam.md) **mục 2A (quy trình làm hình) áp dụng y nguyên**: công cụ tạo ảnh AI, PNG, không SVG, không dựng bằng code, căn chỉnh 9-slice, trạng thái tạo từ cùng ảnh gốc, file < 5 KB bị trả lại, kèm `_source/` và prompt.
 - **Thay cho một phần brief 03:** `input-ornate`, `select-arrow-ornate`, `frame-card-ornate` của 03 chuyển sang đây (nhóm B). Bỏ qua chúng ở 03.
 
+> **Cập nhật 2026-12-07 — phân công mới:** Codex **chỉ tạo ảnh** (công cụ tạo ảnh AI, nền trong suốt, căn bố cục khi tạo, chưa đạt thì tạo lại). Mọi yêu cầu trong file này về số cắt 9-slice, trạng thái, bản sáng/tối chỉ khác độ sáng, `_preview`, `_stretch-test`, `_mock`, `MANIFEST` là **việc của Claude, Codex bỏ qua**. Xem [PHAN-CONG.md mục 4](../PHAN-CONG.md).
+
 ## 1. Người dùng góp ý gì
 
 Sau khi chạy bộ nút 04 trong app:
