@@ -1582,8 +1582,14 @@ html.writree .fixed.inset-0 button.border.border-amber-500 {
 }
 html.writree .fixed.inset-0 button.border.border-amber-500 span,
 html.writree .fixed.inset-0 button.border.border-amber-500 svg { color: #fff9e6 !important; }
-html.writree.writree div.tt-tb.tt-tb { margin: 26px 32px 6px !important; }
-@media (max-width: 1360px) { html.writree.writree div.tt-tb.tt-tb { margin: 26px 32px 6px !important; } }
+html.writree.writree div.tt-tb.tt-tb {
+  /* same box as the text column: max-w-3xl (48rem), centred, 32px side gutters */
+  margin: 26px auto 6px !important;
+  width: calc(100% - 64px) !important;
+  max-width: 48rem !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 1360px) { html.writree.writree div.tt-tb.tt-tb { margin: 26px auto 6px !important; } }
 /* Left column: same square double gold rule as the page (no carved corner glyphs). */
 html.desktop .dk-panel-left {
   border: 1px solid rgba(216, 178, 90, 0.7) !important;
