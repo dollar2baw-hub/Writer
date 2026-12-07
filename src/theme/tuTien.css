@@ -1308,3 +1308,99 @@ html.writree .tt-tb .tt-tb-slip { padding: 0 14px !important; }
   html.writree div.tt-tb.tt-tb { padding-left: 60px !important; padding-right: 60px !important; column-gap: 10px !important; }
   html.writree .tt-tb > div { gap: 10px !important; }
 }
+
+/* ---- Fixes after test round (toolbar fit, dark fields, theme switch, AI footer) ---- */
+/* Toolbar: exact bar height (112px art @2x = 56px), no vertical outset, so it neither spills
+ * into the writing area nor lets keys float off the wood. */
+html.writree div.tt-tb.tt-tb {
+  height: 56px;
+  min-height: 56px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  align-items: center !important;
+  border-image-outset: 0 !important;
+  margin: 14px 12px 14px !important;
+}
+html.writree .tt-tb > div { align-items: center !important; height: 100%; }
+html.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  height: 38px;
+  border-image-outset: 2px 4px !important;
+}
+
+/* Dark theme fields: the paper art is too bright at night. Until Codex delivers dark field
+ * art, every input/textarea in dark mode uses the round-02 dark field (same look as the
+ * Claude API key box), including password inputs and on hover/focus. */
+html.writree.dark .dk-textarea,
+html.writree.dark .dk-row-input,
+html.writree.dark .fixed.inset-0 textarea,
+html.writree.dark .fixed.inset-0 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.writree.dark .fixed.inset-0 select {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--tt-input) 22 fill / 11px stretch !important;
+  border-image-outset: 0 !important;
+  background: rgba(10, 14, 20, 0.55) !important;
+  background-clip: padding-box !important;
+  color: #f1e7d2 !important;
+}
+html.writree.dark .dk-textarea:hover,
+html.writree.dark .dk-row-input:hover,
+html.writree.dark .fixed.inset-0 textarea:hover,
+html.writree.dark .fixed.inset-0 input:hover,
+html.writree.dark .fixed.inset-0 select:hover { border-image-source: var(--tt-input-hover) !important; }
+html.writree.dark .dk-textarea:focus,
+html.writree.dark .dk-row-input:focus,
+html.writree.dark .fixed.inset-0 textarea:focus,
+html.writree.dark .fixed.inset-0 input:focus,
+html.writree.dark .fixed.inset-0 select:focus { border-image-source: var(--tt-input-focus) !important; outline: none; }
+html.writree.dark .fixed.inset-0 ::placeholder,
+html.writree.dark .dk-textarea::placeholder { color: rgba(241, 231, 210, 0.45) !important; }
+html.writree.dark .dk-textarea { padding: 12px 14px !important; }
+/* Light theme: password inputs (API keys) get the same paper field as text inputs. */
+html.writree.light .fixed.inset-0 input[type='password'] {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-field-line-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  border-image-outset: 4px 0 !important;
+  background-color: transparent !important;
+  color: #3a281b !important;
+}
+
+/* Selected option drawn as "dark surface + amber border" (theme Sáng/Tối, similar pickers):
+ * show it as the cinnabar command token like every other selected option. */
+html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-800,
+html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-900,
+html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 {
+  border-image: var(--tt-primary) 30 80 30 80 fill / 15px 40px stretch !important;
+  border-image-outset: 8px 0 !important;
+  background: transparent !important;
+  color: #fff9e6 !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45);
+}
+html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 svg { color: #fff9e6 !important; }
+
+/* Footer under the manuscript: AI button is the jade talisman, word count in gold serif. */
+html.writree .tt-ai-foot {
+  border-top: 0 !important;
+  background: var(--tt-divider) center top / 100% 12px no-repeat;
+  padding-top: 18px !important;
+}
+html.writree .tt-ai-foot > button {
+  border-image-source: var(--tt-ai) !important;
+  color: #173246 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+html.writree .tt-ai-foot > button:hover:not(:disabled) { border-image-source: var(--tt-ai-hover) !important; }
+html.writree .tt-ai-foot > button svg { color: #173246; }
+html.writree .tt-ai-foot > div {
+  font-family: var(--font-serif) !important;
+  font-size: 13px;
+  color: var(--tt-heading) !important;
+}
+/* The small cloud in the left column's corner read as a stray mark; drop it. */
+html.desktop .dk-panel-left::after { display: none; }
+html.writree div.tt-ai-foot > button.from-amber-500 { color: #173246 !important; text-shadow: none !important; }
+html.writree div.tt-ai-foot > button.from-amber-500 svg { color: #173246 !important; }
+html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 span,
+html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-800 span { color: #fff9e6 !important; }

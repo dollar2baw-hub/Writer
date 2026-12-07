@@ -437,7 +437,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
           {/* Quick AI Continue Button at bottom of manuscript */}
           {onTriggerAiContinue && (
-            <div className="py-4 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between gap-3 mt-4">
+            <div className="tt-ai-foot py-4 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between gap-3 mt-4">
               <button
                 type="button"
                 onClick={() => onTriggerAiContinue()}
