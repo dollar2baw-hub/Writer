@@ -1219,3 +1219,92 @@ html.writree .tt-tb .tt-tb-slip > span { display: inline !important; }
   html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 14px !important; }
   html.writree .tt-tb .tt-tb-slip { padding: 0 12px !important; }
 }
+
+/* ---- Round 05 layout fixes: toolbar spacing, peach branch, chapter stats ---- */
+/* Peach branch sits below the writing toolbar instead of over it, and behind it. */
+html.desktop .dk-center::after {
+  top: 74px;
+  right: -10px;
+  width: 210px;
+  height: 140px;
+  z-index: 1;
+  opacity: 0.9;
+}
+html.writree div.tt-tb.tt-tb {
+  position: relative;
+  z-index: 4;
+  margin: 16px 12px 8px !important;
+  min-height: 50px;
+  padding-left: 64px !important;
+  padding-right: 64px !important;
+  column-gap: 12px !important;
+}
+html.writree .tt-tb > div { gap: 12px !important; }
+html.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  border-image-outset: 5px 6px !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+}
+html.writree .tt-tb .tt-tb-key { width: 30px; height: 30px; min-width: 30px !important; min-height: 30px !important; }
+html.writree .tt-tb .tt-tb-counter { width: 36px; height: 30px; line-height: 30px; }
+html.writree .tt-tb .tt-tb-save { width: 34px; height: 34px; min-height: 34px !important; }
+html.writree .tt-tb .tt-tb-save svg { width: 15px; height: 15px; }
+html.writree .tt-tb > div:first-child { color: #f6d98b; white-space: nowrap; }
+@media (max-width: 1360px) {
+  html.writree div.tt-tb.tt-tb { padding-left: 56px !important; padding-right: 56px !important; column-gap: 8px !important; }
+  html.writree .tt-tb > div { gap: 8px !important; }
+}
+
+/* Chapter stats: one recessed lacquer panel with three columns split by gold rules,
+ * instead of three narrow jade tablets. */
+html.desktop .dk-panel-right .dk-stats {
+  gap: 0;
+  margin: 2px 0 12px;
+  padding: 10px 4px;
+  border: 1px solid rgba(216, 178, 90, 0.55);
+  outline: 1px solid rgba(216, 178, 90, 0.18);
+  outline-offset: 3px;
+  background: linear-gradient(180deg, rgba(20, 8, 4, 0.45), rgba(20, 8, 4, 0.25));
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+html.desktop .dk-panel-right .dk-stats > div {
+  background: none;
+  min-height: 0;
+  padding: 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+html.desktop .dk-panel-right .dk-stats > div + div {
+  border-left: 1px solid;
+  border-image: linear-gradient(180deg, transparent, rgba(216, 178, 90, 0.7), transparent) 1;
+}
+html.desktop .dk-panel-right .dk-stats .dk-stat-value {
+  color: #f6d98b;
+  font-size: 22px;
+  line-height: 1.15;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+html.desktop .dk-panel-right .dk-stats .dk-stat-label {
+  color: rgba(241, 231, 210, 0.75);
+  font-size: 11px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+html.desktop .dk-panel-right .dk-progress { height: 14px; margin: 4px 6px 0; }
+html.desktop .dk-panel-right .dk-progress > div::after { width: 20px; height: 20px; top: -3px; right: -10px; }
+html.desktop .dk-panel-right .dk-card .dk-note { margin-top: 6px; font-size: 11.5px; text-align: center; }
+/* Always use the compact toolbar: the word count is already shown under the page, and
+ * "Tạo cảnh" also sits in the AI card, so the bar keeps only icons and the font slips. */
+html.writree .tt-tb > div:first-child { display: none !important; }
+html.writree .tt-tb button.tt-tb-slip:first-child > span { display: none !important; }
+html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 14px !important; }
+html.writree div.tt-tb.tt-tb { justify-content: center !important; padding-left: 70px !important; padding-right: 70px !important; column-gap: 14px !important; }
+html.writree .tt-tb > div { gap: 14px !important; justify-content: center !important; }
+html.writree .tt-tb .tt-tb-slip { padding: 0 14px !important; }
+@media (max-width: 1360px) {
+  html.writree div.tt-tb.tt-tb { padding-left: 60px !important; padding-right: 60px !important; column-gap: 10px !important; }
+  html.writree .tt-tb > div { gap: 10px !important; }
+}
