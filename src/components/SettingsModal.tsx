@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   X,
-  Settings,
   Key,
   Eye,
   EyeOff,
@@ -15,6 +14,7 @@ import {
   Sun,
   Moon,
   Languages,
+  Layers,
   CheckCircle2,
   Scaling,
   Minus,
@@ -24,6 +24,7 @@ import { AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { getCustomApiKey, setCustomApiKey, clearCustomApiKey, apiFetch } from '../utils/apiKey';
 import { ClaudeKeySection } from './ClaudeKeySection';
+import { SKINS, SkinId, loadSkin, saveSkin } from '../theme/skin';
 import { APP_NAME, APP_VERSION } from '../appInfo';
 import { useBackHandler } from '../native/backButton';
 import { UI_SCALE_MIN, UI_SCALE_STEP, effectiveUiScale, maxUiScaleForWindow } from '../utils/uiScale';
@@ -52,6 +53,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const t = getTranslation(lang);
   const isLight = themeMode === 'light';
 
+  const [skin, setSkin] = React.useState<SkinId>(loadSkin);
   const [apiKeyInput, setApiKeyInput] = React.useState('');
   const [showKeyText, setShowKeyText] = React.useState(false);
   const [savedKey, setSavedKey] = React.useState('');
@@ -150,23 +152,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
         {/* Modal Header */}
         <div
-          className={`flex items-center justify-between px-5 py-4 border-b shrink-0 ${
+          className={`relative flex items-center justify-end px-5 py-4 border-b shrink-0 ${
             isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
           }`}
         >
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
-              <Settings className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold">{t.settingsTitle}</h2>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                {lang === 'vi' ? 'Tùy chỉnh giao diện, ngôn ngữ & API cá nhân' : 'Theme, language & personal API'}
-                {' · '}
-                {APP_NAME} {APP_VERSION}
-              </p>
-            </div>
-          </div>
+          <h2 className="absolute inset-x-0 text-center text-base font-bold pointer-events-none" title={`${APP_NAME} ${APP_VERSION}`}>{t.settingsTitle}</h2>
           <button
             onClick={onClose}
             className="p-2 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
@@ -184,14 +174,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="relative flex items-center justify-center min-h-[24px]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 {isLight ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-amber-500" />}
-                <span>{lang === 'vi' ? '1. Giao diện' : '1. Appearance Theme'}</span>
+                <span>{lang === 'vi' ? 'Giao diện' : 'Appearance'}</span>
               </div>
-              <span className="text-[11px] font-semibold text-amber-500">
-                {themeMode === 'light' ? t.lightMode : t.darkMode}
-              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
@@ -226,20 +213,56 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
+          {/* Chủ đề hình ảnh */}
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="relative flex items-center justify-center min-h-[24px]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <Layers className="w-4 h-4 text-amber-500" />
+                <span>{lang === 'vi' ? 'Chủ đề' : 'Theme'}</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              {SKINS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  disabled={!s.ready}
+                  onClick={() => {
+                    saveSkin(s.id);
+                    setSkin(s.id);
+                  }}
+                  title={s.ready ? undefined : lang === 'vi' ? 'Đang vẽ, sắp có' : 'Coming soon'}
+                  className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed ${
+                    skin === s.id
+                      ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-sm'
+                      : isLight
+                      ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                      : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:bg-neutral-800'
+                  }`}
+                >
+                  <span>{lang === 'vi' ? s.vi : s.en}</span>
+                  {!s.ready && <span className="text-[10px] font-semibold opacity-80">{lang === 'vi' ? '(sắp có)' : '(soon)'}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* 2. Ngôn ngữ: Tiếng Anh / Tiếng Việt */}
           <div
             className={`p-4 rounded-2xl border space-y-2.5 ${
               isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="relative flex items-center justify-center min-h-[24px]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 <Languages className="w-4 h-4 text-amber-500" />
-                <span>{lang === 'vi' ? '2. Ngôn ngữ' : '2. Language'}</span>
+                <span>{lang === 'vi' ? 'Ngôn ngữ' : 'Language'}</span>
               </div>
-              <span className="text-[11px] font-semibold text-amber-500">
-                {lang === 'vi' ? 'Tiếng Việt' : 'English'}
-              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
@@ -278,27 +301,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="relative flex items-center justify-center min-h-[24px]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 <Scaling className="w-4 h-4 text-amber-500" />
-                <span>{lang === 'vi' ? '3. Cỡ giao diện' : '3. Interface size'}</span>
+                <span>{lang === 'vi' ? 'Cỡ giao diện' : 'Interface size'}</span>
               </div>
               {uiScale !== 1 && (
                 <button
                   type="button"
                   onClick={() => onChangeUiScale(1)}
-                  className="text-[11px] font-semibold text-amber-500 hover:text-amber-400 cursor-pointer py-1"
+                  className="absolute right-0 text-[11px] font-semibold text-amber-500 hover:text-amber-400 cursor-pointer py-1"
                 >
                   {lang === 'vi' ? 'Về mặc định' : 'Reset'}
                 </button>
               )}
             </div>
-
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-              {lang === 'vi'
-                ? 'Phóng to hoặc thu nhỏ toàn bộ chữ, nút và bảng cho hợp với màn hình của bạn. App tự thu nhỏ khi cửa sổ quá hẹp.'
-                : 'Make all text, buttons and sheets larger or smaller to suit your screen. The app shrinks by itself when the window is too narrow.'}
-            </p>
 
             <div className="flex items-center gap-2">
               <button
@@ -342,13 +359,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="relative flex items-center justify-center min-h-[24px]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 <Key className="w-4 h-4 text-amber-500" />
-                <span>{lang === 'vi' ? '4. API cá nhân' : '4. Personal API Key'}</span>
+                <span>{lang === 'vi' ? 'API cá nhân' : 'Personal API Key'}</span>
               </div>
               <span
-                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                className={`absolute right-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                   hasCustomKey
                     ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
                     : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-500 border-neutral-300 dark:border-neutral-700'
@@ -359,12 +376,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   : (lang === 'vi' ? 'Chưa cài đặt' : 'Not configured')}
               </span>
             </div>
-
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-              {lang === 'vi'
-                ? 'Nhập Google Gemini API Key riêng của bạn. Khóa được lưu trực tiếp vào local storage của trình duyệt và sử dụng hạn mức riêng của bạn.'
-                : 'Enter your custom Google Gemini API Key. Stored safely in local storage and uses your personal quota.'}
-            </p>
 
             <div className="relative flex items-center">
               <input

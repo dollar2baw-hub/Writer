@@ -1,0 +1,1867 @@
+/*
+ * "Tu tiên" skin: blue-green shan-shui painting, cinnabar seal, gold hairlines.
+ *
+ * Sits on top of src/desktop/desktop.css. Images live in public/assets/theme/ (see MANIFEST.md
+ * there and docs/theme-tu-tien/). Frames and buttons are 9-slice PNGs drawn at @2x, so every
+ * slice number below is the image's pixel cut and every width is half of it.
+ *
+ * The border-image widths are larger than the real border widths on purpose: the art draws into
+ * the padding area, so swapping a plain 1px border for a framed one never moves the layout.
+ */
+
+/* ---------- 1. Theme variables: which image set to use ---------- */
+
+html.writree {
+  --tt-bg: url('/assets/theme/backgrounds/bg-mountains-dark-desktop.webp');
+  --tt-bg-mobile: url('/assets/theme/backgrounds/bg-mountains-dark-mobile.webp');
+  --tt-tex: url('/assets/theme/textures/tex-silk-dark.webp');
+  --tt-empty: url('/assets/theme/illustrations/ill-empty-scroll-dark.webp');
+  --tt-seal: url('/assets/theme/brand/brand-seal.svg');
+  --tt-frame-panel: url('/assets/theme/ui/frames/frame-panel-normal-dark.png');
+  --tt-frame-page: url('/assets/theme/ui/frames/frame-page-normal-dark.png');
+  --tt-frame-card: url('/assets/theme/ui/frames/frame-card-normal-dark.png');
+  --tt-frame-card-hover: url('/assets/theme/ui/frames/frame-card-hover-dark.png');
+  --tt-frame-modal: url('/assets/theme/ui/frames/frame-modal-normal-dark.png');
+  --tt-frame-confirm: url('/assets/theme/ui/frames/frame-confirm-normal-dark.png');
+  --tt-frame-toast: url('/assets/theme/ui/frames/frame-toast-normal-dark.png');
+  --tt-input: url('/assets/theme/ui/inputs/input-field-normal-dark.png');
+  --tt-input-hover: url('/assets/theme/ui/inputs/input-field-hover-dark.png');
+  --tt-input-focus: url('/assets/theme/ui/inputs/input-field-focus-dark.png');
+  --tt-btn: url('/assets/theme/ui/buttons/btn-secondary-normal-dark.png');
+  --tt-btn-hover: url('/assets/theme/ui/buttons/btn-secondary-hover-dark.png');
+  --tt-btn-pressed: url('/assets/theme/ui/buttons/btn-secondary-pressed-dark.png');
+  --tt-btn-disabled: url('/assets/theme/ui/buttons/btn-secondary-disabled-dark.png');
+  --tt-primary: url('/assets/theme/ui/buttons/btn-primary-normal-dark.png');
+  --tt-primary-hover: url('/assets/theme/ui/buttons/btn-primary-hover-dark.png');
+  --tt-primary-pressed: url('/assets/theme/ui/buttons/btn-primary-pressed-dark.png');
+  --tt-primary-disabled: url('/assets/theme/ui/buttons/btn-primary-disabled-dark.png');
+  --tt-icon-hover: url('/assets/theme/ui/buttons/btn-icon-hover-dark.png');
+  --tt-icon-on: url('/assets/theme/ui/buttons/btn-icon-on-dark.png');
+  --tt-chip: url('/assets/theme/ui/controls/chip-normal-dark.png');
+  --tt-seg-track: url('/assets/theme/ui/controls/segment-track-normal-dark.png');
+  --tt-seg-thumb: url('/assets/theme/ui/controls/segment-thumb-normal-dark.png');
+  --tt-progress-track: url('/assets/theme/ui/controls/progress-track-normal-dark.png');
+  --tt-progress-fill: url('/assets/theme/ui/controls/progress-fill-normal-dark.png');
+  --tt-row-mark: url('/assets/theme/ui/controls/row-selected-mark-normal-dark.png');
+  --tt-divider: url('/assets/theme/ui/ornaments/orn-divider-dark.png');
+  --tt-peach: url('/assets/theme/ui/ornaments/orn-peach-branch-dark.png');
+
+  --tt-paper: rgba(20, 26, 34, 0.9);
+  --tt-paper-solid: #161c25;
+  --tt-glass: rgba(15, 19, 25, 0.72);
+  --tt-cinnabar: #d2553c;
+}
+
+html.writree.light {
+  --tt-bg: url('/assets/theme/backgrounds/bg-mountains-light-desktop.webp');
+  --tt-bg-mobile: url('/assets/theme/backgrounds/bg-mountains-light-mobile.webp');
+  --tt-tex: url('/assets/theme/textures/tex-rice-paper-light.webp');
+  --tt-empty: url('/assets/theme/illustrations/ill-empty-scroll-light.webp');
+  --tt-frame-panel: url('/assets/theme/ui/frames/frame-panel-normal-light.png');
+  --tt-frame-page: url('/assets/theme/ui/frames/frame-page-normal-light.png');
+  --tt-frame-card: url('/assets/theme/ui/frames/frame-card-normal-light.png');
+  --tt-frame-card-hover: url('/assets/theme/ui/frames/frame-card-hover-light.png');
+  --tt-frame-modal: url('/assets/theme/ui/frames/frame-modal-normal-light.png');
+  --tt-frame-confirm: url('/assets/theme/ui/frames/frame-confirm-normal-light.png');
+  --tt-frame-toast: url('/assets/theme/ui/frames/frame-toast-normal-light.png');
+  --tt-input: url('/assets/theme/ui/inputs/input-field-normal-light.png');
+  --tt-input-hover: url('/assets/theme/ui/inputs/input-field-hover-light.png');
+  --tt-input-focus: url('/assets/theme/ui/inputs/input-field-focus-light.png');
+  --tt-btn: url('/assets/theme/ui/buttons/btn-secondary-normal-light.png');
+  --tt-btn-hover: url('/assets/theme/ui/buttons/btn-secondary-hover-light.png');
+  --tt-btn-pressed: url('/assets/theme/ui/buttons/btn-secondary-pressed-light.png');
+  --tt-btn-disabled: url('/assets/theme/ui/buttons/btn-secondary-disabled-light.png');
+  --tt-primary: url('/assets/theme/ui/buttons/btn-primary-normal-light.png');
+  --tt-primary-hover: url('/assets/theme/ui/buttons/btn-primary-hover-light.png');
+  --tt-primary-pressed: url('/assets/theme/ui/buttons/btn-primary-pressed-light.png');
+  --tt-primary-disabled: url('/assets/theme/ui/buttons/btn-primary-disabled-light.png');
+  --tt-icon-hover: url('/assets/theme/ui/buttons/btn-icon-hover-light.png');
+  --tt-icon-on: url('/assets/theme/ui/buttons/btn-icon-on-light.png');
+  --tt-chip: url('/assets/theme/ui/controls/chip-normal-light.png');
+  --tt-seg-track: url('/assets/theme/ui/controls/segment-track-normal-light.png');
+  --tt-seg-thumb: url('/assets/theme/ui/controls/segment-thumb-normal-light.png');
+  --tt-progress-track: url('/assets/theme/ui/controls/progress-track-normal-light.png');
+  --tt-progress-fill: url('/assets/theme/ui/controls/progress-fill-normal-light.png');
+  --tt-row-mark: url('/assets/theme/ui/controls/row-selected-mark-normal-light.png');
+  --tt-divider: url('/assets/theme/ui/ornaments/orn-divider-light.png');
+  --tt-peach: url('/assets/theme/ui/ornaments/orn-peach-branch-light.png');
+
+  --tt-paper: rgba(250, 246, 237, 0.9);
+  --tt-paper-solid: #f7f2e7;
+  --tt-glass: rgba(244, 239, 227, 0.72);
+  --tt-cinnabar: #b8432f;
+}
+
+/* Palette for the desktop shell: shan-shui blue-green instead of plain jade. */
+html.desktop {
+  --dk-accent: #6fc2b0;
+  --dk-accent-strong: #3e7c74;
+  --dk-accent-soft: rgba(111, 194, 176, 0.14);
+  --dk-line: rgba(216, 178, 90, 0.22);
+}
+html.desktop.light {
+  --dk-text: #2b2a28;
+  --dk-muted: #5a5550;
+  --dk-accent: #2f6f67;
+  --dk-accent-strong: #3e7c74;
+  --dk-accent-soft: rgba(62, 124, 116, 0.12);
+  --dk-line: rgba(196, 154, 69, 0.3);
+}
+
+/* ---------- 2. Painted background behind the whole app ---------- */
+
+html.writree body {
+  background-image: var(--tt-bg-mobile);
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+}
+html.desktop body {
+  background-image: var(--tt-bg);
+  background-position: center;
+}
+html.desktop .dk-shell,
+html.desktop .app-shell {
+  background: transparent;
+}
+
+/* ---------- 3. Desktop shell: floating framed panels over the painting ---------- */
+
+html.desktop .dk-toolbar {
+  background: var(--tt-glass) var(--tt-tex);
+  backdrop-filter: blur(6px);
+}
+html.desktop .dk-brand-mark {
+  background: var(--tt-seal) center / contain no-repeat;
+  color: transparent;
+  border-radius: 0;
+  width: 24px;
+  height: 24px;
+}
+
+html.desktop .dk-body {
+  gap: 12px;
+  padding: 12px;
+}
+html.desktop .dk-panel,
+html.desktop .dk-center {
+  border: 1px solid transparent;
+  border-image: var(--tt-frame-panel) 48 fill / 24px round;
+  background: var(--tt-paper) var(--tt-tex);
+  background-clip: padding-box;
+  backdrop-filter: blur(4px);
+}
+html.desktop .dk-panel-left,
+html.desktop .dk-panel-right {
+  border-left-width: 1px;
+  border-right-width: 1px;
+}
+html.desktop .dk-center {
+  border-image: var(--tt-frame-page) 96 fill / 48px round;
+  background-color: var(--tt-paper-solid);
+}
+/* The right column is a stack of framed cards floating over the painting, not one more box. */
+html.desktop .dk-panel-right {
+  border: 0;
+  border-image: none;
+  background: none;
+  backdrop-filter: none;
+}
+html.desktop .dk-panel-right .dk-card {
+  margin: 0 0 12px;
+  background: var(--tt-paper) var(--tt-tex);
+  background-clip: padding-box;
+  backdrop-filter: blur(4px);
+}
+/* The fill slice of the frames is transparent; paint the panel colour under it. */
+html.desktop .dk-panel::-webkit-scrollbar-thumb {
+  background: rgba(196, 154, 69, 0.35);
+}
+
+html.desktop .dk-library {
+  border-bottom: 0;
+  background: var(--tt-divider) center bottom / 100% 16px no-repeat;
+  padding-bottom: 10px;
+}
+
+html.desktop .dk-section-head {
+  font-family: var(--font-serif);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 12.5px;
+  color: var(--dk-muted);
+}
+
+html.desktop .dk-row.is-on::before {
+  width: 6px;
+  left: -1px;
+  background: var(--tt-row-mark) center / 100% 100% no-repeat;
+}
+
+/* Cards in the right column */
+html.desktop .dk-card {
+  margin: 10px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-image: var(--tt-frame-card) 32 fill / 16px round;
+}
+html.desktop .dk-card:hover {
+  border-image-source: var(--tt-frame-card-hover);
+}
+html.desktop .dk-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-size: 13px;
+  color: var(--dk-text);
+}
+
+/* Inputs */
+html.desktop .dk-textarea,
+html.desktop .dk-row-input {
+  border: 1px solid transparent;
+  border-image: var(--tt-input) 22 fill / 11px stretch;
+  background: transparent;
+}
+html.desktop .dk-textarea:hover,
+html.desktop .dk-row-input:hover {
+  border-image-source: var(--tt-input-hover);
+}
+html.desktop .dk-textarea:focus,
+html.desktop .dk-row-input:focus {
+  border-image-source: var(--tt-input-focus);
+}
+
+/* Buttons */
+html.desktop .dk-btn {
+  border: 1px solid transparent;
+  border-image: var(--tt-btn) 24 44 fill / 12px 22px stretch;
+  background: transparent;
+  height: 38px;
+}
+html.desktop .dk-btn:hover:not(:disabled) {
+  background: transparent;
+  border-image-source: var(--tt-btn-hover);
+}
+html.desktop .dk-btn:active:not(:disabled) {
+  border-image-source: var(--tt-btn-pressed);
+}
+html.desktop .dk-btn:disabled {
+  opacity: 1;
+  border-image-source: var(--tt-btn-disabled);
+  color: var(--dk-faint);
+}
+html.desktop .dk-btn.is-primary {
+  border-image-source: var(--tt-primary);
+  background: transparent;
+  color: #fffaf0;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+html.desktop .dk-btn.is-primary:hover:not(:disabled) {
+  filter: none;
+  border-image-source: var(--tt-primary-hover);
+}
+html.desktop .dk-btn.is-primary:active:not(:disabled) {
+  border-image-source: var(--tt-primary-pressed);
+}
+html.desktop .dk-btn.is-primary:disabled {
+  border-image-source: var(--tt-primary-disabled);
+}
+
+html.desktop .dk-icon-btn:hover {
+  background: var(--tt-icon-hover) center / contain no-repeat;
+}
+html.desktop .dk-icon-btn.is-on {
+  background: var(--tt-icon-on) center / contain no-repeat;
+}
+
+html.desktop .dk-segment {
+  border: 1px solid transparent;
+  border-image: var(--tt-seg-track) 24 fill / 12px stretch;
+  background: transparent;
+  padding: 3px;
+}
+html.desktop .dk-segment button.is-on {
+  border: 1px solid transparent;
+  border-image: var(--tt-seg-thumb) 20 fill / 10px stretch;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.desktop .dk-chip {
+  border: 1px solid transparent;
+  border-image: var(--tt-chip) 20 30 fill / 8px 12px stretch;
+  border-radius: 0;
+  padding: 3px 10px;
+}
+
+html.desktop .dk-progress {
+  height: 8px;
+  border-radius: 0;
+  background: var(--tt-progress-track) center / 100% 100% no-repeat;
+}
+html.desktop .dk-progress > div {
+  border-radius: 0;
+  background: var(--tt-progress-fill) left center / auto 100% repeat-x;
+}
+
+/* Welcome screen (no story yet): the open-scroll illustration replaces the book icon. */
+html.desktop .dk-welcome > svg {
+  display: none;
+}
+html.desktop .dk-welcome::before {
+  content: '';
+  width: min(420px, 80%);
+  aspect-ratio: 4 / 3;
+  background: var(--tt-empty) center / contain no-repeat;
+}
+
+/* ---------- 4. Dialogs, sheets and confirm boxes (phone and desktop) ---------- */
+
+html.writree .fixed.inset-0 > .shadow-2xl.border {
+  border-image: var(--tt-frame-modal) 112 fill / 56px round;
+  background-image: var(--tt-tex);
+}
+html.writree .fixed.inset-0 > .shadow-2xl.border.max-w-sm {
+  border-image-source: var(--tt-frame-confirm);
+  border-image-slice: 64 fill;
+  border-image-width: 32px;
+}
+/* On phones the dialogs slide up from the bottom: no frame along the screen edge. */
+@media (max-width: 639px) {
+  html.writree .fixed.inset-0 > .shadow-2xl.border:not(.max-w-sm) {
+    border-image-width: 56px 24px 0 24px;
+  }
+}
+
+/* The phone UI's main action buttons (amber-to-rose gradient) become cinnabar seal buttons. */
+html.writree .from-amber-500.to-rose-600,
+html.writree .from-amber-500.to-rose-600:hover {
+  background: transparent;
+  border: 1px solid transparent;
+  border-image: var(--tt-primary) 24 44 fill / 12px 22px stretch;
+  color: #fffaf0;
+  box-shadow: none;
+  filter: none;
+}
+html.writree .from-amber-500.to-rose-600:hover:not(:disabled) {
+  border-image-source: var(--tt-primary-hover);
+}
+html.writree .from-amber-500.to-rose-600:active:not(:disabled) {
+  border-image-source: var(--tt-primary-pressed);
+}
+
+/* =====================================================================================
+ * 5. Richer layer (round 2 of feedback: "too plain"). Recolours the whole app and dresses
+ *    every dialog, section, input and button, not only the desktop shell.
+ * ===================================================================================== */
+
+/* --- Colour: the old jade/teal accent becomes gold leaf (kim nhũ); rose becomes cinnabar. --- */
+html.writree {
+  --color-amber-50: #fbf3df;
+  --color-amber-100: #f3e3bb;
+  --color-amber-200: #ead08c;
+  --color-amber-300: #e2c070;
+  --color-amber-400: #dcb862;
+  --color-amber-500: #d8b25a;
+  --color-amber-600: #b8913f;
+  --color-amber-700: #94712c;
+  --color-rose-400: #e0755f;
+  --color-rose-500: #d2553c;
+  --color-rose-600: #b8432f;
+  --color-rose-700: #973424;
+  --tt-gold: #d8b25a;
+  --tt-gold-soft: rgba(216, 178, 90, 0.35);
+  --tt-heading: #e9d3a0;
+  --tt-cloud: url('/assets/theme/ui/ornaments/orn-cloud-corner-dark.png');
+  --tt-chip-on: url('/assets/theme/ui/controls/chip-selected-dark.png');
+}
+html.writree.light {
+  /* Darker gold on paper so gold text stays readable (≥ 4.5:1 on #fffdf8). */
+  --color-amber-400: #a9802f;
+  --color-amber-500: #8f6a22;
+  --color-amber-600: #7a5a1c;
+  --color-amber-700: #634815;
+  --tt-gold: #b08a3e;
+  --tt-gold-soft: rgba(176, 138, 62, 0.35);
+  --tt-heading: #6b4a16;
+  --tt-cloud: url('/assets/theme/ui/ornaments/orn-cloud-corner-light.png');
+  --tt-chip-on: url('/assets/theme/ui/controls/chip-selected-light.png');
+}
+html.desktop {
+  --dk-accent: var(--tt-gold);
+  --dk-accent-soft: rgba(216, 178, 90, 0.14);
+}
+html.desktop.light {
+  --dk-accent: #8f6a22;
+  --dk-accent-soft: rgba(176, 138, 62, 0.14);
+}
+
+/* --- Dialogs: framed scroll with a peach branch over the header --- */
+html.writree .fixed.inset-0 > .shadow-2xl.border {
+  border-image-source: var(--tt-frame-modal);
+  background-color: var(--tt-paper-solid);
+  background-image: var(--tt-tex);
+  box-shadow: 0 0 0 1px var(--tt-gold-soft), 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+html.writree .fixed.inset-0 > .shadow-2xl.border::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 34px;
+  width: 210px;
+  height: 140px;
+  background: var(--tt-peach) right top / contain no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+html.writree .fixed.inset-0 > .shadow-2xl.border.max-w-sm::after {
+  width: 130px;
+  height: 88px;
+}
+/* Dialog header bar */
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-bottom: 0;
+  padding-bottom: 18px;
+}
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 16px;
+  background: var(--tt-divider) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 h2 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--tt-heading);
+}
+html.writree .fixed.inset-0 > .shadow-2xl > .border-t {
+  border-top-color: var(--tt-gold-soft);
+  background: transparent;
+}
+/* The square icon badge next to a dialog title becomes the cinnabar seal. */
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 .rounded-xl.border:first-child {
+  background: var(--tt-seal) center / contain no-repeat;
+  border: 0;
+  color: #fff6e6;
+  width: 38px;
+  height: 38px;
+  margin-left: 10px;
+}
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b.shrink-0 button {
+  position: relative;
+  z-index: 2;
+}
+html.writree .fixed.inset-0 > .shadow-2xl > :not(.border-b) {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Sections inside dialogs: framed cards on paper/silk --- */
+html.writree .fixed.inset-0 .rounded-2xl.border:not(.shadow-2xl),
+html.writree .fixed.inset-0 div.rounded-xl.border.p-4,
+html.writree .fixed.inset-0 div.rounded-xl.border.p-3 {
+  border: 1px solid transparent;
+  border-image: var(--tt-frame-card) 32 fill / 16px round;
+  background-color: transparent;
+  background-image: var(--tt-tex);
+  background-clip: padding-box;
+}
+
+/* Section labels (the small uppercase headings) become serif gold titles with a cloud mark. */
+html.writree .fixed.inset-0 .uppercase.tracking-wider,
+html.writree .fixed.inset-0 .uppercase.tracking-widest,
+html.writree .fixed.inset-0 label.uppercase {
+  font-family: var(--font-serif);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tt-heading);
+}
+html.writree .fixed.inset-0 label.uppercase::before,
+html.writree .fixed.inset-0 .uppercase.tracking-wider > span:only-child::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  background: var(--tt-cloud) center / contain no-repeat;
+}
+
+/* --- Inputs everywhere in dialogs and side panels --- */
+html.writree .fixed.inset-0 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+html.writree .fixed.inset-0 textarea,
+html.writree .fixed.inset-0 select {
+  border: 1px solid transparent;
+  border-image: var(--tt-input) 22 fill / 11px stretch;
+  border-radius: 0;
+  background-color: rgba(0, 0, 0, 0.18);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+html.writree.light .fixed.inset-0 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+html.writree.light .fixed.inset-0 textarea,
+html.writree.light .fixed.inset-0 select {
+  background-color: rgba(255, 253, 248, 0.75);
+  box-shadow: inset 0 1px 4px rgba(107, 74, 22, 0.12);
+}
+html.writree .fixed.inset-0 input:hover,
+html.writree .fixed.inset-0 textarea:hover,
+html.writree .fixed.inset-0 select:hover {
+  border-image-source: var(--tt-input-hover);
+}
+html.writree .fixed.inset-0 input:focus,
+html.writree .fixed.inset-0 textarea:focus,
+html.writree .fixed.inset-0 select:focus {
+  border-image-source: var(--tt-input-focus);
+  outline: none;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(111, 194, 176, 0.18);
+}
+
+/* --- Buttons --- */
+/* Selected options and main actions (the app paints them amber/rose/emerald) → cinnabar seal button. */
+html.writree button.bg-amber-500,
+html.writree button.bg-amber-400,
+html.writree button.bg-amber-600,
+html.writree button.bg-rose-600,
+html.writree button.bg-rose-500,
+html.writree button.bg-emerald-600, html.writree button.bg-purple-600,
+html.writree .dk-btn.is-primary {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: var(--tt-primary) 24 44 fill / 12px 22px stretch !important;
+  border-radius: 0 !important;
+  color: #fff8ea !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45);
+  box-shadow: 0 2px 10px rgba(184, 67, 47, 0.25) !important;
+}
+html.writree button.bg-amber-500:hover,
+html.writree button.bg-amber-400:hover,
+html.writree button.bg-rose-600:hover {
+  border-image-source: var(--tt-primary-hover) !important;
+}
+html.writree button.bg-amber-500:active,
+html.writree button.bg-rose-600:active {
+  border-image-source: var(--tt-primary-pressed) !important;
+}
+/* Other bordered buttons in dialogs (options, Cancel, +/-) → gold-edged secondary button. */
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600):not(.rounded-full) {
+  background: transparent;
+  border: 1px solid transparent;
+  border-image: var(--tt-btn) 24 44 fill / 12px 22px stretch;
+  border-radius: 0;
+  color: inherit;
+}
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-rose-600):not(.rounded-full):hover {
+  border-image-source: var(--tt-btn-hover);
+}
+/* "Selected but not primary" variant (dark theme button uses border-amber-500 on neutral) */
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) {
+  border-image-source: var(--tt-chip-on);
+  border-image-slice: 20 30 fill;
+  border-image-width: 10px 15px;
+  color: var(--tt-heading);
+}
+/* Text-only gold links ("+ Thêm mục khác") */
+html.writree .fixed.inset-0 button.text-amber-500:not(.border),
+html.writree .fixed.inset-0 button.text-amber-400:not(.border) {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--tt-gold);
+}
+
+/* Small icon badges tinted amber/10 → gold leaf ring */
+html.writree .fixed.inset-0 .bg-amber-500\/10 {
+  background-color: rgba(216, 178, 90, 0.12);
+  border-color: var(--tt-gold-soft);
+}
+
+/* --- Desktop shell extras: ornaments around the writing page and panels --- */
+html.desktop .dk-center {
+  position: relative;
+}
+html.desktop .dk-center::after {
+  content: '';
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  width: 260px;
+  height: 172px;
+  background: var(--tt-peach) right top / contain no-repeat;
+  pointer-events: none;
+  z-index: 3;
+  transform: scaleX(-1);
+}
+html.desktop .dk-panel-left {
+  position: relative;
+}
+html.desktop .dk-panel-left::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 90px;
+  height: 90px;
+  background: var(--tt-cloud) center / contain no-repeat;
+  transform: rotate(180deg);
+  opacity: 0.8;
+  pointer-events: none;
+}
+html.desktop .dk-section-head {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tt-heading);
+}
+html.desktop .dk-section-head > span:first-child::before,
+html.desktop .dk-card-title > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -4px;
+  background: var(--tt-cloud) center / contain no-repeat;
+}
+html.desktop .dk-card-title {
+  font-size: 14px;
+  color: var(--tt-heading);
+  padding-bottom: 10px;
+  background: var(--tt-divider) center bottom / 100% 12px no-repeat;
+}
+html.desktop .dk-toolbar {
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--tt-gold-soft), 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+html.desktop .dk-brand > span:nth-child(2) {
+  font-size: 17px;
+  color: var(--tt-heading);
+}
+html.desktop .dk-row.is-on {
+  background: linear-gradient(90deg, rgba(184, 67, 47, 0.16), rgba(216, 178, 90, 0.06));
+}
+html.desktop .dk-row.is-on .dk-row-title {
+  color: var(--tt-heading);
+}
+/* Story text: ink-on-paper serif, a touch larger */
+html.desktop .dk-center h1,
+html.desktop .dk-center input[class*='font-serif'] {
+  color: var(--tt-heading);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * 6. Codex round 04 preview: shaped buttons (lệnh bài, cuộn thư, ấn son, ngọc bội, hạt châu,
+ *    chip ngọc, rãnh ngọc). Assets in /assets/theme/buttons/, slices from its MANIFEST.md.
+ * ------------------------------------------------------------------------------------------ */
+html.writree {
+  --tt-btn: url('/assets/theme/buttons/text/btn-cuon-thu-normal-dark.png');
+  --tt-btn-hover: url('/assets/theme/buttons/text/btn-cuon-thu-hover-dark.png');
+  --tt-btn-pressed: url('/assets/theme/buttons/text/btn-cuon-thu-pressed-dark.png');
+  --tt-btn-disabled: url('/assets/theme/buttons/text/btn-cuon-thu-disabled-dark.png');
+  --tt-primary: url('/assets/theme/buttons/text/btn-lenh-bai-normal-dark.png');
+  --tt-primary-hover: url('/assets/theme/buttons/text/btn-lenh-bai-hover-dark.png');
+  --tt-primary-pressed: url('/assets/theme/buttons/text/btn-lenh-bai-pressed-dark.png');
+  --tt-primary-disabled: url('/assets/theme/buttons/text/btn-lenh-bai-disabled-dark.png');
+  --tt-ai: url('/assets/theme/buttons/text/btn-ngoc-phu-normal-dark.png');
+  --tt-ai-hover: url('/assets/theme/buttons/text/btn-ngoc-phu-hover-dark.png');
+  --tt-danger: url('/assets/theme/buttons/text/btn-an-son-normal-dark.png');
+  --tt-danger-hover: url('/assets/theme/buttons/text/btn-an-son-hover-dark.png');
+  --tt-ib: url('/assets/theme/buttons/icon/icon-ngoc-boi-normal-dark.png');
+  --tt-ib-hover: url('/assets/theme/buttons/icon/icon-ngoc-boi-hover-dark.png');
+  --tt-ib-on: url('/assets/theme/buttons/icon/icon-ngoc-boi-on-dark.png');
+  --tt-ib-sm: url('/assets/theme/buttons/icon/icon-hat-chau-normal-dark.png');
+  --tt-ib-sm-hover: url('/assets/theme/buttons/icon/icon-hat-chau-hover-dark.png');
+  --tt-ib-sm-danger: url('/assets/theme/buttons/icon/icon-hat-chau-danger-dark.png');
+  --tt-chip: url('/assets/theme/buttons/group/chip-ngoc-normal-dark.png');
+  --tt-chip-hover: url('/assets/theme/buttons/group/chip-ngoc-hover-dark.png');
+  --tt-chip-on: url('/assets/theme/buttons/group/chip-ngoc-selected-dark.png');
+  --tt-seg-track: url('/assets/theme/buttons/group/segment-rail-normal-dark.png');
+  --tt-seg-thumb: url('/assets/theme/buttons/group/segment-pick-normal-dark.png');
+}
+html.writree.light {
+  --tt-btn: url('/assets/theme/buttons/text/btn-cuon-thu-normal-light.png');
+  --tt-btn-hover: url('/assets/theme/buttons/text/btn-cuon-thu-hover-light.png');
+  --tt-btn-pressed: url('/assets/theme/buttons/text/btn-cuon-thu-pressed-light.png');
+  --tt-btn-disabled: url('/assets/theme/buttons/text/btn-cuon-thu-disabled-light.png');
+  --tt-primary: url('/assets/theme/buttons/text/btn-lenh-bai-normal-light.png');
+  --tt-primary-hover: url('/assets/theme/buttons/text/btn-lenh-bai-hover-light.png');
+  --tt-primary-pressed: url('/assets/theme/buttons/text/btn-lenh-bai-pressed-light.png');
+  --tt-primary-disabled: url('/assets/theme/buttons/text/btn-lenh-bai-disabled-light.png');
+  --tt-ai: url('/assets/theme/buttons/text/btn-ngoc-phu-normal-light.png');
+  --tt-ai-hover: url('/assets/theme/buttons/text/btn-ngoc-phu-hover-light.png');
+  --tt-danger: url('/assets/theme/buttons/text/btn-an-son-normal-light.png');
+  --tt-danger-hover: url('/assets/theme/buttons/text/btn-an-son-hover-light.png');
+  --tt-ib: url('/assets/theme/buttons/icon/icon-ngoc-boi-normal-light.png');
+  --tt-ib-hover: url('/assets/theme/buttons/icon/icon-ngoc-boi-hover-light.png');
+  --tt-ib-on: url('/assets/theme/buttons/icon/icon-ngoc-boi-on-light.png');
+  --tt-ib-sm: url('/assets/theme/buttons/icon/icon-hat-chau-normal-light.png');
+  --tt-ib-sm-hover: url('/assets/theme/buttons/icon/icon-hat-chau-hover-light.png');
+  --tt-ib-sm-danger: url('/assets/theme/buttons/icon/icon-hat-chau-danger-light.png');
+  --tt-chip: url('/assets/theme/buttons/group/chip-ngoc-normal-light.png');
+  --tt-chip-hover: url('/assets/theme/buttons/group/chip-ngoc-hover-light.png');
+  --tt-chip-on: url('/assets/theme/buttons/group/chip-ngoc-selected-light.png');
+  --tt-seg-track: url('/assets/theme/buttons/group/segment-rail-normal-light.png');
+  --tt-seg-thumb: url('/assets/theme/buttons/group/segment-pick-normal-light.png');
+}
+
+/* Text buttons: new slice numbers (art @2x, so CSS widths are half). */
+html.desktop .dk-btn,
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
+  border-image-slice: 26 72 26 72 fill !important;
+  border-image-width: 13px 36px !important;
+  border-image-repeat: stretch !important;
+  min-height: 40px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+html.desktop .dk-btn.is-primary,
+html.writree button.bg-amber-500, html.writree button.bg-amber-400, html.writree button.bg-amber-600,
+html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600, html.writree button.bg-purple-600,
+html.writree .from-amber-500.to-rose-600 {
+  border-image-slice: 30 80 30 80 fill !important;
+  border-image-width: 15px 40px !important;
+  border-image-repeat: stretch !important;
+  min-height: 42px;
+  padding-left: 34px !important;
+  padding-right: 34px !important;
+  color: #fff9e6 !important;
+}
+/* AI action ("Viết tiếp") gets the jade talisman. */
+html.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) {
+  border-image-source: var(--tt-ai) !important;
+  color: inherit !important;
+  text-shadow: none;
+}
+html.desktop .dk-panel-right .dk-btn.is-primary:has(kbd):hover:not(:disabled) {
+  border-image-source: var(--tt-ai-hover) !important;
+}
+/* Destructive confirm buttons: cinnabar seal. */
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500 {
+  border-image: var(--tt-danger) 28 48 28 48 fill / 14px 24px stretch !important;
+  color: #b8432f !important;
+  text-shadow: none;
+}
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-500 { color: #e7765f !important; }
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600:hover,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500:hover {
+  border-image-source: var(--tt-danger-hover) !important;
+}
+
+/* Icon buttons: jade pendant (toolbar), pearl (small row actions). */
+html.desktop .dk-icon-btn {
+  width: 34px;
+  height: 36px;
+  border-radius: 0;
+  background: var(--tt-ib) center / contain no-repeat;
+  padding-bottom: 3px;
+}
+html.desktop .dk-icon-btn:hover { background: var(--tt-ib-hover) center / contain no-repeat; }
+html.desktop .dk-icon-btn.is-on { background: var(--tt-ib-on) center / contain no-repeat; }
+html.desktop .dk-icon-btn svg { width: 14px; height: 14px; }
+html.desktop .dk-icon-btn.is-small {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: var(--tt-ib-sm) center / contain no-repeat;
+}
+html.desktop .dk-icon-btn.is-small:hover { background: var(--tt-ib-sm-hover) center / contain no-repeat; }
+html.desktop .dk-icon-btn.is-small.is-danger:hover { background: var(--tt-ib-sm-danger) center / contain no-repeat; }
+html.desktop .dk-icon-btn.is-small svg { width: 12px; height: 12px; }
+
+/* Chips and segments. */
+html.desktop .dk-chip {
+  border-image: var(--tt-chip) 24 36 fill / 12px 18px stretch;
+  padding: 4px 16px;
+}
+html.desktop .dk-chip:hover { border-image-source: var(--tt-chip-hover); }
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) {
+  border-image-slice: 24 36 fill !important;
+  border-image-width: 12px 18px !important;
+}
+html.desktop .dk-segment {
+  border-image: var(--tt-seg-track) 28 56 fill / 14px 28px stretch;
+  padding: 4px 8px;
+}
+html.desktop .dk-segment button.is-on {
+  border-image: var(--tt-seg-thumb) 24 40 fill / 12px 20px stretch;
+}
+
+/* Round 04 redo: painted objects are pale (scroll, jade, pendant) in both themes, so text on them
+ * is ink-coloured regardless of light/dark; only the cinnabar command token keeps ivory text. */
+html.desktop .dk-btn:not(.is-primary),
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
+  color: #3a2414 !important;
+  text-shadow: none;
+  font-weight: 600;
+}
+html.desktop .dk-btn:not(.is-primary):disabled { color: rgba(58, 36, 20, 0.45) !important; }
+html.desktop .dk-btn kbd { color: inherit; opacity: 0.7; background: transparent; border-color: currentColor; }
+html.desktop .dk-panel-right .dk-btn.is-primary:has(kbd) { color: #173246 !important; font-weight: 600; }
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500,
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree.dark .fixed.inset-0 .max-w-sm button.bg-rose-500 { color: #8e2a1c !important; }
+html.desktop .dk-icon-btn,
+html.desktop .dk-icon-btn:hover,
+html.desktop .dk-icon-btn.is-on { color: #2b2a28; }
+html.desktop .dk-icon-btn.is-on { color: #8e2a1c; }
+html.desktop .dk-chip,
+html.desktop .dk-segment button,
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) { color: #1f3a36 !important; }
+html.desktop .dk-segment button.is-on { color: #8e2a1c !important; font-weight: 600; }
+
+/* Round 04 redo: the painted objects carry transparent margins above/below (~18px @2x), so draw
+ * them at natural scale with a vertical outset instead of squashing them into the box. */
+html.desktop .dk-btn,
+html.writree .fixed.inset-0 button.border:not(.bg-amber-500):not(.bg-amber-400):not(.bg-amber-600):not(.bg-rose-600):not(.bg-rose-500):not(.bg-emerald-600):not(.bg-purple-600) {
+  height: auto;
+  min-height: 34px;
+  border-image-width: 13px 36px !important;
+  border-image-outset: 7px 0 !important;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+html.desktop .dk-btn.is-primary,
+html.writree button.bg-amber-500, html.writree button.bg-amber-400, html.writree button.bg-amber-600,
+html.writree button.bg-rose-600, html.writree button.bg-rose-500, html.writree button.bg-emerald-600, html.writree button.bg-purple-600,
+html.writree .from-amber-500.to-rose-600 {
+  min-height: 36px;
+  border-image-width: 15px 40px !important;
+  border-image-outset: 8px 0 !important;
+}
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-600,
+html.writree .fixed.inset-0 .max-w-sm button.bg-rose-500 {
+  min-height: 34px;
+  border-image-width: 14px 24px !important;
+  border-image-outset: 7px 0 !important;
+}
+html.desktop .dk-chip,
+html.writree .fixed.inset-0 button.border.border-amber-500:not(.bg-amber-500) {
+  min-height: 28px;
+  border-image-width: 12px 18px !important;
+  border-image-outset: 4px 0 !important;
+  margin: 3px 0;
+}
+html.desktop .dk-segment {
+  min-height: 36px;
+  border-image-width: 14px 28px;
+  border-image-outset: 4px 0;
+  padding: 4px 14px;
+  align-items: center;
+}
+html.desktop .dk-segment button { min-height: 26px; padding: 0 12px; }
+html.desktop .dk-segment button.is-on {
+  border-image-width: 12px 20px;
+  border-image-outset: 5px 4px;
+}
+
+/* Selected item in a segmented switch (Viết/Đọc, age rating in the side panel): a small cinnabar
+ * command token, so it stands out from the pale jade rail instead of sinking into it. */
+html.writree {
+  --tt-seg-on: url('/assets/theme/buttons/text/btn-lenh-bai-sm-normal-dark.png');
+  --tt-seg-on-hover: url('/assets/theme/buttons/text/btn-lenh-bai-sm-hover-dark.png');
+}
+html.writree.light {
+  --tt-seg-on: url('/assets/theme/buttons/text/btn-lenh-bai-sm-normal-light.png');
+  --tt-seg-on-hover: url('/assets/theme/buttons/text/btn-lenh-bai-sm-hover-light.png');
+}
+html.desktop .dk-segment button.is-on {
+  border-image: var(--tt-seg-on) 20 48 fill / 10px 24px stretch;
+  border-image-outset: 6px 6px;
+  color: #fff9e6 !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45);
+}
+html.desktop .dk-segment button.is-on:hover { border-image-source: var(--tt-seg-on-hover); }
+html.desktop .dk-segment button.is-on svg { color: #fff9e6; }
+
+/* ------------------------------------------------------------------------------------------
+ * 7. Codex round 05: writing toolbar ("văn phòng tứ bảo") and fields/cards.
+ *    Assets in /assets/theme/toolbar/ and /assets/theme/fields/, slices from their MANIFESTs.
+ * ------------------------------------------------------------------------------------------ */
+html.writree {
+  --t5-tb-bar-normal: url('/assets/theme/toolbar/tb-bar-normal-dark.png');
+  --t5-tb-tray-normal: url('/assets/theme/toolbar/tb-tray-normal-dark.png');
+  --t5-tb-key-normal: url('/assets/theme/toolbar/tb-key-normal-dark.png');
+  --t5-tb-key-hover: url('/assets/theme/toolbar/tb-key-hover-dark.png');
+  --t5-tb-key-pressed: url('/assets/theme/toolbar/tb-key-pressed-dark.png');
+  --t5-tb-key-on: url('/assets/theme/toolbar/tb-key-on-dark.png');
+  --t5-tb-key-disabled: url('/assets/theme/toolbar/tb-key-disabled-dark.png');
+  --t5-tb-slip-normal: url('/assets/theme/toolbar/tb-slip-normal-dark.png');
+  --t5-tb-slip-hover: url('/assets/theme/toolbar/tb-slip-hover-dark.png');
+  --t5-tb-slip-pressed: url('/assets/theme/toolbar/tb-slip-pressed-dark.png');
+  --t5-tb-slip-on: url('/assets/theme/toolbar/tb-slip-on-dark.png');
+  --t5-tb-counter-normal: url('/assets/theme/toolbar/tb-counter-normal-dark.png');
+  --t5-tb-seal-save-normal: url('/assets/theme/toolbar/tb-seal-save-normal-dark.png');
+  --t5-tb-seal-save-hover: url('/assets/theme/toolbar/tb-seal-save-hover-dark.png');
+  --t5-tb-seal-save-pressed: url('/assets/theme/toolbar/tb-seal-save-pressed-dark.png');
+  --t5-tb-seal-save-saved: url('/assets/theme/toolbar/tb-seal-save-saved-dark.png');
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-dark.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-dark.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-dark.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-dark.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-dark.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-dark.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-dark.png');
+  --t5-card-board-normal: url('/assets/theme/fields/card-board-normal-dark.png');
+  --t5-card-title-band-normal: url('/assets/theme/fields/card-title-band-normal-dark.png');
+  --t5-stat-tile-normal: url('/assets/theme/fields/stat-tile-normal-dark.png');
+  --t5-progress-track-normal: url('/assets/theme/fields/progress-track-normal-dark.png');
+  --t5-progress-fill-normal: url('/assets/theme/fields/progress-fill-normal-dark.png');
+  --t5-progress-cap-normal: url('/assets/theme/fields/progress-cap-normal-dark.png');
+}
+html.writree.light {
+  --t5-tb-bar-normal: url('/assets/theme/toolbar/tb-bar-normal-light.png');
+  --t5-tb-tray-normal: url('/assets/theme/toolbar/tb-tray-normal-light.png');
+  --t5-tb-key-normal: url('/assets/theme/toolbar/tb-key-normal-light.png');
+  --t5-tb-key-hover: url('/assets/theme/toolbar/tb-key-hover-light.png');
+  --t5-tb-key-pressed: url('/assets/theme/toolbar/tb-key-pressed-light.png');
+  --t5-tb-key-on: url('/assets/theme/toolbar/tb-key-on-light.png');
+  --t5-tb-key-disabled: url('/assets/theme/toolbar/tb-key-disabled-light.png');
+  --t5-tb-slip-normal: url('/assets/theme/toolbar/tb-slip-normal-light.png');
+  --t5-tb-slip-hover: url('/assets/theme/toolbar/tb-slip-hover-light.png');
+  --t5-tb-slip-pressed: url('/assets/theme/toolbar/tb-slip-pressed-light.png');
+  --t5-tb-slip-on: url('/assets/theme/toolbar/tb-slip-on-light.png');
+  --t5-tb-counter-normal: url('/assets/theme/toolbar/tb-counter-normal-light.png');
+  --t5-tb-seal-save-normal: url('/assets/theme/toolbar/tb-seal-save-normal-light.png');
+  --t5-tb-seal-save-hover: url('/assets/theme/toolbar/tb-seal-save-hover-light.png');
+  --t5-tb-seal-save-pressed: url('/assets/theme/toolbar/tb-seal-save-pressed-light.png');
+  --t5-tb-seal-save-saved: url('/assets/theme/toolbar/tb-seal-save-saved-light.png');
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-light.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-light.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-light.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-light.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-light.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-light.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-light.png');
+  --t5-card-board-normal: url('/assets/theme/fields/card-board-normal-light.png');
+  --t5-card-title-band-normal: url('/assets/theme/fields/card-title-band-normal-light.png');
+  --t5-stat-tile-normal: url('/assets/theme/fields/stat-tile-normal-light.png');
+  --t5-progress-track-normal: url('/assets/theme/fields/progress-track-normal-light.png');
+  --t5-progress-fill-normal: url('/assets/theme/fields/progress-fill-normal-light.png');
+  --t5-progress-cap-normal: url('/assets/theme/fields/progress-cap-normal-light.png');
+}
+
+/* Toolbar bar: rosewood desk edge. The wood is dark in both themes, so text on it is light. */
+html.writree .tt-tb {
+  background: transparent !important;
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-image: var(--t5-tb-bar-normal) 0 160 0 160 fill / 0 80px stretch;
+  border-image-outset: 6px 4px;
+  margin: 10px 8px 6px;
+  min-height: 46px;
+  padding-left: 54px !important;
+  padding-right: 54px !important;
+  color: #f1e7d2 !important;
+}
+html.writree .tt-tb .text-neutral-400,
+html.writree .tt-tb .text-neutral-500 { color: rgba(241, 231, 210, 0.7) !important; }
+html.writree .tt-tb .text-amber-600 { color: #f6d98b !important; }
+
+/* Trays holding a group of keys. */
+html.writree .tt-tb .tt-tb-tray {
+  background: transparent !important;
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-tb-tray-normal) 28 40 28 40 fill / 14px 20px stretch;
+  border-image-outset: 8px 4px;
+  padding: 0 6px !important;
+  gap: 2px;
+}
+
+/* Ivory keys (icon / + / −). */
+html.writree .tt-tb .tt-tb-key {
+  width: 34px;
+  height: 34px;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--t5-tb-key-normal) center / contain no-repeat !important;
+  color: #3a281b !important;
+  opacity: 1 !important;
+}
+html.writree .tt-tb .tt-tb-key svg { color: #3a281b !important; }
+html.writree .tt-tb .tt-tb-key:hover:not(:disabled) { background-image: var(--t5-tb-key-hover) !important; }
+html.writree .tt-tb .tt-tb-key:active:not(:disabled) { background-image: var(--t5-tb-key-pressed) !important; }
+html.writree .tt-tb .tt-tb-key:disabled { background-image: var(--t5-tb-key-disabled) !important; color: rgba(58, 40, 27, 0.45) !important; }
+html.writree .tt-tb .tt-tb-key:disabled svg { color: rgba(58, 40, 27, 0.45) !important; }
+
+/* Font-size counter on an ink stone. */
+html.writree .tt-tb .tt-tb-counter {
+  width: 40px;
+  height: 34px;
+  line-height: 34px;
+  padding: 0 !important;
+  background: var(--t5-tb-counter-normal) center / contain no-repeat;
+  color: #f6d98b !important;
+}
+
+/* Bamboo slips: "Tạo cảnh" and Serif / Sans / Mono (selected slip is lacquered cinnabar). */
+html.writree .tt-tb .tt-tb-slip {
+  background: transparent !important;
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-image: var(--t5-tb-slip-normal) 24 56 24 56 fill / 12px 28px stretch !important;
+  border-image-outset: 4px 0 !important;
+  min-height: 30px !important;
+  padding: 0 18px !important;
+  color: #3a281b !important;
+  text-shadow: none !important;
+  font-weight: 700;
+}
+html.writree .tt-tb .tt-tb-slip svg { color: #3a281b !important; }
+html.writree .tt-tb .tt-tb-slip:hover { border-image-source: var(--t5-tb-slip-hover) !important; }
+html.writree .tt-tb .tt-tb-slip:active { border-image-source: var(--t5-tb-slip-pressed) !important; }
+html.writree .tt-tb .tt-tb-slip.is-on {
+  border-image-source: var(--t5-tb-slip-on) !important;
+  color: #fff3d6 !important;
+}
+
+/* Save: a cinnabar seal; the label stays for screen readers, the seal shows the icon. */
+html.writree .tt-tb .tt-tb-save {
+  width: 44px;
+  height: 44px;
+  min-height: 44px !important;
+  padding: 0 !important;
+  justify-content: center;
+  border: 0 !important;
+  border-image-source: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--t5-tb-seal-save-normal) center / contain no-repeat !important;
+  color: #f6d98b !important;
+}
+html.writree .tt-tb .tt-tb-save > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+html.writree .tt-tb .tt-tb-save svg { width: 18px; height: 18px; color: #f6d98b !important; }
+html.writree .tt-tb .tt-tb-save:hover { background-image: var(--t5-tb-seal-save-hover) !important; }
+html.writree .tt-tb .tt-tb-save:active { background-image: var(--t5-tb-seal-save-pressed) !important; }
+html.writree .tt-tb .tt-tb-save.is-saved { background-image: var(--t5-tb-seal-save-saved) !important; }
+
+/* Fields: xuan paper mounted on a wood frame with bronze corners. */
+html.desktop .dk-textarea,
+html.writree .fixed.inset-0 textarea {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-field-area-normal) 40 fill / 20px stretch !important;
+  background: transparent !important;
+  padding: 22px 24px !important;
+  color: #3a281b !important;
+}
+html.writree.dark .dk-textarea,
+html.writree.dark .fixed.inset-0 textarea { color: #f1e7d2 !important; }
+html.desktop .dk-textarea:hover,
+html.writree .fixed.inset-0 textarea:hover { border-image-source: var(--t5-field-area-hover) !important; }
+html.desktop .dk-textarea:focus,
+html.writree .fixed.inset-0 textarea:focus { border-image-source: var(--t5-field-area-focus) !important; outline: none; }
+html.desktop .dk-textarea:disabled { border-image-source: var(--t5-field-area-disabled) !important; }
+html.desktop .dk-row-input,
+html.writree .fixed.inset-0 input[type='text'],
+html.writree .fixed.inset-0 input:not([type]),
+html.writree .fixed.inset-0 input[type='number'],
+html.writree .fixed.inset-0 select {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-field-line-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  border-image-outset: 4px 0 !important;
+  background-color: transparent !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  color: #3a281b !important;
+}
+html.writree.dark .fixed.inset-0 input,
+html.writree.dark .fixed.inset-0 select,
+html.writree.dark .dk-row-input { color: #f1e7d2 !important; }
+html.writree .fixed.inset-0 input:hover,
+html.desktop .dk-row-input:hover { border-image-source: var(--t5-field-line-hover) !important; }
+html.writree .fixed.inset-0 input:focus,
+html.desktop .dk-row-input:focus { border-image-source: var(--t5-field-line-focus) !important; outline: none; }
+html.writree .fixed.inset-0 ::placeholder,
+html.desktop .dk-textarea::placeholder { color: rgba(120, 100, 80, 0.85) !important; }
+html.writree.dark .fixed.inset-0 ::placeholder,
+html.writree.dark .dk-textarea::placeholder { color: rgba(241, 231, 210, 0.55) !important; }
+
+/* Right-column cards: hanging rosewood boards with a silk title band. */
+html.desktop .dk-panel-right .dk-card {
+  border: 1px solid transparent;
+  border-image: var(--t5-card-board-normal) 72 56 56 56 fill / 36px 28px 28px 28px stretch;
+  background: none;
+  backdrop-filter: none;
+  padding: 30px 24px 24px;
+  color: #f1e7d2;
+  --dk-muted: rgba(241, 231, 210, 0.72);
+  --dk-faint: rgba(241, 231, 210, 0.5);
+  --dk-text: #f1e7d2;
+}
+html.desktop .dk-panel-right .dk-card:hover { border-image-source: var(--t5-card-board-normal); }
+html.desktop .dk-panel-right .dk-card .dk-note,
+html.desktop .dk-panel-right .dk-card .dk-stat-label,
+html.desktop .dk-panel-right .dk-card p { color: rgba(241, 231, 210, 0.78); }
+html.desktop .dk-panel-right .dk-card .dk-stat-value { color: #f6d98b; }
+html.desktop .dk-panel-right .dk-card-title {
+  margin: -18px auto 12px;
+  width: fit-content;
+  min-width: 70%;
+  justify-content: center;
+  text-align: center;
+  border: 0 solid transparent;
+  border-image: var(--t5-card-title-band-normal) 0 120 0 120 fill / 0 60px stretch;
+  background: none;
+  padding: 8px 52px !important;
+  color: #f6d98b;
+}
+html.desktop .dk-panel-right .dk-card-title > span:first-child::before { display: none; }
+
+/* Stats: small jade tablets. */
+html.desktop .dk-panel-right .dk-stats > div {
+  background: var(--t5-stat-tile-normal) center / 100% 100% no-repeat;
+  padding: 18px 6px 12px;
+  min-height: 84px;
+  text-align: center;
+  align-items: center;
+}
+html.desktop .dk-panel-right .dk-stats .dk-stat-value { color: #20392f; }
+html.desktop .dk-panel-right .dk-stats .dk-stat-label { color: rgba(32, 57, 47, 0.8); }
+
+/* Progress: split bamboo groove, glowing jade ink, pearl at the head. */
+html.desktop .dk-progress {
+  height: 20px;
+  border: 0 solid transparent;
+  border-image: var(--t5-progress-track-normal) 0 48 0 48 fill / 0 24px stretch;
+  background: none;
+  overflow: visible;
+  position: relative;
+}
+html.desktop .dk-progress > div {
+  height: 100%;
+  min-width: 0;
+  background: none;
+  border: 0 solid transparent;
+  border-image: var(--t5-progress-fill-normal) 0 24 0 24 fill / 0 12px stretch;
+  position: relative;
+}
+html.desktop .dk-progress > div::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: -2px;
+  width: 24px;
+  height: 24px;
+  background: var(--t5-progress-cap-normal) center / contain no-repeat;
+}
+/* Separate, more specific rules: the minifier folds border-width/style/color back into a
+ * `border` shorthand, which would otherwise reset border-image in the same rule. */
+html.writree div.tt-tb.tt-tb {
+  border-image: var(--t5-tb-bar-normal) 0 160 0 160 fill / 0 80px stretch !important;
+  border-image-outset: 6px 4px !important;
+}
+html.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  border-image: var(--t5-tb-tray-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  border-image-outset: 8px 4px !important;
+}
+html.writree .tt-tb > div:first-child { min-width: 52px; }
+html.writree .tt-tb > div:first-child > span:not(:first-child) { display: none; }
+html.writree div.tt-tb.tt-tb { padding-left: 46px !important; padding-right: 46px !important; }
+/* The dark-theme field art (slate panel inside a wide beige frame) leaves too little room for text;
+ * use the paper version in both themes until Codex redraws it. Text on paper is ink. */
+html.writree.dark {
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-light.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-light.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-light.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-light.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-light.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-light.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-light.png');
+}
+html.writree.dark .dk-textarea,
+html.writree.dark .fixed.inset-0 textarea,
+html.writree.dark .fixed.inset-0 input,
+html.writree.dark .fixed.inset-0 select,
+html.writree.dark .dk-row-input { color: #3a281b !important; }
+html.writree.dark .fixed.inset-0 ::placeholder,
+html.writree.dark .dk-textarea::placeholder { color: rgba(90, 70, 50, 0.75) !important; }
+html.writree div.tt-tb.tt-tb { flex-wrap: nowrap !important; column-gap: 6px !important; }
+html.writree .tt-tb > div { width: auto !important; gap: 6px !important; flex-shrink: 1; }
+html.writree .tt-tb > div:first-child { flex: 0 1 auto !important; overflow: hidden; }
+html.writree .tt-tb .tt-tb-slip > span { display: inline !important; }
+@media (max-width: 1360px) {
+  html.writree .tt-tb > div:first-child { display: none; }
+  html.writree .tt-tb button.tt-tb-slip:first-child > span { display: none !important; }
+  html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 14px !important; }
+  html.writree .tt-tb .tt-tb-slip { padding: 0 12px !important; }
+}
+
+/* ---- Round 05 layout fixes: toolbar spacing, peach branch, chapter stats ---- */
+/* Peach branch sits below the writing toolbar instead of over it, and behind it. */
+html.desktop .dk-center::after {
+  top: 74px;
+  right: -10px;
+  width: 210px;
+  height: 140px;
+  z-index: 1;
+  opacity: 0.9;
+}
+html.writree div.tt-tb.tt-tb {
+  position: relative;
+  z-index: 4;
+  margin: 16px 12px 8px !important;
+  min-height: 50px;
+  padding-left: 64px !important;
+  padding-right: 64px !important;
+  column-gap: 12px !important;
+}
+html.writree .tt-tb > div { gap: 12px !important; }
+html.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  border-image-outset: 5px 6px !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+}
+html.writree .tt-tb .tt-tb-key { width: 30px; height: 30px; min-width: 30px !important; min-height: 30px !important; }
+html.writree .tt-tb .tt-tb-counter { width: 36px; height: 30px; line-height: 30px; }
+html.writree .tt-tb .tt-tb-save { width: 34px; height: 34px; min-height: 34px !important; }
+html.writree .tt-tb .tt-tb-save svg { width: 15px; height: 15px; }
+html.writree .tt-tb > div:first-child { color: #f6d98b; white-space: nowrap; }
+@media (max-width: 1360px) {
+  html.writree div.tt-tb.tt-tb { padding-left: 56px !important; padding-right: 56px !important; column-gap: 8px !important; }
+  html.writree .tt-tb > div { gap: 8px !important; }
+}
+
+/* Chapter stats: one recessed lacquer panel with three columns split by gold rules,
+ * instead of three narrow jade tablets. */
+html.desktop .dk-panel-right .dk-stats {
+  gap: 0;
+  margin: 2px 0 12px;
+  padding: 10px 4px;
+  border: 1px solid rgba(216, 178, 90, 0.55);
+  outline: 1px solid rgba(216, 178, 90, 0.18);
+  outline-offset: 3px;
+  background: linear-gradient(180deg, rgba(20, 8, 4, 0.45), rgba(20, 8, 4, 0.25));
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+html.desktop .dk-panel-right .dk-stats > div {
+  background: none;
+  min-height: 0;
+  padding: 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+html.desktop .dk-panel-right .dk-stats > div + div {
+  border-left: 1px solid;
+  border-image: linear-gradient(180deg, transparent, rgba(216, 178, 90, 0.7), transparent) 1;
+}
+html.desktop .dk-panel-right .dk-stats .dk-stat-value {
+  color: #f6d98b;
+  font-size: 22px;
+  line-height: 1.15;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+html.desktop .dk-panel-right .dk-stats .dk-stat-label {
+  color: rgba(241, 231, 210, 0.75);
+  font-size: 11px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+html.desktop .dk-panel-right .dk-progress { height: 14px; margin: 4px 6px 0; }
+html.desktop .dk-panel-right .dk-progress > div::after { width: 20px; height: 20px; top: -3px; right: -10px; }
+html.desktop .dk-panel-right .dk-card .dk-note { margin-top: 6px; font-size: 11.5px; text-align: center; }
+/* Always use the compact toolbar: the word count is already shown under the page, and
+ * "Tạo cảnh" also sits in the AI card, so the bar keeps only icons and the font slips. */
+html.writree .tt-tb > div:first-child { display: none !important; }
+html.writree .tt-tb button.tt-tb-slip:first-child > span { display: none !important; }
+html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 14px !important; }
+html.writree div.tt-tb.tt-tb { justify-content: center !important; padding-left: 70px !important; padding-right: 70px !important; column-gap: 14px !important; }
+html.writree .tt-tb > div { gap: 14px !important; justify-content: center !important; }
+html.writree .tt-tb .tt-tb-slip { padding: 0 14px !important; }
+@media (max-width: 1360px) {
+  html.writree div.tt-tb.tt-tb { padding-left: 60px !important; padding-right: 60px !important; column-gap: 10px !important; }
+  html.writree .tt-tb > div { gap: 10px !important; }
+}
+
+/* ---- Fixes after test round (toolbar fit, dark fields, theme switch, AI footer) ---- */
+/* Toolbar: exact bar height (112px art @2x = 56px), no vertical outset, so it neither spills
+ * into the writing area nor lets keys float off the wood. */
+html.writree div.tt-tb.tt-tb {
+  height: 56px;
+  min-height: 56px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  align-items: center !important;
+  border-image-outset: 0 !important;
+  margin: 14px 12px 14px !important;
+}
+html.writree .tt-tb > div { align-items: center !important; height: 100%; }
+html.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  height: 38px;
+  border-image-outset: 2px 4px !important;
+}
+
+/* Dark theme fields: the paper art is too bright at night. Until Codex delivers dark field
+ * art, every input/textarea in dark mode uses the round-02 dark field (same look as the
+ * Claude API key box), including password inputs and on hover/focus. */
+html.writree.dark .dk-textarea,
+html.writree.dark .dk-row-input,
+html.writree.dark .fixed.inset-0 textarea,
+html.writree.dark .fixed.inset-0 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.writree.dark .fixed.inset-0 select {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--tt-input) 22 fill / 11px stretch !important;
+  border-image-outset: 0 !important;
+  background: rgba(10, 14, 20, 0.55) !important;
+  background-clip: padding-box !important;
+  color: #f1e7d2 !important;
+}
+html.writree.dark .dk-textarea:hover,
+html.writree.dark .dk-row-input:hover,
+html.writree.dark .fixed.inset-0 textarea:hover,
+html.writree.dark .fixed.inset-0 input:hover,
+html.writree.dark .fixed.inset-0 select:hover { border-image-source: var(--tt-input-hover) !important; }
+html.writree.dark .dk-textarea:focus,
+html.writree.dark .dk-row-input:focus,
+html.writree.dark .fixed.inset-0 textarea:focus,
+html.writree.dark .fixed.inset-0 input:focus,
+html.writree.dark .fixed.inset-0 select:focus { border-image-source: var(--tt-input-focus) !important; outline: none; }
+html.writree.dark .fixed.inset-0 ::placeholder,
+html.writree.dark .dk-textarea::placeholder { color: rgba(241, 231, 210, 0.45) !important; }
+html.writree.dark .dk-textarea { padding: 12px 14px !important; }
+/* Light theme: password inputs (API keys) get the same paper field as text inputs. */
+html.writree.light .fixed.inset-0 input[type='password'] {
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t5-field-line-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  border-image-outset: 4px 0 !important;
+  background-color: transparent !important;
+  color: #3a281b !important;
+}
+
+/* Selected option drawn as "dark surface + amber border" (theme Sáng/Tối, similar pickers):
+ * show it as the cinnabar command token like every other selected option. */
+html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-800,
+html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-900,
+html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 {
+  border-image: var(--tt-primary) 30 80 30 80 fill / 15px 40px stretch !important;
+  border-image-outset: 8px 0 !important;
+  background: transparent !important;
+  color: #fff9e6 !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45);
+}
+html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 svg { color: #fff9e6 !important; }
+
+/* Footer under the manuscript: AI button is the jade talisman, word count in gold serif. */
+html.writree .tt-ai-foot {
+  border-top: 0 !important;
+  background: var(--tt-divider) center top / 100% 12px no-repeat;
+  padding-top: 18px !important;
+}
+html.writree .tt-ai-foot > button {
+  border-image-source: var(--tt-ai) !important;
+  color: #173246 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+html.writree .tt-ai-foot > button:hover:not(:disabled) { border-image-source: var(--tt-ai-hover) !important; }
+html.writree .tt-ai-foot > button svg { color: #173246; }
+html.writree .tt-ai-foot > div {
+  font-family: var(--font-serif) !important;
+  font-size: 13px;
+  color: var(--tt-heading) !important;
+}
+/* The small cloud in the left column's corner read as a stray mark; drop it. */
+html.desktop .dk-panel-left::after { display: none; }
+html.writree div.tt-ai-foot > button.from-amber-500 { color: #173246 !important; text-shadow: none !important; }
+html.writree div.tt-ai-foot > button.from-amber-500 svg { color: #173246 !important; }
+html.writree .fixed.inset-0 button.border.border-amber-500.text-amber-400 span,
+html.writree .fixed.inset-0 button.border.border-amber-500.bg-neutral-800 span { color: #fff9e6 !important; }
+
+/* Round 06 redo: new toolbar bar art is 1117×112 with ~150px carved caps at each end. */
+html.writree div.tt-tb.tt-tb {
+  border-image: var(--t5-tb-bar-normal) 0 150 0 150 fill / 0 75px stretch !important;
+  padding-left: 80px !important;
+  padding-right: 80px !important;
+}
+@media (max-width: 1360px) {
+  html.writree div.tt-tb.tt-tb { padding-left: 72px !important; padding-right: 72px !important; }
+}
+/* Dark fields now have their own art (dark silk on a rosewood frame): use it again. */
+html.writree.dark {
+  --t5-field-area-normal: url('/assets/theme/fields/field-area-normal-dark.png');
+  --t5-field-area-hover: url('/assets/theme/fields/field-area-hover-dark.png');
+  --t5-field-area-focus: url('/assets/theme/fields/field-area-focus-dark.png');
+  --t5-field-area-disabled: url('/assets/theme/fields/field-area-disabled-dark.png');
+  --t5-field-line-normal: url('/assets/theme/fields/field-line-normal-dark.png');
+  --t5-field-line-hover: url('/assets/theme/fields/field-line-hover-dark.png');
+  --t5-field-line-focus: url('/assets/theme/fields/field-line-focus-dark.png');
+}
+html.writree.dark .dk-textarea,
+html.writree.dark .fixed.inset-0 textarea {
+  border-image: var(--t5-field-area-normal) 40 fill / 20px stretch !important;
+  background: transparent !important;
+  padding: 18px 20px !important;
+}
+html.writree.dark .dk-row-input,
+html.writree.dark .fixed.inset-0 input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.writree.dark .fixed.inset-0 select {
+  border-image: var(--t5-field-line-normal) 28 40 28 40 fill / 14px 20px stretch !important;
+  background: transparent !important;
+  padding-left: 16px !important;
+}
+html.writree.dark .dk-textarea:hover,
+html.writree.dark .fixed.inset-0 textarea:hover { border-image-source: var(--t5-field-area-hover) !important; }
+html.writree.dark .dk-textarea:focus,
+html.writree.dark .fixed.inset-0 textarea:focus { border-image-source: var(--t5-field-area-focus) !important; }
+html.writree.dark .dk-row-input:hover,
+html.writree.dark .fixed.inset-0 input:hover,
+html.writree.dark .fixed.inset-0 select:hover { border-image-source: var(--t5-field-line-hover) !important; }
+html.writree.dark .dk-row-input:focus,
+html.writree.dark .fixed.inset-0 input:focus,
+html.writree.dark .fixed.inset-0 select:focus { border-image-source: var(--t5-field-line-focus) !important; }
+html.writree .tt-tb .tt-tb-slip {
+  border-image-slice: 24 60 24 60 fill !important;
+  border-image-width: 12px 30px !important;
+  padding: 0 24px !important;
+}
+html.writree .tt-tb button.tt-tb-slip:first-child { padding: 0 22px !important; }
+
+/* ==========================================================================================
+ * 8. Calmer pass (user feedback 2026-12-07):
+ *    - no squiggly cloud marks / cloud dividers anywhere: plain gold hairlines instead;
+ *    - writing page framed by a square double gold rule (no carved corners);
+ *    - writing toolbar = square-cornered recessed lacquer band, exactly as wide as the text
+ *      column, joined to the page; its controls are sunken wells (like the approved stats
+ *      tray) that turn cinnabar when on;
+ *    - any selected option in dialogs (amber border) shows the cinnabar token.
+ * ========================================================================================== */
+html.writree {
+  --tt-cloud: none;
+  --tt-divider: linear-gradient(transparent calc(50% - 0.5px), rgba(216, 178, 90, 0.45) calc(50% - 0.5px), rgba(216, 178, 90, 0.45) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  --tt-well: linear-gradient(180deg, rgba(12, 6, 3, 0.55), rgba(12, 6, 3, 0.3));
+  --tt-well-line: rgba(216, 178, 90, 0.5);
+  --tt-well-text: #e9d8b4;
+}
+html.writree.light {
+  --tt-divider: linear-gradient(transparent calc(50% - 0.5px), rgba(143, 106, 34, 0.45) calc(50% - 0.5px), rgba(143, 106, 34, 0.45) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+html.writree .fixed.inset-0 label.uppercase::before,
+html.writree .fixed.inset-0 .uppercase.tracking-wider > span:only-child::before,
+html.desktop .dk-section-head > span:first-child::before,
+html.desktop .dk-card-title > span:first-child::before { display: none !important; }
+
+/* Page: square double gold rule instead of the carved frame-page art. */
+html.desktop .dk-center {
+  border: 1px solid rgba(216, 178, 90, 0.7) !important;
+  border-image-source: none !important;
+  outline: 1px solid rgba(216, 178, 90, 0.25);
+  outline-offset: -6px;
+}
+html.writree.light .desktop .dk-center,
+html.writree.light.desktop .dk-center { border-color: rgba(143, 106, 34, 0.6) !important; outline-color: rgba(143, 106, 34, 0.22); }
+
+/* Toolbar band. */
+html.writree.writree div.tt-tb.tt-tb {
+  border-image-source: none !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--tt-well-line) !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #3a1610, #2a0f0b) !important;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(216, 178, 90, 0.18) !important;
+  outline: 1px solid rgba(216, 178, 90, 0.18);
+  outline-offset: 3px;
+  height: 48px;
+  min-height: 48px;
+  margin: 26px 40px 6px !important;
+  padding: 0 14px !important;
+  justify-content: space-between !important;
+  column-gap: 10px !important;
+}
+html.writree.light div.tt-tb.tt-tb {
+  background: linear-gradient(180deg, #5a2418, #47190f) !important;
+}
+html.writree .tt-tb > div { gap: 10px !important; }
+@media (max-width: 1360px) {
+  html.writree.writree div.tt-tb.tt-tb { padding: 0 10px !important; margin: 26px 28px 6px !important; }
+  html.writree .tt-tb > div { gap: 6px !important; }
+}
+
+/* Groups: no tray art, just spacing. */
+html.writree.writree .tt-tb div.tt-tb-tray.tt-tb-tray {
+  border-image-source: none !important;
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  height: auto;
+  gap: 4px !important;
+}
+
+/* Sunken wells for every control on the band. */
+html.writree .tt-tb .tt-tb-key,
+html.writree .tt-tb .tt-tb-slip,
+html.writree .tt-tb .tt-tb-save,
+html.writree .tt-tb .tt-tb-counter {
+  border-image-source: none !important;
+  border: 1px solid var(--tt-well-line) !important;
+  border-radius: 0 !important;
+  background: var(--tt-well) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+  color: var(--tt-well-text) !important;
+  text-shadow: none !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  line-height: 30px;
+}
+html.writree .tt-tb .tt-tb-key { width: 32px !important; min-width: 32px !important; }
+html.writree .tt-tb .tt-tb-counter { width: 38px !important; color: #f6d98b !important; font-family: var(--font-serif) !important; }
+html.writree .tt-tb .tt-tb-save { width: 36px !important; }
+html.writree .tt-tb .tt-tb-slip { padding: 0 14px !important; font-weight: 600; }
+html.writree .tt-tb .tt-tb-key svg,
+html.writree .tt-tb .tt-tb-slip svg,
+html.writree .tt-tb .tt-tb-save svg { color: var(--tt-well-text) !important; }
+html.writree .tt-tb .tt-tb-key:hover:not(:disabled),
+html.writree .tt-tb .tt-tb-slip:hover,
+html.writree .tt-tb .tt-tb-save:hover {
+  background: linear-gradient(180deg, rgba(60, 28, 12, 0.7), rgba(40, 18, 8, 0.5)) !important;
+  border-color: rgba(246, 217, 139, 0.85) !important;
+  color: #f6d98b !important;
+}
+html.writree .tt-tb .tt-tb-key:active:not(:disabled),
+html.writree .tt-tb .tt-tb-slip:active,
+html.writree .tt-tb .tt-tb-save:active { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8) !important; }
+html.writree .tt-tb .tt-tb-key:disabled { opacity: 0.4 !important; background: var(--tt-well) !important; }
+html.writree .tt-tb .tt-tb-key:disabled svg { color: var(--tt-well-text) !important; }
+/* "On" states: cinnabar well. */
+html.writree .tt-tb .tt-tb-slip.is-on,
+html.writree .tt-tb .tt-tb-save.is-saved {
+  background: linear-gradient(180deg, #a8341f, #7f2414) !important;
+  border-color: #f0c870 !important;
+  color: #fff3d6 !important;
+  box-shadow: inset 0 2px 6px rgba(40, 5, 0, 0.6), 0 0 6px rgba(240, 200, 112, 0.25) !important;
+}
+html.writree .tt-tb .tt-tb-save.is-saved svg { color: #fff3d6 !important; }
+
+/* Selected options in dialogs (chips, pickers): the cinnabar token, always. */
+html.writree .fixed.inset-0 button.border.border-amber-500 {
+  border-image: var(--tt-primary) 30 80 30 80 fill / 15px 40px stretch !important;
+  border-image-outset: 8px 0 !important;
+  background: transparent !important;
+  color: #fff9e6 !important;
+  text-shadow: 0 1px 1px rgba(60, 10, 0, 0.45) !important;
+  padding-left: 30px !important;
+  padding-right: 30px !important;
+}
+html.writree .fixed.inset-0 button.border.border-amber-500 span,
+html.writree .fixed.inset-0 button.border.border-amber-500 svg { color: #fff9e6 !important; }
+html.writree.writree div.tt-tb.tt-tb {
+  /* header band of the writing frame: spans the frame's inner gold rule (outline at -6px) */
+  margin: 6px 6px 10px !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  border-width: 0 0 1px 0 !important;
+}
+@media (max-width: 1360px) { html.writree.writree div.tt-tb.tt-tb { margin: 6px 6px 10px !important; } }
+/* Left column: same square double gold rule as the page (no carved corner glyphs). */
+html.desktop .dk-panel-left {
+  border: 1px solid rgba(216, 178, 90, 0.7) !important;
+  border-image-source: none !important;
+  outline: 1px solid rgba(216, 178, 90, 0.25);
+  outline-offset: -6px;
+}
+html.writree.light.desktop .dk-panel-left { border-color: rgba(143, 106, 34, 0.6) !important; outline-color: rgba(143, 106, 34, 0.22); }
+
+/* ------------------------------------------------------------------------------------------
+ * 9. Codex round 07: lacquer toolbar band, sunken wells, calm decoration.
+ *    toolbar/tb-band*.webp 1600×96 (stretched), well*.webp 520×160 / well-sq*.webp 160×160
+ *    (9-slice 24, drawn at 6px), deco/*.webp.
+ * ---------------------------------------------------------------------------------------- */
+html.writree {
+  --t7-band: url('/assets/theme/toolbar/tb-band.webp');
+  --t7-well: url('/assets/theme/toolbar/well.webp');
+  --t7-well-on: url('/assets/theme/toolbar/well-on.webp');
+  --t7-well-sq: url('/assets/theme/toolbar/well-sq.webp');
+  --t7-well-sq-on: url('/assets/theme/toolbar/well-sq-on.webp');
+  --tt-empty: url('/assets/theme/deco/empty.webp');
+  --tt-divider: url('/assets/theme/deco/divider.webp');
+}
+html.writree.light { --t7-band: url('/assets/theme/toolbar/tb-band-light.webp'); }
+
+/* Band: the art carries its own gold rules, so no CSS border. */
+html.writree.writree.writree div.tt-tb.tt-tb {
+  border-width: 0 !important;
+  background: var(--t7-band) center / 100% 100% no-repeat !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Wells: painted 9-slice. Width/style/colour and the image live in separate rules (minifier). */
+html.writree .tt-tb .tt-tb-key,
+html.writree .tt-tb .tt-tb-slip,
+html.writree .tt-tb .tt-tb-save,
+html.writree .tt-tb .tt-tb-counter {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background: none !important;
+  line-height: 20px;
+}
+html.writree.writree .tt-tb.tt-tb .tt-tb-slip,
+html.writree.writree .tt-tb.tt-tb .tt-tb-counter {
+  border-image: var(--t7-well) 24 fill / 6px stretch !important;
+}
+html.writree.writree .tt-tb.tt-tb .tt-tb-key,
+html.writree.writree .tt-tb.tt-tb .tt-tb-save {
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important;
+}
+html.writree.writree .tt-tb.tt-tb .tt-tb-slip.is-on {
+  border-image: var(--t7-well-on) 24 fill / 6px stretch !important;
+}
+html.writree.writree .tt-tb.tt-tb .tt-tb-save.is-saved {
+  border-image: var(--t7-well-sq-on) 24 fill / 6px stretch !important;
+}
+html.writree .tt-tb .tt-tb-slip { padding: 0 10px !important; }
+html.writree .tt-tb .tt-tb-key:hover:not(:disabled),
+html.writree .tt-tb .tt-tb-slip:hover,
+html.writree .tt-tb .tt-tb-save:hover {
+  background: none !important;
+  filter: brightness(1.35);
+  color: #f6d98b !important;
+}
+html.writree .tt-tb .tt-tb-key:active:not(:disabled),
+html.writree .tt-tb .tt-tb-slip:active,
+html.writree .tt-tb .tt-tb-save:active { filter: brightness(0.85); box-shadow: none !important; }
+html.writree .tt-tb .tt-tb-key:disabled { background: none !important; }
+html.writree .tt-tb .tt-tb-slip.is-on,
+html.writree .tt-tb .tt-tb-save.is-saved { background: none !important; box-shadow: none !important; border-color: transparent !important; }
+
+/* Page decoration: distant mountains and cranes low in the frame, behind the text. */
+html.desktop .dk-center { isolation: isolate; }
+html.desktop .dk-center::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 7px;
+  height: 190px;
+  background:
+    url('/assets/theme/deco/cranes.webp') 12% 18% / 180px auto no-repeat,
+    url('/assets/theme/deco/mountains.webp') center bottom / 100% auto no-repeat;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: -1;
+}
+html.writree.light .desktop .dk-center::before,
+html.writree.light.desktop .dk-center::before { opacity: 0.35; }
+/* Peach branch: the new corner branch, top-right inside the frame, under the band. */
+html.desktop .dk-center::after {
+  top: 62px;
+  right: 7px;
+  width: 200px;
+  height: 143px;
+  background: url('/assets/theme/deco/branch-corner.webp') right top / contain no-repeat;
+  transform: none;
+  opacity: 0.9;
+  z-index: 1;
+}
+/* Small cinnabar seal beside the word count under the manuscript. */
+html.writree .tt-ai-foot { position: relative; }
+html.writree .tt-ai-foot::after {
+  content: '';
+  width: 26px;
+  height: 26px;
+  margin-left: 10px;
+  background: url('/assets/theme/deco/seal.webp') center / contain no-repeat;
+  opacity: 0.85;
+  flex: none;
+}
+/* Divider art: a straight gold rule with a small jade lozenge; keep its proportions. */
+html.writree.light { --tt-divider: url('/assets/theme/deco/divider.webp'); }
+html.desktop .dk-library,
+html.desktop .dk-card-title,
+html.writree .tt-ai-foot { background-size: contain !important; }
+html.writree .tt-ai-foot { background-size: 100% 20px !important; padding-top: 22px !important; }
+html.writree .tt-ai-foot::after {
+  position: absolute;
+  right: -30px;
+  top: calc(50% + 2px);
+  margin: -12px 0 0;
+  width: 24px;
+  height: 24px;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * 10. Codex round 08: brush-ink icons replace every lucide icon (60 masks in buttons/icons/),
+ *     and the phone frames (mobile/: top bar, bottom sheet, library drawer).
+ * ---------------------------------------------------------------------------------------- */
+html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x) {
+  background-color: currentColor;
+  -webkit-mask: var(--tt-ic) center / contain no-repeat;
+  mask: var(--tt-ic) center / contain no-repeat;
+}
+html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x) > * { display: none; }
+html.writree svg.lucide-arrow-left-right { --tt-ic: url('/assets/theme/buttons/icons/arrow-left-right.png'); }
+html.writree svg.lucide-arrow-right { --tt-ic: url('/assets/theme/buttons/icons/arrow-right.png'); }
+html.writree svg.lucide-book-open { --tt-ic: url('/assets/theme/buttons/icons/read.png'); }
+html.writree svg.lucide-check { --tt-ic: url('/assets/theme/buttons/icons/check.png'); }
+html.writree svg.lucide-chevron-down { --tt-ic: url('/assets/theme/buttons/icons/chevron-down.png'); }
+html.writree svg.lucide-chevron-left { --tt-ic: url('/assets/theme/buttons/icons/chevron-left.png'); }
+html.writree svg.lucide-chevron-right { --tt-ic: url('/assets/theme/buttons/icons/chevron-right.png'); }
+html.writree svg.lucide-chevron-up { --tt-ic: url('/assets/theme/buttons/icons/chevron-up.png'); }
+html.writree svg.lucide-circle-alert { --tt-ic: url('/assets/theme/buttons/icons/alert.png'); }
+html.writree svg.lucide-circle-check { --tt-ic: url('/assets/theme/buttons/icons/check-circle.png'); }
+html.writree svg.lucide-circle-check-big { --tt-ic: url('/assets/theme/buttons/icons/check-circle.png'); }
+html.writree svg.lucide-circle-plus { --tt-ic: url('/assets/theme/buttons/icons/plus-circle.png'); }
+html.writree svg.lucide-clapperboard { --tt-ic: url('/assets/theme/buttons/icons/clapperboard.png'); }
+html.writree svg.lucide-copy { --tt-ic: url('/assets/theme/buttons/icons/copy.png'); }
+html.writree svg.lucide-download { --tt-ic: url('/assets/theme/buttons/icons/download.png'); }
+html.writree svg.lucide-external-link { --tt-ic: url('/assets/theme/buttons/icons/external-link.png'); }
+html.writree svg.lucide-eye { --tt-ic: url('/assets/theme/buttons/icons/eye.png'); }
+html.writree svg.lucide-eye-off { --tt-ic: url('/assets/theme/buttons/icons/eye-off.png'); }
+html.writree svg.lucide-file-code { --tt-ic: url('/assets/theme/buttons/icons/file-code.png'); }
+html.writree svg.lucide-file-text { --tt-ic: url('/assets/theme/buttons/icons/file-text.png'); }
+html.writree svg.lucide-flame { --tt-ic: url('/assets/theme/buttons/icons/flame.png'); }
+html.writree svg.lucide-key { --tt-ic: url('/assets/theme/buttons/icons/key.png'); }
+html.writree svg.lucide-languages { --tt-ic: url('/assets/theme/buttons/icons/languages.png'); }
+html.writree svg.lucide-layers { --tt-ic: url('/assets/theme/buttons/icons/layers.png'); }
+html.writree svg.lucide-link-2 { --tt-ic: url('/assets/theme/buttons/icons/link.png'); }
+html.writree svg.lucide-maximize-2 { --tt-ic: url('/assets/theme/buttons/icons/maximize.png'); }
+html.writree svg.lucide-menu { --tt-ic: url('/assets/theme/buttons/icons/menu.png'); }
+html.writree svg.lucide-minimize-2 { --tt-ic: url('/assets/theme/buttons/icons/minimize.png'); }
+html.writree svg.lucide-minus { --tt-ic: url('/assets/theme/buttons/icons/minus.png'); }
+html.writree svg.lucide-moon { --tt-ic: url('/assets/theme/buttons/icons/moon.png'); }
+html.writree svg.lucide-network { --tt-ic: url('/assets/theme/buttons/icons/network.png'); }
+html.writree svg.lucide-panel-left { --tt-ic: url('/assets/theme/buttons/icons/sidebar-left.png'); }
+html.writree svg.lucide-panel-right { --tt-ic: url('/assets/theme/buttons/icons/sidebar-right.png'); }
+html.writree svg.lucide-pen { --tt-ic: url('/assets/theme/buttons/icons/edit.png'); }
+html.writree svg.lucide-pen-line { --tt-ic: url('/assets/theme/buttons/icons/edit.png'); }
+html.writree svg.lucide-pencil { --tt-ic: url('/assets/theme/buttons/icons/edit.png'); }
+html.writree svg.lucide-plus { --tt-ic: url('/assets/theme/buttons/icons/plus.png'); }
+html.writree svg.lucide-redo-2 { --tt-ic: url('/assets/theme/buttons/icons/redo.png'); }
+html.writree svg.lucide-rotate-ccw { --tt-ic: url('/assets/theme/buttons/icons/rotate-ccw.png'); }
+html.writree svg.lucide-save { --tt-ic: url('/assets/theme/buttons/icons/save.png'); }
+html.writree svg.lucide-scaling { --tt-ic: url('/assets/theme/buttons/icons/scaling.png'); }
+html.writree svg.lucide-scan-search { --tt-ic: url('/assets/theme/buttons/icons/scan-search.png'); }
+html.writree svg.lucide-settings { --tt-ic: url('/assets/theme/buttons/icons/settings.png'); }
+html.writree svg.lucide-shield { --tt-ic: url('/assets/theme/buttons/icons/shield.png'); }
+html.writree svg.lucide-shield-alert { --tt-ic: url('/assets/theme/buttons/icons/alert-triangle.png'); }
+html.writree svg.lucide-shield-check { --tt-ic: url('/assets/theme/buttons/icons/shield-check.png'); }
+html.writree svg.lucide-sliders-horizontal { --tt-ic: url('/assets/theme/buttons/icons/sliders.png'); }
+html.writree svg.lucide-sliders-vertical { --tt-ic: url('/assets/theme/buttons/icons/sliders.png'); }
+html.writree svg.lucide-sparkles { --tt-ic: url('/assets/theme/buttons/icons/sparkles.png'); }
+html.writree svg.lucide-square { --tt-ic: url('/assets/theme/buttons/icons/square.png'); }
+html.writree svg.lucide-square-check-big { --tt-ic: url('/assets/theme/buttons/icons/check-square.png'); }
+html.writree svg.lucide-sun { --tt-ic: url('/assets/theme/buttons/icons/sun.png'); }
+html.writree svg.lucide-trash-2 { --tt-ic: url('/assets/theme/buttons/icons/trash.png'); }
+html.writree svg.lucide-triangle-alert { --tt-ic: url('/assets/theme/buttons/icons/alert-triangle.png'); }
+html.writree svg.lucide-undo-2 { --tt-ic: url('/assets/theme/buttons/icons/undo.png'); }
+html.writree svg.lucide-users { --tt-ic: url('/assets/theme/buttons/icons/users.png'); }
+html.writree svg.lucide-wand-sparkles { --tt-ic: url('/assets/theme/buttons/icons/wand.png'); }
+html.writree svg.lucide-x { --tt-ic: url('/assets/theme/buttons/icons/close.png'); }
+
+/* Phone: lacquer top bar, library drawer with a lacquer rail, bottom sheet on silk/paper. */
+html.writree {
+  --t8-topbar: url('/assets/theme/mobile/m-topbar.webp');
+  --t8-sheet: url('/assets/theme/mobile/m-sheet.webp');
+  --t8-drawer: url('/assets/theme/mobile/m-drawer.webp');
+}
+html.writree.light {
+  --t8-topbar: url('/assets/theme/mobile/m-topbar-light.webp');
+  --t8-sheet: url('/assets/theme/mobile/m-sheet-light.webp');
+  --t8-drawer: url('/assets/theme/mobile/m-drawer-light.webp');
+}
+html.writree:not(.desktop) header.border-b {
+  background: var(--t8-topbar) center bottom / 100% 100% no-repeat !important;
+  border-bottom-color: transparent !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+html.writree:not(.desktop) aside.fixed.top-0.left-0.bottom-0 {
+  border-style: solid !important;
+  border-width: 4px 14px 4px 4px !important;
+  border-color: transparent !important;
+  background: none !important;
+}
+html.writree.writree:not(.desktop) aside.fixed.top-0.left-0.bottom-0 {
+  border-image: var(--t8-drawer) 8 28 8 8 fill / 4px 14px 4px 4px stretch !important;
+}
+@media (max-width: 639px) {
+  html.writree.writree .fixed.inset-0 > .shadow-2xl.border:not(.max-w-sm) {
+    border-image: var(--t8-sheet) 12 fill / 6px 6px 0 6px stretch !important;
+    background: url('/assets/theme/mobile/m-sheet-handle.png') center 8px / 36px auto no-repeat !important;
+    border-radius: 0 !important;
+  }
+  html.writree .fixed.inset-0 > .shadow-2xl.border > div.w-10.h-1.rounded-full { opacity: 0; }
+}
+@media (max-width: 639px) {
+  html.writree.writree div.tt-tb.tt-tb {
+    margin: 6px 0 10px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start !important;
+  }
+  html.writree .tt-ai-foot::after { display: none; }
+}
+
+/* Dialog headers: the decorative icon tile beside the title read as a dead button; drop it. */
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b div.w-8.h-8.rounded-xl.shrink-0 { display: none !important; }
+/* "+" box (Scene Gen > other info): a square sunken well with a gold plus. */
+html.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  background: none !important;
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  color: #f0c870 !important;
+  box-shadow: none !important;
+}
+html.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box {
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important;
+  border-image-outset: 0 !important;
+}
+html.writree .fixed.inset-0 button.tt-add-box:hover { filter: brightness(1.3); }
+html.writree .fixed.inset-0 button.tt-add-box svg { color: #f0c870 !important; width: 16px; height: 16px; }
+/* Left-aligned dialog titles (Chapter setup, Chapters, Download) clear the frame's corner glyph. */
+html.writree .fixed.inset-0 > .shadow-2xl > .border-b > div.items-center:first-child:not(:only-child) { padding-left: 44px; }
+html.writree.writree.writree .fixed.inset-0 button.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box.tt-add-box {
+  border-image-slice: 24 fill !important;
+  border-image-width: 6px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: stretch !important;
+}
+
+/* Round 10: the redrawn command token is taller than the scroll; trim its outset in dialogs so a
+ * selected option sits level with its unselected neighbours. */
+html.writree .fixed.inset-0 button.bg-amber-500:not(.tt-tb-save) { border-image-outset: 5px 0 !important; box-shadow: none !important; }

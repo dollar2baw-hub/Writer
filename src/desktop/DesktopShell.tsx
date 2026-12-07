@@ -25,6 +25,7 @@ import { AppLanguage, AppThemeMode, BookProject, Chapter, MaturityRating } from 
 import { desktopBridge } from './env';
 import { APP_NAME, APP_VERSION } from '../appInfo';
 import './desktop.css';
+import '../theme/tuTien.css';
 
 const PANELS_STORAGE_KEY = 'inkbound_desktop_panels_v1';
 const RATINGS: MaturityRating[] = ['PG', '13+', '18+', '21+'];

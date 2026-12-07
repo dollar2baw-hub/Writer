@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   X,
-  BookOpen,
   Plus,
   Trash2,
   Users,
@@ -250,29 +249,17 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
 
           {/* Modal Header */}
           <div
-            className={`flex items-center justify-between px-5 py-4 border-b shrink-0 ${
+            className={`relative flex items-center justify-end px-5 py-4 border-b shrink-0 ${
               isLight ? 'border-neutral-200 bg-neutral-50/80' : 'border-neutral-800 bg-neutral-950/60'
             }`}
           >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
-                <BookOpen className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold">
-                  {isNew
-                    ? (lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story')
-                    : (lang === 'vi' ? 'Thiết lập truyện' : 'Story Setup')}
-                </h2>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  {isNew
-                    ? (lang === 'vi' ? 'Nhập thông tin tác phẩm mới' : 'Enter your new story information')
-                    : (lang === 'vi' ? 'Chỉnh sửa thông tin tác phẩm' : 'Modify story information')}
-                </p>
-              </div>
-            </div>
+            <h2 className="absolute inset-x-0 text-center text-base font-bold pointer-events-none">
+              {isNew
+                ? (lang === 'vi' ? 'Tạo truyện mới' : 'Create New Story')
+                : (lang === 'vi' ? 'Thiết lập truyện' : 'Story Setup')}
+            </h2>
 
-            <div className="flex items-center gap-2">
+            <div className="relative flex items-center gap-2">
               <button
                 type="button"
                 onClick={onClose}
@@ -397,15 +384,6 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block">
                   {lang === 'vi' ? 'Độ tuổi độc giả' : 'Age Rating'}
                 </span>
-                <span className="text-[10px] text-neutral-400">
-                  {maturityRating === '21+'
-                    ? (lang === 'vi' ? 'Trần trụi, 21+' : '21+ Uncensored')
-                    : maturityRating === '18+'
-                    ? (lang === 'vi' ? 'Trưởng thành, 18+' : '18+ Mature')
-                    : maturityRating === '13+'
-                    ? (lang === 'vi' ? 'Thiếu niên, 13+' : '13+ Teen')
-                    : (lang === 'vi' ? 'Đại chúng, PG' : 'PG General')}
-                </span>
               </div>
 
               {/* Compact buttons: PG / 13+ / 18+ / 21+ */}
@@ -462,11 +440,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
               </div>
 
               {/* Characters list: click to expand / edit all info */}
-              {characters.length === 0 ? (
-                <p className="text-[11px] text-neutral-400 italic py-1">
-                  {lang === 'vi' ? 'Chưa có nhân vật nào. Bấm "+ Thêm nhân vật" để tạo.' : 'No characters yet.'}
-                </p>
-              ) : (
+              {characters.length === 0 ? null : (
                 <div className="grid grid-cols-1 @min-[640px]:grid-cols-2 gap-2">
                   {characters.map((c) => {
                     const isSelected = selectedCharId === c.id;
@@ -735,13 +709,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
                   )}
                 </div>
 
-                {savedRelationships.length === 0 ? (
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-                    {lang === 'vi'
-                      ? 'Chưa có mối quan hệ nào. Mở sơ đồ, nối các nhân vật rồi bấm "Thêm vào truyện" để AI dùng làm dữ kiện khi tạo cảnh.'
-                      : 'No relationships yet. Open the map, link characters, then press "Add to story" so the AI uses them as facts.'}
-                  </p>
-                ) : (
+                {savedRelationships.length === 0 ? null : (
                   <div className="space-y-1.5">
                     {savedRelationships.map((link) => {
                       const info = describeRelationship(link, savedBook?.characters || [], lang);

@@ -214,7 +214,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
       */}
       {!isFullscreen && (
         <div
-          className={`border-b select-none transition-colors z-20 shrink-0 px-2 @min-[640px]:px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 ${
+          className={`tt-tb border-b select-none transition-colors z-20 shrink-0 px-2 @min-[640px]:px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 ${
             isLight
               ? 'bg-neutral-50/95 border-neutral-200 text-neutral-800'
               : 'bg-neutral-900/95 border-neutral-800 text-neutral-200'
@@ -238,7 +238,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenSceneGen}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/15 to-rose-500/15 hover:from-amber-500/25 hover:to-rose-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer min-h-[36px] whitespace-nowrap shrink-0"
+                className="tt-tb-slip flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/15 to-rose-500/15 hover:from-amber-500/25 hover:to-rose-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer min-h-[36px] whitespace-nowrap shrink-0"
                 title={lang === 'vi' ? 'Tạo cảnh với AI' : 'Generate Scene with AI'}
               >
                 <Clapperboard className="w-3.5 h-3.5 text-amber-500" />
@@ -248,25 +248,25 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
             {/* [+/ số/ - : kích cỡ hiển thị của văn bản] */}
             <div
-              className={`flex items-center rounded-xl p-0.5 border ${
+              className={`tt-tb-tray flex items-center rounded-xl p-0.5 border ${
                 isLight ? 'bg-white border-neutral-300' : 'bg-neutral-950 border-neutral-800'
               }`}
             >
               <button
                 type="button"
                 onClick={() => handleChangeFontSize(2)}
-                className="px-2 py-1 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-amber-500 cursor-pointer min-h-[32px] min-w-[28px]"
+                className="tt-tb-key px-2 py-1 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-amber-500 cursor-pointer min-h-[32px] min-w-[28px]"
                 title={lang === 'vi' ? 'Tăng cỡ chữ (+)' : 'Increase font size (+)'}
               >
                 +
               </button>
-              <span className="px-1.5 text-xs font-mono font-bold text-amber-500 min-w-[24px] text-center">
+              <span className="tt-tb-counter px-1.5 text-xs font-mono font-bold text-amber-500 min-w-[24px] text-center">
                 {fontSize}
               </span>
               <button
                 type="button"
                 onClick={() => handleChangeFontSize(-2)}
-                className="px-2 py-1 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-amber-500 cursor-pointer min-h-[32px] min-w-[28px]"
+                className="tt-tb-key px-2 py-1 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-amber-500 cursor-pointer min-h-[32px] min-w-[28px]"
                 title={lang === 'vi' ? 'Giảm cỡ chữ (-)' : 'Decrease font size (-)'}
               >
                 -
@@ -275,16 +275,16 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
             {/* [fonts: hiện trực tiếp 3 font chữ là Serif, Sans và Mono - để đổi font] */}
             <div
-              className={`flex items-center rounded-xl p-0.5 border ${
+              className={`tt-tb-tray flex items-center rounded-xl p-0.5 border ${
                 isLight ? 'bg-white border-neutral-300' : 'bg-neutral-950 border-neutral-800'
               }`}
             >
               <button
                 type="button"
                 onClick={() => handleChangeFont('serif')}
-                className={`px-2 py-1 text-xs rounded-lg font-serif transition-colors cursor-pointer min-h-[32px] ${
+                className={`tt-tb-slip px-2 py-1 text-xs rounded-lg font-serif transition-colors cursor-pointer min-h-[32px] ${
                   font === 'serif'
-                    ? 'bg-amber-500 text-neutral-950 font-bold shadow-2xs'
+                    ? 'is-on bg-amber-500 text-neutral-950 font-bold shadow-2xs'
                     : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
                 }`}
               >
@@ -293,9 +293,9 @@ export const EditorView: React.FC<EditorViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleChangeFont('sans')}
-                className={`px-2 py-1 text-xs rounded-lg font-sans transition-colors cursor-pointer min-h-[32px] ${
+                className={`tt-tb-slip px-2 py-1 text-xs rounded-lg font-sans transition-colors cursor-pointer min-h-[32px] ${
                   font === 'sans'
-                    ? 'bg-amber-500 text-neutral-950 font-bold shadow-2xs'
+                    ? 'is-on bg-amber-500 text-neutral-950 font-bold shadow-2xs'
                     : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
                 }`}
               >
@@ -304,9 +304,9 @@ export const EditorView: React.FC<EditorViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleChangeFont('mono')}
-                className={`px-2 py-1 text-xs rounded-lg font-mono transition-colors cursor-pointer min-h-[32px] ${
+                className={`tt-tb-slip px-2 py-1 text-xs rounded-lg font-mono transition-colors cursor-pointer min-h-[32px] ${
                   font === 'mono'
-                    ? 'bg-amber-500 text-neutral-950 font-bold shadow-2xs'
+                    ? 'is-on bg-amber-500 text-neutral-950 font-bold shadow-2xs'
                     : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
                 }`}
               >
@@ -318,7 +318,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
           <div className="order-2 @min-[640px]:order-3 flex items-center gap-1.5 @min-[640px]:gap-2 shrink-0">
             {/* [hoàn tác/ làm lại] */}
             <div
-              className={`flex items-center rounded-xl p-0.5 border ${
+              className={`tt-tb-tray flex items-center rounded-xl p-0.5 border ${
                 isLight ? 'bg-white border-neutral-300' : 'bg-neutral-950 border-neutral-800'
               }`}
             >
@@ -326,7 +326,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 type="button"
                 onClick={handleUndo}
                 disabled={historyIndex <= 0}
-                className="p-1.5 text-neutral-600 dark:text-neutral-400 hover:text-amber-500 disabled:opacity-30 disabled:hover:text-neutral-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
+                className="tt-tb-key p-1.5 text-neutral-600 dark:text-neutral-400 hover:text-amber-500 disabled:opacity-30 disabled:hover:text-neutral-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
                 title={t.undoTooltip}
                 aria-label="Undo"
               >
@@ -336,7 +336,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 type="button"
                 onClick={handleRedo}
                 disabled={historyIndex >= history.length - 1}
-                className="p-1.5 text-neutral-600 dark:text-neutral-400 hover:text-amber-500 disabled:opacity-30 disabled:hover:text-neutral-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
+                className="tt-tb-key p-1.5 text-neutral-600 dark:text-neutral-400 hover:text-amber-500 disabled:opacity-30 disabled:hover:text-neutral-400 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
                 title={t.redoTooltip}
                 aria-label="Redo"
               >
@@ -348,9 +348,9 @@ export const EditorView: React.FC<EditorViewProps> = ({
             <button
               type="button"
               onClick={handleManualSave}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer min-h-[36px] active:scale-95 ${
+              className={`tt-tb-save flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer min-h-[36px] active:scale-95 ${
                 isSavedRecently
-                  ? 'bg-emerald-500 text-neutral-950 font-bold shadow-xs'
+                  ? 'is-saved bg-emerald-500 text-neutral-950 font-bold shadow-xs'
                   : 'bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-xs'
               }`}
               title={lang === 'vi' ? 'Lưu nội dung (Ctrl+S)' : 'Save chapter (Ctrl+S)'}
@@ -372,7 +372,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             <button
               type="button"
               onClick={onToggleFullscreen}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center ${
+              className={`tt-tb-key tt-tb-key-solo p-2 rounded-xl border transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center ${
                 isLight
                   ? 'bg-white hover:bg-neutral-100 border-neutral-300 text-neutral-700'
                   : 'bg-neutral-950 hover:bg-neutral-800 border-neutral-800 text-neutral-300'
@@ -437,7 +437,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
           {/* Quick AI Continue Button at bottom of manuscript */}
           {onTriggerAiContinue && (
-            <div className="py-4 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between gap-3 mt-4">
+            <div className="tt-ai-foot py-4 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between gap-3 mt-4">
               <button
                 type="button"
                 onClick={() => onTriggerAiContinue()}
