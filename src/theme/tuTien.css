@@ -1719,3 +1719,115 @@ html.writree .tt-ai-foot::after {
   width: 24px;
   height: 24px;
 }
+
+/* ------------------------------------------------------------------------------------------
+ * 10. Codex round 08: brush-ink icons replace every lucide icon (60 masks in buttons/icons/),
+ *     and the phone frames (mobile/: top bar, bottom sheet, library drawer).
+ * ---------------------------------------------------------------------------------------- */
+html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x) {
+  background-color: currentColor;
+  -webkit-mask: var(--tt-ic) center / contain no-repeat;
+  mask: var(--tt-ic) center / contain no-repeat;
+}
+html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x) > * { display: none; }
+html.writree svg.lucide-arrow-left-right { --tt-ic: url('/assets/theme/buttons/icons/arrow-left-right.png'); }
+html.writree svg.lucide-arrow-right { --tt-ic: url('/assets/theme/buttons/icons/arrow-right.png'); }
+html.writree svg.lucide-book-open { --tt-ic: url('/assets/theme/buttons/icons/read.png'); }
+html.writree svg.lucide-check { --tt-ic: url('/assets/theme/buttons/icons/check.png'); }
+html.writree svg.lucide-chevron-down { --tt-ic: url('/assets/theme/buttons/icons/chevron-down.png'); }
+html.writree svg.lucide-chevron-left { --tt-ic: url('/assets/theme/buttons/icons/chevron-left.png'); }
+html.writree svg.lucide-chevron-right { --tt-ic: url('/assets/theme/buttons/icons/chevron-right.png'); }
+html.writree svg.lucide-chevron-up { --tt-ic: url('/assets/theme/buttons/icons/chevron-up.png'); }
+html.writree svg.lucide-circle-alert { --tt-ic: url('/assets/theme/buttons/icons/alert.png'); }
+html.writree svg.lucide-circle-check { --tt-ic: url('/assets/theme/buttons/icons/check-circle.png'); }
+html.writree svg.lucide-circle-check-big { --tt-ic: url('/assets/theme/buttons/icons/check-circle.png'); }
+html.writree svg.lucide-circle-plus { --tt-ic: url('/assets/theme/buttons/icons/plus-circle.png'); }
+html.writree svg.lucide-clapperboard { --tt-ic: url('/assets/theme/buttons/icons/clapperboard.png'); }
+html.writree svg.lucide-copy { --tt-ic: url('/assets/theme/buttons/icons/copy.png'); }
+html.writree svg.lucide-download { --tt-ic: url('/assets/theme/buttons/icons/download.png'); }
+html.writree svg.lucide-external-link { --tt-ic: url('/assets/theme/buttons/icons/external-link.png'); }
+html.writree svg.lucide-eye { --tt-ic: url('/assets/theme/buttons/icons/eye.png'); }
+html.writree svg.lucide-eye-off { --tt-ic: url('/assets/theme/buttons/icons/eye-off.png'); }
+html.writree svg.lucide-file-code { --tt-ic: url('/assets/theme/buttons/icons/file-code.png'); }
+html.writree svg.lucide-file-text { --tt-ic: url('/assets/theme/buttons/icons/file-text.png'); }
+html.writree svg.lucide-flame { --tt-ic: url('/assets/theme/buttons/icons/flame.png'); }
+html.writree svg.lucide-key { --tt-ic: url('/assets/theme/buttons/icons/key.png'); }
+html.writree svg.lucide-languages { --tt-ic: url('/assets/theme/buttons/icons/languages.png'); }
+html.writree svg.lucide-layers { --tt-ic: url('/assets/theme/buttons/icons/layers.png'); }
+html.writree svg.lucide-link-2 { --tt-ic: url('/assets/theme/buttons/icons/link.png'); }
+html.writree svg.lucide-maximize-2 { --tt-ic: url('/assets/theme/buttons/icons/maximize.png'); }
+html.writree svg.lucide-menu { --tt-ic: url('/assets/theme/buttons/icons/menu.png'); }
+html.writree svg.lucide-minimize-2 { --tt-ic: url('/assets/theme/buttons/icons/minimize.png'); }
+html.writree svg.lucide-minus { --tt-ic: url('/assets/theme/buttons/icons/minus.png'); }
+html.writree svg.lucide-moon { --tt-ic: url('/assets/theme/buttons/icons/moon.png'); }
+html.writree svg.lucide-network { --tt-ic: url('/assets/theme/buttons/icons/network.png'); }
+html.writree svg.lucide-panel-left { --tt-ic: url('/assets/theme/buttons/icons/sidebar-left.png'); }
+html.writree svg.lucide-panel-right { --tt-ic: url('/assets/theme/buttons/icons/sidebar-right.png'); }
+html.writree svg.lucide-pen { --tt-ic: url('/assets/theme/buttons/icons/edit.png'); }
+html.writree svg.lucide-pen-line { --tt-ic: url('/assets/theme/buttons/icons/edit.png'); }
+html.writree svg.lucide-pencil { --tt-ic: url('/assets/theme/buttons/icons/edit.png'); }
+html.writree svg.lucide-plus { --tt-ic: url('/assets/theme/buttons/icons/plus.png'); }
+html.writree svg.lucide-redo-2 { --tt-ic: url('/assets/theme/buttons/icons/redo.png'); }
+html.writree svg.lucide-rotate-ccw { --tt-ic: url('/assets/theme/buttons/icons/rotate-ccw.png'); }
+html.writree svg.lucide-save { --tt-ic: url('/assets/theme/buttons/icons/save.png'); }
+html.writree svg.lucide-scaling { --tt-ic: url('/assets/theme/buttons/icons/scaling.png'); }
+html.writree svg.lucide-scan-search { --tt-ic: url('/assets/theme/buttons/icons/scan-search.png'); }
+html.writree svg.lucide-settings { --tt-ic: url('/assets/theme/buttons/icons/settings.png'); }
+html.writree svg.lucide-shield { --tt-ic: url('/assets/theme/buttons/icons/shield.png'); }
+html.writree svg.lucide-shield-alert { --tt-ic: url('/assets/theme/buttons/icons/alert-triangle.png'); }
+html.writree svg.lucide-shield-check { --tt-ic: url('/assets/theme/buttons/icons/shield-check.png'); }
+html.writree svg.lucide-sliders-horizontal { --tt-ic: url('/assets/theme/buttons/icons/sliders.png'); }
+html.writree svg.lucide-sliders-vertical { --tt-ic: url('/assets/theme/buttons/icons/sliders.png'); }
+html.writree svg.lucide-sparkles { --tt-ic: url('/assets/theme/buttons/icons/sparkles.png'); }
+html.writree svg.lucide-square { --tt-ic: url('/assets/theme/buttons/icons/square.png'); }
+html.writree svg.lucide-square-check-big { --tt-ic: url('/assets/theme/buttons/icons/check-square.png'); }
+html.writree svg.lucide-sun { --tt-ic: url('/assets/theme/buttons/icons/sun.png'); }
+html.writree svg.lucide-trash-2 { --tt-ic: url('/assets/theme/buttons/icons/trash.png'); }
+html.writree svg.lucide-triangle-alert { --tt-ic: url('/assets/theme/buttons/icons/alert-triangle.png'); }
+html.writree svg.lucide-undo-2 { --tt-ic: url('/assets/theme/buttons/icons/undo.png'); }
+html.writree svg.lucide-users { --tt-ic: url('/assets/theme/buttons/icons/users.png'); }
+html.writree svg.lucide-wand-sparkles { --tt-ic: url('/assets/theme/buttons/icons/wand.png'); }
+html.writree svg.lucide-x { --tt-ic: url('/assets/theme/buttons/icons/close.png'); }
+
+/* Phone: lacquer top bar, library drawer with a lacquer rail, bottom sheet on silk/paper. */
+html.writree {
+  --t8-topbar: url('/assets/theme/mobile/m-topbar.webp');
+  --t8-sheet: url('/assets/theme/mobile/m-sheet.webp');
+  --t8-drawer: url('/assets/theme/mobile/m-drawer.webp');
+}
+html.writree.light {
+  --t8-topbar: url('/assets/theme/mobile/m-topbar-light.webp');
+  --t8-sheet: url('/assets/theme/mobile/m-sheet-light.webp');
+  --t8-drawer: url('/assets/theme/mobile/m-drawer-light.webp');
+}
+html.writree:not(.desktop) header.border-b {
+  background: var(--t8-topbar) center bottom / 100% 100% no-repeat !important;
+  border-bottom-color: transparent !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+html.writree:not(.desktop) aside.fixed.top-0.left-0.bottom-0 {
+  border-style: solid !important;
+  border-width: 4px 14px 4px 4px !important;
+  border-color: transparent !important;
+  background: none !important;
+}
+html.writree.writree:not(.desktop) aside.fixed.top-0.left-0.bottom-0 {
+  border-image: var(--t8-drawer) 8 28 8 8 fill / 4px 14px 4px 4px stretch !important;
+}
+@media (max-width: 639px) {
+  html.writree.writree .fixed.inset-0 > .shadow-2xl.border:not(.max-w-sm) {
+    border-image: var(--t8-sheet) 12 fill / 6px 6px 0 6px stretch !important;
+    background: url('/assets/theme/mobile/m-sheet-handle.png') center 8px / 36px auto no-repeat !important;
+    border-radius: 0 !important;
+  }
+  html.writree .fixed.inset-0 > .shadow-2xl.border > div.w-10.h-1.rounded-full { opacity: 0; }
+}
+@media (max-width: 639px) {
+  html.writree.writree div.tt-tb.tt-tb {
+    margin: 6px 0 10px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start !important;
+  }
+  html.writree .tt-ai-foot::after { display: none; }
+}

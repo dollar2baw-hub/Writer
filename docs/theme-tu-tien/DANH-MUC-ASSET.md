@@ -22,6 +22,8 @@ Cập nhật: 2026-12-07, sau đợt 07. Giao diện máy tính coi như hoàn t
 
 ## Mức cần thật sự (rà lại theo code, 2026-12-07)
 
+> **Cập nhật sau đợt 08:** toàn bộ 34 mục "Cần" đã xong và đã gắn: 60 icon nét bút (`buttons/icons/`) thay hết icon lucide, cộng khung điện thoại (`mobile/m-topbar*`, `m-sheet*`, `m-drawer*`). Còn lại chỉ là 8 mục "Nên có".
+
 60 mục M-xx bên dưới là danh sách **đầy đủ nhất có thể**. Sau khi đối chiếu với code, chỉ một phần thật sự cần:
 
 - **Cần (34 ảnh):**
