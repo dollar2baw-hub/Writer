@@ -138,4 +138,4 @@ Mỗi giai đoạn: Codex và Claude có thể làm song song (Claude dùng plac
 | Đợt | Brief | Người làm | Trạng thái |
 |---|---|---|---|
 | (cũ) | `docs/codex-ui-thuy-mac.md` trên máy | Codex | Bị loại 2026-12-07: đơn sắc, không đúng yêu cầu có màu |
-| 01 | [handoffs/01-codex-nen-tang.md](handoffs/01-codex-nen-tang.md) | Codex | Chờ bắt đầu (làm lại từ đầu) |
+| 01 | [handoffs/01-codex-nen-tang.md](handoffs/01-codex-nen-tang.md) | Codex | Đã nộp; 7/18 đạt, 11 cần sửa — xem [reviews/01-review.md](reviews/01-review.md) |
