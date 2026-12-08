@@ -247,7 +247,7 @@ export const RelationshipMapModal: React.FC<RelationshipMapModalProps> = ({
               <h2 className="text-sm font-bold truncate">
                 {tr('Mối quan hệ', 'Relationships')} · {book.title}
               </h2>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug line-clamp-2 @min-[640px]:line-clamp-1">
+              <p className="tt-rel-hint text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug line-clamp-2 @min-[640px]:line-clamp-1">
                 {isTouch
                   ? tr(
                       'Chọn nhân vật, chạm biểu tượng nối rồi chạm nhân vật thứ hai. Chạm vào nhãn trên đường nối để thêm thông tin.',

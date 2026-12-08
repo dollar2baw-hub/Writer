@@ -87,7 +87,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       {/* Top Reading Sub-bar */}
       {!isFullscreen && (
         <div
-          className={`border-b select-none transition-colors z-20 shrink-0 px-2.5 @min-[640px]:px-4 py-2 flex items-center justify-between gap-2 ${
+          className={`tt-rb border-b select-none transition-colors z-20 shrink-0 px-2.5 @min-[640px]:px-4 py-2 flex items-center justify-between gap-2 ${
             isLight
               ? 'bg-neutral-50/95 border-neutral-200 text-neutral-800'
               : 'bg-neutral-900/95 border-neutral-800 text-neutral-200'
@@ -110,7 +110,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenDownloadModal}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs transition-colors cursor-pointer min-h-[36px] ${
+                className={`tt-rb-key flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs transition-colors cursor-pointer min-h-[36px] ${
                   isLight
                     ? 'bg-neutral-100 hover:bg-neutral-200 border-neutral-300 text-neutral-800'
                     : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 text-neutral-200'
@@ -126,7 +126,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             <button
               type="button"
               onClick={onSwitchToWriteMode}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs transition-colors cursor-pointer min-h-[36px]"
+              className="tt-rb-key is-on flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs transition-colors cursor-pointer min-h-[36px]"
               title={lang === 'vi' ? 'Chuyển sang chế độ viết' : 'Switch to Write Mode'}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             <button
               type="button"
               onClick={onToggleFullscreen}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center ${
+              className={`tt-rb-key p-2 rounded-xl border transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center ${
                 isLight
                   ? 'bg-white hover:bg-neutral-100 border-neutral-300 text-neutral-700'
                   : 'bg-neutral-950 hover:bg-neutral-800 border-neutral-800 text-neutral-300'
@@ -214,7 +214,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               <button
                 type="button"
                 onClick={onPreviousChapter}
-                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer min-h-[44px] ${
+                className={`tt-rb-nav flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer min-h-[44px] ${
                   isLight
                     ? 'bg-neutral-100 hover:bg-neutral-200 border-neutral-300 text-neutral-800'
                     : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 text-neutral-200'

@@ -2035,3 +2035,81 @@ html.writree:not(.desktop) { -webkit-tap-highlight-color: transparent; }
   html.writree:not(.desktop) .fixed.inset-0 .tt-age-row { flex-wrap: wrap; }
   html.writree:not(.desktop) .fixed.inset-0 .tt-age-row > .grid { width: 100%; gap: 6px; }
 }
+
+/* ---- 11c. Phone: top bar centred on its lacquer (the gold rule takes the bottom 7 px),
+ *      reading toolbar like the writing one, soft shadows that follow the art ---- */
+@media (max-width: 767px) {
+  html.writree.writree:not(.desktop) header.border-b > div:first-child {
+    height: 62px !important;
+    padding-top: 0 !important;
+    padding-bottom: 7px !important;
+  }
+  /* Reading toolbar: same band and wells as the writing toolbar. */
+  html.writree.writree.writree.writree:not(.desktop) div.tt-rb.tt-rb {
+    background: none !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    border-image: var(--t7-band) 2 150 2 150 fill / 0 stretch !important;
+    padding: 8px 10px 10px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  }
+  html.writree.writree:not(.desktop) .tt-rb.tt-rb > div:first-child,
+  html.writree.writree:not(.desktop) .tt-rb.tt-rb > div:first-child span { color: #f1e7d2 !important; }
+  html.writree.writree:not(.desktop) .tt-rb.tt-rb > div:first-child span.font-bold { color: #f6d98b !important; }
+}
+html.writree.writree.writree:not(.desktop) .tt-rb button.tt-rb-key,
+html.writree.writree.writree:not(.desktop) main button.tt-rb-nav {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important;
+  border-image-outset: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #efe3c8 !important;
+  padding: 0 10px !important;
+  min-height: 40px;
+  min-width: 40px;
+}
+html.writree.writree.writree:not(.desktop) .tt-rb button.tt-rb-key.is-on {
+  border-image: var(--t7-well-on) 24 fill / 6px stretch !important;
+  color: #fff6e2 !important;
+}
+html.writree:not(.desktop) .tt-rb button.tt-rb-key svg,
+html.writree:not(.desktop) main button.tt-rb-nav svg { color: inherit !important; }
+/* Plaque buttons: a rectangular box-shadow showed the button's box around the transparent art. */
+html.writree.writree:not(.desktop) button:is(.bg-amber-500, .bg-amber-400, .bg-amber-600, .bg-rose-600, .bg-rose-500, .bg-emerald-600, .bg-purple-600),
+html.writree.writree:not(.desktop) .from-amber-500.to-rose-600 {
+  box-shadow: none !important;
+}
+html.writree.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .border-t button,
+html.writree.writree:not(.desktop) aside button.from-amber-500.to-rose-600,
+html.writree.writree:not(.desktop) main button.bg-amber-500 {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+/* Phone: toast under the top bar, so it never covers a dialog's footer buttons. */
+@media (max-width: 767px) {
+  html.writree:not(.desktop) .toast-safe {
+    top: calc(var(--sat, 0px) + 72px);
+    bottom: auto;
+  }
+  /* Relationships: title only (the long how-to line crowded the header next to the ornament). */
+  html.writree:not(.desktop) .fixed.inset-0 .tt-rel-hint { display: none; }
+  html.writree:not(.desktop) .fixed.inset-0 > .shadow-2xl > .border-b h2.truncate { padding-right: 56px; }
+}
+/* Fullscreen "exit" chip: a square well like the toolbar keys. */
+html.writree.writree.writree:not(.desktop) button.float-safe-tr {
+  border-style: solid !important;
+  border-width: 6px !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  border-image: var(--t7-well-sq) 24 fill / 6px stretch !important;
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: #efe3c8 !important;
+  padding: 6px !important;
+}
+html.writree:not(.desktop) button.float-safe-tr svg { color: inherit !important; }

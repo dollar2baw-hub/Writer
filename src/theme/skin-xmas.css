@@ -58,5 +58,7 @@ html.skin-xmas.skin-xmas.writree .fixed.inset-0 button.bg-amber-500 { border-ima
 /* Phone, light mode: the toolbar band is pale snow, so the word count goes dark red. */
 @media (max-width: 767px) {
   html.skin-xmas.skin-xmas.light:not(.desktop) .tt-tb.tt-tb > div:first-child,
-  html.skin-xmas.skin-xmas.light:not(.desktop) .tt-tb.tt-tb > div:first-child > span { color: #7a1424 !important; }
+  html.skin-xmas.skin-xmas.light:not(.desktop) .tt-tb.tt-tb > div:first-child > span,
+  html.skin-xmas.skin-xmas.skin-xmas.light:not(.desktop) .tt-rb.tt-rb > div:first-child,
+  html.skin-xmas.skin-xmas.skin-xmas.light:not(.desktop) .tt-rb.tt-rb > div:first-child span { color: #7a1424 !important; }
 }
