@@ -1724,12 +1724,20 @@ html.writree .tt-ai-foot::after {
  * 10. Codex round 08: brush-ink icons replace every lucide icon (60 masks in buttons/icons/),
  *     and the phone frames (mobile/: top bar, bottom sheet, library drawer).
  * ---------------------------------------------------------------------------------------- */
-html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x) {
+html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x, .lucide-messages-square, .lucide-paperclip, .lucide-folder-open, .lucide-send, .lucide-square-pen, .lucide-bookmark-plus, .lucide-refresh-cw, .lucide-image) {
   background-color: currentColor;
   -webkit-mask: var(--tt-ic) center / contain no-repeat;
   mask: var(--tt-ic) center / contain no-repeat;
 }
-html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x) > * { display: none; }
+html.writree svg:is(.lucide-arrow-left-right, .lucide-arrow-right, .lucide-book-open, .lucide-check, .lucide-chevron-down, .lucide-chevron-left, .lucide-chevron-right, .lucide-chevron-up, .lucide-circle-alert, .lucide-circle-check, .lucide-circle-check-big, .lucide-circle-plus, .lucide-clapperboard, .lucide-copy, .lucide-download, .lucide-external-link, .lucide-eye, .lucide-eye-off, .lucide-file-code, .lucide-file-text, .lucide-flame, .lucide-key, .lucide-languages, .lucide-layers, .lucide-link-2, .lucide-maximize-2, .lucide-menu, .lucide-minimize-2, .lucide-minus, .lucide-moon, .lucide-network, .lucide-panel-left, .lucide-panel-right, .lucide-pen, .lucide-pen-line, .lucide-pencil, .lucide-plus, .lucide-redo-2, .lucide-rotate-ccw, .lucide-save, .lucide-scaling, .lucide-scan-search, .lucide-settings, .lucide-shield, .lucide-shield-alert, .lucide-shield-check, .lucide-sliders-horizontal, .lucide-sliders-vertical, .lucide-sparkles, .lucide-square, .lucide-square-check-big, .lucide-sun, .lucide-trash-2, .lucide-triangle-alert, .lucide-undo-2, .lucide-users, .lucide-wand-sparkles, .lucide-x, .lucide-messages-square, .lucide-paperclip, .lucide-folder-open, .lucide-send, .lucide-square-pen, .lucide-bookmark-plus, .lucide-refresh-cw, .lucide-image) > * { display: none; }
+html.writree svg.lucide-messages-square { --tt-ic: url('/assets/theme/buttons/icons/messages-square.png'); }
+html.writree svg.lucide-paperclip { --tt-ic: url('/assets/theme/buttons/icons/paperclip.png'); }
+html.writree svg.lucide-folder-open { --tt-ic: url('/assets/theme/buttons/icons/folder-open.png'); }
+html.writree svg.lucide-send { --tt-ic: url('/assets/theme/buttons/icons/send.png'); }
+html.writree svg.lucide-square-pen { --tt-ic: url('/assets/theme/buttons/icons/square-pen.png'); }
+html.writree svg.lucide-bookmark-plus { --tt-ic: url('/assets/theme/buttons/icons/bookmark-plus.png'); }
+html.writree svg.lucide-refresh-cw { --tt-ic: url('/assets/theme/buttons/icons/refresh-cw.png'); }
+html.writree svg.lucide-image { --tt-ic: url('/assets/theme/buttons/icons/image.png'); }
 html.writree svg.lucide-arrow-left-right { --tt-ic: url('/assets/theme/buttons/icons/arrow-left-right.png'); }
 html.writree svg.lucide-arrow-right { --tt-ic: url('/assets/theme/buttons/icons/arrow-right.png'); }
 html.writree svg.lucide-book-open { --tt-ic: url('/assets/theme/buttons/icons/read.png'); }
@@ -2117,8 +2125,8 @@ html.writree:not(.desktop) button.float-safe-tr svg { color: inherit !important;
 /* ------------------------------------------------------------------------------------------
  * 12. AI chat box ("Đàm đạo", desktop only; layout in src/desktop/chat/chat.css).
  * Sits in the right column, so its cards are the same rosewood boards. Replies are written on
- * xuan paper in ink; the author's lines are cinnabar slips. Avatar = the seal, empty state = the
- * scroll illustration, until the chat art from brief 11 lands in /assets/theme/chat/.
+ * xuan paper in ink; the author's lines are cinnabar slips. Avatar and empty-state art: Codex
+ * round 11 (chat/, built by scripts/build-chat-art.py).
  * ------------------------------------------------------------------------------------------ */
 html.desktop .dk-chat {
   --chat-ai-bg: rgba(247, 240, 224, 0.96);
@@ -2126,8 +2134,8 @@ html.desktop .dk-chat {
   --chat-user-bg: linear-gradient(180deg, rgba(166, 52, 36, 0.94), rgba(128, 34, 24, 0.94));
   --chat-user-text: #fbeedd;
   --chat-line: rgba(216, 178, 90, 0.55);
-  --chat-avatar: var(--tt-seal);
-  --chat-emblem: var(--tt-empty);
+  --chat-avatar: url('/assets/theme/chat/avatar.png');
+  --chat-emblem: url('/assets/theme/chat/empty.webp');
   width: 452px;
 }
 html.desktop .dk-chat .dk-card { margin-bottom: 10px; }
@@ -2173,13 +2181,14 @@ html.desktop .dk-chat-md strong { color: #5b1e14; }
 html.desktop .dk-chat-md blockquote { border-left-color: #b8432f; }
 html.desktop .dk-chat-msg.is-assistant .dk-chat-actions button:hover { background: rgba(90, 60, 30, 0.12); }
 html.desktop .dk-chat-avatar {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 0;
   margin-top: 2px;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
 }
-html.desktop .dk-chat-emblem { width: 220px; height: 150px; margin-bottom: 4px; }
+html.desktop .dk-chat-emblem { width: 280px; height: 150px; margin-bottom: 8px; flex-shrink: 0; }
+html.desktop .dk-chat-empty { padding-top: 16px; }
 html.desktop .dk-chat-empty .dk-btn { justify-content: flex-start; padding-left: 26px; }
 html.desktop .dk-chat-drop { border-color: #f0c86a; border-radius: 4px; font-family: var(--font-serif); }
 html.desktop .dk-chat-total { color: rgba(241, 231, 210, 0.7) !important; }
