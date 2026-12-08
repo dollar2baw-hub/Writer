@@ -221,6 +221,25 @@ export default function App() {
     showToast(lang === 'vi' ? 'Đã thêm mối quan hệ vào truyện' : 'Relationships added to the story');
   };
 
+  // Chat box "Add to story notes": the text is appended to the story's Notes (Story setup), which
+  // every writing call sends to the AI.
+  const handleAddStoryNote = (text: string) => {
+    if (!currentBook || !text.trim()) return;
+    const bookId = currentBook.id;
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === bookId
+          ? {
+              ...b,
+              notes: [b.notes?.trim(), text.trim()].filter(Boolean).join('\n\n'),
+              updatedAt: new Date().toISOString().split('T')[0],
+            }
+          : b
+      )
+    );
+    showToast(lang === 'vi' ? 'Đã thêm vào ghi chú truyện' : 'Added to story notes');
+  };
+
   // Android back leaves fullscreen first (sheets and the drawer register themselves)
   useBackHandler(isFullscreen, () => setIsFullscreen(false));
 
@@ -704,6 +723,7 @@ export default function App() {
           onOpenSceneGen={() => setIsSceneGenOpen(true)}
           onOpenDownload={() => setIsDownloadModalOpen(true)}
           onOpenSettings={() => setIsSettingsOpen(true)}
+          onAddStoryNote={handleAddStoryNote}
         >
           {pageView}
         </DesktopShell>
