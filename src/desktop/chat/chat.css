@@ -1,0 +1,240 @@
+/* AI chat box (desktop only). Base layout; the skins (tuTien.css section 12, skin-xmas) dress it. */
+
+.dk-chat {
+  --chat-ai-bg: var(--dk-page);
+  --chat-ai-text: var(--dk-text);
+  --chat-user-bg: var(--dk-accent-soft);
+  --chat-user-text: var(--dk-text);
+  --chat-line: var(--dk-line);
+  width: 440px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  user-select: text;
+}
+.dk-chat .dk-card { flex-shrink: 0; }
+.dk-chat .dk-chat-main {
+  flex: 1 1 auto;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+.dk-chat-main .dk-chat-head-row { margin-bottom: 10px; flex-shrink: 0; }
+
+.dk-chat-head-row { display: flex; align-items: center; gap: 6px; }
+.dk-chat-select {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--chat-line);
+  background: var(--dk-page);
+  color: var(--dk-text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+.dk-chat-select option { background: var(--dk-panel); color: var(--dk-text); }
+
+/* Material */
+.dk-chat-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 140px;
+  overflow-y: auto;
+  margin-bottom: 8px;
+}
+.dk-chat-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 6px 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--chat-line);
+  font-size: 12px;
+}
+.dk-chat-source > svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.85; }
+.dk-chat-source-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-chat-source-meta { flex-shrink: 0; font-size: 11px; opacity: 0.7; }
+.dk-chat-source.is-error .dk-chat-source-meta { color: var(--dk-danger); opacity: 1; }
+.dk-chat-source.is-loading { opacity: 0.7; }
+.dk-chat-source button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+}
+.dk-chat-source button:hover { opacity: 1; background: var(--dk-hover); }
+.dk-chat-source button svg { width: 13px; height: 13px; }
+.dk-chat-tools { display: flex; align-items: center; gap: 6px; }
+.dk-chat-total { font-size: 11px; opacity: 0.7; }
+.dk-chat-tools .dk-chat-send { margin-left: auto; width: auto; min-width: 104px; }
+
+/* Conversation */
+.dk-chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 2px 4px;
+}
+.dk-chat-empty {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.dk-chat-emblem {
+  align-self: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 6px;
+  background: var(--chat-emblem, none) center / contain no-repeat;
+}
+.dk-chat-msg { display: flex; gap: 8px; align-items: flex-start; }
+.dk-chat-msg.is-user { justify-content: flex-end; }
+.dk-chat-avatar {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--chat-avatar, var(--dk-accent-soft)) center / contain no-repeat;
+}
+.dk-chat-bubble {
+  max-width: 88%;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.dk-chat-msg.is-assistant .dk-chat-bubble {
+  flex: 1;
+  max-width: none;
+  padding: 4px 2px 0;
+  background: none;
+  color: var(--chat-ai-text);
+}
+.dk-chat-msg.is-user .dk-chat-bubble {
+  background: var(--chat-user-bg);
+  color: var(--chat-user-text);
+  border-top-right-radius: 3px;
+}
+.dk-chat-msg.is-error .dk-chat-bubble { color: var(--chat-error, var(--dk-danger)); }
+.dk-chat-plain { white-space: pre-wrap; }
+
+.dk-chat-md > :first-child { margin-top: 0; }
+.dk-chat-md > :last-child { margin-bottom: 0; }
+.dk-chat-md p, .dk-chat-md ul, .dk-chat-md ol, .dk-chat-md blockquote, .dk-chat-md pre { margin: 0 0 8px; }
+.dk-chat-md ul, .dk-chat-md ol { padding-left: 18px; }
+.dk-chat-md ul { list-style: disc; }
+.dk-chat-md ol { list-style: decimal; }
+.dk-chat-md li { margin: 2px 0; }
+.dk-chat-md h3, .dk-chat-md h4, .dk-chat-md h5, .dk-chat-md h6 {
+  margin: 12px 0 6px;
+  font-family: var(--font-serif, serif);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.dk-chat-md code { padding: 0 4px; border-radius: 3px; background: var(--dk-hover); font-size: 12.5px; }
+.dk-chat-md pre { padding: 8px 10px; border-radius: 6px; background: var(--dk-hover); white-space: pre-wrap; font-size: 12.5px; }
+.dk-chat-md blockquote { padding-left: 10px; border-left: 2px solid var(--chat-line); opacity: 0.9; }
+.dk-chat-md hr { border: 0; border-top: 1px solid var(--chat-line); margin: 10px 0; }
+
+.dk-chat-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 6px;
+}
+.dk-chat-model { margin-right: auto; font-size: 10.5px; opacity: 0.55; }
+.dk-chat-actions button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.dk-chat-actions button:hover { opacity: 1; background: var(--dk-hover); }
+.dk-chat-actions svg { width: 14px; height: 14px; }
+
+.dk-chat-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.dk-chat-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  animation: dk-chat-dot 1.2s infinite ease-in-out;
+}
+.dk-chat-typing i:nth-child(2) { animation-delay: 0.15s; }
+.dk-chat-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dk-chat-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 0.9; transform: translateY(-3px); }
+}
+
+/* Composer */
+.dk-chat-compose { display: flex; flex-direction: column; gap: 8px; }
+.dk-chat-compose .dk-textarea { min-height: 64px; max-height: 220px; }
+.dk-chat-compose .dk-chat-source-list { margin-bottom: 0; max-height: 96px; }
+
+.dk-chat-drop {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--dk-accent);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Title follows the skin: "Đàm đạo" (tu tiên), "Trò chuyện" (Christmas). */
+.dk-chat-name-xmas { display: none; }
+html.skin-xmas .dk-chat-name-xmas { display: inline; }
+html.skin-xmas .dk-chat-name-tt { display: none; }
+
+/* Proposed story-setup change: preview card inside the reply. */
+.dk-chat-update {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--chat-line);
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.07);
+  font-size: 12.5px;
+}
+.dk-chat-update.is-pending { opacity: 0.75; font-style: italic; }
+.dk-chat-update.is-dismissed { opacity: 0.6; }
+.dk-chat-update-title { font-weight: 700; margin-bottom: 6px; font-family: var(--font-serif, serif); }
+.dk-chat-update ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.dk-chat-update li { display: flex; gap: 6px; padding: 2px 0; line-height: 1.45; }
+.dk-chat-update li > span { flex-shrink: 0; width: 12px; font-weight: 700; text-align: center; }
+.dk-chat-update li.is-add > span { color: #2f7a4f; }
+.dk-chat-update li.is-edit > span { color: #b8432f; }
+.dk-chat-update li.is-skip { opacity: 0.55; text-decoration: line-through; }
+.dk-chat-update-actions { display: flex; gap: 8px; }
+.dk-chat-update-actions .dk-btn { flex: 1; }
+.dk-chat-update-state { display: flex; align-items: center; gap: 6px; font-weight: 600; opacity: 0.8; }
+.dk-chat-update-state svg { width: 14px; height: 14px; }

@@ -34,6 +34,7 @@ import { syncSystemBars } from './native/systemBars';
 import { applyUiScale, loadUiScale, saveUiScale } from './utils/uiScale';
 import { isDesktop } from './desktop/env';
 import { DesktopShell } from './desktop/DesktopShell';
+import { applyStoryUpdate, type StoryUpdate } from './desktop/chat/storyUpdate';
 import { RelationshipMapModal } from './components/RelationshipMapModal';
 import { buildRelationshipsContext } from './utils/relationships';
 import type { ChapterMemory, Character, RelationshipMap } from './types/story';
@@ -219,6 +220,33 @@ export default function App() {
       )
     );
     showToast(lang === 'vi' ? 'Đã thêm mối quan hệ vào truyện' : 'Relationships added to the story');
+  };
+
+  // Chat box "Add to story notes": the text is appended to the story's Notes (Story setup), which
+  // every writing call sends to the AI.
+  const handleAddStoryNote = (text: string) => {
+    if (!currentBook || !text.trim()) return;
+    const bookId = currentBook.id;
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === bookId
+          ? {
+              ...b,
+              notes: [b.notes?.trim(), text.trim()].filter(Boolean).join('\n\n'),
+              updatedAt: new Date().toISOString().split('T')[0],
+            }
+          : b
+      )
+    );
+    showToast(lang === 'vi' ? 'Đã thêm vào ghi chú truyện' : 'Added to story notes');
+  };
+
+  // Chat box "Apply": a setup change the chat model proposed and the author confirmed.
+  const handleApplyStoryUpdate = (update: StoryUpdate) => {
+    if (!currentBook) return;
+    const bookId = currentBook.id;
+    setBooks((prev) => prev.map((b) => (b.id === bookId ? applyStoryUpdate(b, update) : b)));
+    showToast(lang === 'vi' ? 'Đã cập nhật thiết lập truyện' : 'Story setup updated');
   };
 
   // Android back leaves fullscreen first (sheets and the drawer register themselves)
@@ -704,6 +732,8 @@ export default function App() {
           onOpenSceneGen={() => setIsSceneGenOpen(true)}
           onOpenDownload={() => setIsDownloadModalOpen(true)}
           onOpenSettings={() => setIsSettingsOpen(true)}
+          onAddStoryNote={handleAddStoryNote}
+          onApplyStoryUpdate={handleApplyStoryUpdate}
         >
           {pageView}
         </DesktopShell>

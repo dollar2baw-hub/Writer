@@ -6,6 +6,7 @@ import {
   Clapperboard,
   Download,
   Eye,
+  MessagesSquare,
   Moon,
   Network,
   PanelLeft,
@@ -24,6 +25,8 @@ import {
 import { AppLanguage, AppThemeMode, BookProject, Chapter, MaturityRating } from '../types/story';
 import { desktopBridge } from './env';
 import { APP_NAME, APP_VERSION } from '../appInfo';
+import { ChatPanel } from './chat/ChatPanel';
+import type { StoryUpdate } from './chat/storyUpdate';
 import './desktop.css';
 import '../theme/tuTien.css';
 
@@ -35,6 +38,8 @@ const countWords = (text?: string) => (text ? text.trim().split(/\s+/).filter(Bo
 interface PanelState {
   left: boolean;
   right: boolean;
+  /** AI chat box; takes the right column's place while open. */
+  chat?: boolean;
 }
 
 function loadPanels(): PanelState {
@@ -77,6 +82,10 @@ interface DesktopShellProps {
   onOpenChapterSetup: (autoScan: boolean) => void;
   onOpenDownload: () => void;
   onOpenSettings: () => void;
+  /** Chat box "Add to story notes": appends text to the story's Notes. */
+  onAddStoryNote: (text: string) => void;
+  /** Chat box "Apply": writes a setup change the model proposed into the current story. */
+  onApplyStoryUpdate: (update: StoryUpdate) => void;
   /** The page itself (editor or reader). */
   children: React.ReactNode;
 }
@@ -108,6 +117,8 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   onOpenChapterSetup,
   onOpenDownload,
   onOpenSettings,
+  onAddStoryNote,
+  onApplyStoryUpdate,
   children,
 }) => {
   const vi = lang === 'vi';
@@ -118,6 +129,8 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   const togglePanel = (side: keyof PanelState) =>
     setPanels((prev) => {
       const next = { ...prev, [side]: !prev[side] };
+      // The chat box and the assistant column share the right side: opening one shows it.
+      if (side === 'right' && next.right) next.chat = false;
       try {
         localStorage.setItem(PANELS_STORAGE_KEY, JSON.stringify(next));
       } catch {
@@ -219,6 +232,9 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
     } else if (key === 'enter') {
       e.preventDefault();
       runAiContinue();
+    } else if (key === 'l' && !e.shiftKey) {
+      e.preventDefault();
+      togglePanel('chat');
     } else if (key === 'g' && e.shiftKey) {
       e.preventDefault();
       if (currentBook) onOpenSceneGen();
@@ -326,7 +342,15 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
         </button>
         <button
           type="button"
-          className={`dk-icon-btn ${panels.right ? 'is-on' : ''}`}
+          className={`dk-icon-btn ${panels.chat ? 'is-on' : ''}`}
+          onClick={() => togglePanel('chat')}
+          title={tr('Đàm đạo với AI (Ctrl+L)', 'AI chat (Ctrl+L)')}
+        >
+          <MessagesSquare />
+        </button>
+        <button
+          type="button"
+          className={`dk-icon-btn ${panels.right && !panels.chat ? 'is-on' : ''}`}
           onClick={() => togglePanel('right')}
           title={tr('Ẩn/hiện trợ lý (Ctrl+J)', 'Toggle assistant (Ctrl+J)')}
         >
@@ -541,8 +565,17 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
           )}
         </div>
 
-        {/* RIGHT: assistant */}
-        {panels.right && (
+        {/* RIGHT: AI chat box (desktop only), or the assistant column */}
+        {panels.chat && (
+          <ChatPanel
+            lang={lang}
+            book={currentBook}
+            onClose={() => togglePanel('chat')}
+            onAddStoryNote={onAddStoryNote}
+            onApplyStoryUpdate={onApplyStoryUpdate}
+          />
+        )}
+        {panels.right && !panels.chat && (
           <aside className="dk-panel dk-panel-right">
             <section className="dk-card">
               <div className="dk-card-title">{tr('Trợ lý AI', 'AI assistant')}</div>
@@ -681,6 +714,8 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                 <kbd>Ctrl S</kbd>
                 <span>{tr('Ẩn/hiện cột trái · phải', 'Toggle left · right panel')}</span>
                 <kbd>Ctrl B · J</kbd>
+                <span>{tr('Đàm đạo với AI', 'AI chat')}</span>
+                <kbd>Ctrl L</kbd>
                 <span>{tr('Chế độ tập trung', 'Focus mode')}</span>
                 <kbd>F11</kbd>
               </div>
