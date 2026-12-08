@@ -29,6 +29,7 @@ import {
   type ChatSource,
 } from './sources';
 import { Markdown } from './Markdown';
+import { describeUpdate, splitReply, type StoryUpdate } from './storyUpdate';
 import './chat.css';
 
 /**
@@ -44,6 +45,8 @@ interface ChatMessage {
   error?: boolean;
   /** Names of the sources attached when the message was sent (shown under the message). */
   sources?: string[];
+  /** What the author did with the setup change proposed in this reply. */
+  update?: 'applied' | 'dismissed';
 }
 
 interface ChatPanelProps {
@@ -52,6 +55,8 @@ interface ChatPanelProps {
   onClose: () => void;
   /** "Add to story notes": appends the text to the story's Notes, which the AI reads when writing. */
   onAddStoryNote: (text: string) => void;
+  /** Writes a setup change the model proposed (after the author pressed Apply). */
+  onApplyStoryUpdate: (update: StoryUpdate) => void;
 }
 
 const MODEL_KEY = 'writree_chat_model_v1';
@@ -88,7 +93,7 @@ function saveHistory(bookId: string, messages: ChatMessage[]) {
 
 const formatChars = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
 
-export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAddStoryNote }) => {
+export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAddStoryNote, onApplyStoryUpdate }) => {
   const vi = lang === 'vi';
   const tr = (v: string, e: string) => (vi ? v : e);
   const bookId = book?.id || '_none';
@@ -317,7 +322,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
 
   const copy = async (m: ChatMessage) => {
     try {
-      await navigator.clipboard.writeText(m.text);
+      await navigator.clipboard.writeText(splitReply(m.text).body);
       setCopiedId(m.id);
       setTimeout(() => setCopiedId((id) => (id === m.id ? null : id)), 1500);
     } catch {
@@ -325,8 +330,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
     }
   };
 
+  const setUpdateState = (id: string, update: ChatMessage['update']) =>
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, update } : m)));
+
   const saveNote = (m: ChatMessage) => {
-    onAddStoryNote(m.text.trim());
+    onAddStoryNote(splitReply(m.text).body.trim());
     setSavedId(m.id);
     setTimeout(() => setSavedId((id) => (id === m.id ? null : id)), 2000);
   };
@@ -495,41 +503,91 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
               ))}
             </div>
           ) : (
-            messages.map((m) => (
-              <div key={m.id} className={`dk-chat-msg is-${m.role} ${m.error ? 'is-error' : ''}`}>
-                {m.role === 'assistant' && <div className="dk-chat-avatar" aria-hidden="true" />}
-                <div className="dk-chat-bubble">
-                  {m.role === 'assistant' ? (
-                    m.text ? (
-                      <div className="dk-chat-md">
-                        <Markdown text={m.text} />
-                      </div>
+            messages.map((m) => {
+              const isLast = m === messages[messages.length - 1];
+              const reply = m.role === 'assistant' && !m.error ? splitReply(m.text) : null;
+              const shown = reply ? reply.body : m.text;
+              const lines = reply?.update && book ? describeUpdate(book, reply.update, vi) : [];
+              const usable = lines.some((l) => l.kind !== 'skip');
+              return (
+                <div key={m.id} className={`dk-chat-msg is-${m.role} ${m.error ? 'is-error' : ''}`}>
+                  {m.role === 'assistant' && <div className="dk-chat-avatar" aria-hidden="true" />}
+                  <div className="dk-chat-bubble">
+                    {m.role === 'assistant' ? (
+                      shown || reply?.pending || reply?.update ? (
+                        <div className="dk-chat-md">
+                          <Markdown text={shown} />
+                        </div>
+                      ) : (
+                        <span className="dk-chat-typing">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      )
                     ) : (
-                      <span className="dk-chat-typing">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    )
-                  ) : (
-                    <div className="dk-chat-plain">{m.text}</div>
-                  )}
-                  {m.role === 'assistant' && m.text && !m.error && !(busy && m === messages[messages.length - 1]) && (
-                    <div className="dk-chat-actions">
-                      <span className="dk-chat-model">{m.model ? getModelInfo(m.model).short : ''}</span>
-                      <button type="button" onClick={() => void copy(m)} title={tr('Sao chép', 'Copy')}>
-                        {copiedId === m.id ? <Check /> : <Copy />}
-                      </button>
-                      {book && (
-                        <button type="button" onClick={() => saveNote(m)} title={tr('Thêm vào ghi chú truyện', 'Add to story notes')}>
-                          {savedId === m.id ? <Check /> : <BookmarkPlus />}
+                      <div className="dk-chat-plain">{m.text}</div>
+                    )}
+                    {reply?.pending && busy && isLast && (
+                      <div className="dk-chat-update is-pending">{tr('Đang soạn thay đổi thiết lập…', 'Drafting setup changes…')}</div>
+                    )}
+                    {reply?.update && book && (
+                      <div className={`dk-chat-update ${m.update ? `is-${m.update}` : ''}`}>
+                        <div className="dk-chat-update-title">{tr('Cập nhật thiết lập truyện', 'Story setup changes')}</div>
+                        <ul>
+                          {lines.map((l, i) => (
+                            <li key={i} className={`is-${l.kind}`}>
+                              <span>{l.kind === 'add' ? '+' : l.kind === 'edit' ? '✎' : '–'}</span>
+                              {l.text}
+                            </li>
+                          ))}
+                        </ul>
+                        {m.update === 'applied' ? (
+                          <div className="dk-chat-update-state">
+                            <Check />
+                            {tr('Đã áp dụng', 'Applied')}
+                          </div>
+                        ) : m.update === 'dismissed' ? (
+                          <div className="dk-chat-update-state">{tr('Đã bỏ qua', 'Dismissed')}</div>
+                        ) : (
+                          <div className="dk-chat-update-actions">
+                            <button
+                              type="button"
+                              className="dk-btn is-primary"
+                              disabled={!usable || busy}
+                              onClick={() => {
+                                onApplyStoryUpdate(reply.update!);
+                                setUpdateState(m.id, 'applied');
+                              }}
+                            >
+                              <Check />
+                              {tr('Áp dụng', 'Apply')}
+                            </button>
+                            <button type="button" className="dk-btn" onClick={() => setUpdateState(m.id, 'dismissed')}>
+                              <X />
+                              {tr('Bỏ qua', 'Dismiss')}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    {m.role === 'assistant' && m.text && !m.error && !(busy && isLast) && (
+                      <div className="dk-chat-actions">
+                        <span className="dk-chat-model">{m.model ? getModelInfo(m.model).short : ''}</span>
+                        <button type="button" onClick={() => void copy(m)} title={tr('Sao chép', 'Copy')}>
+                          {copiedId === m.id ? <Check /> : <Copy />}
                         </button>
-                      )}
-                    </div>
-                  )}
+                        {book && shown.trim() && (
+                          <button type="button" onClick={() => saveNote(m)} title={tr('Thêm vào ghi chú truyện', 'Add to story notes')}>
+                            {savedId === m.id ? <Check /> : <BookmarkPlus />}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </section>

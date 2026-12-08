@@ -26,6 +26,7 @@ import { AppLanguage, AppThemeMode, BookProject, Chapter, MaturityRating } from 
 import { desktopBridge } from './env';
 import { APP_NAME, APP_VERSION } from '../appInfo';
 import { ChatPanel } from './chat/ChatPanel';
+import type { StoryUpdate } from './chat/storyUpdate';
 import './desktop.css';
 import '../theme/tuTien.css';
 
@@ -83,6 +84,8 @@ interface DesktopShellProps {
   onOpenSettings: () => void;
   /** Chat box "Add to story notes": appends text to the story's Notes. */
   onAddStoryNote: (text: string) => void;
+  /** Chat box "Apply": writes a setup change the model proposed into the current story. */
+  onApplyStoryUpdate: (update: StoryUpdate) => void;
   /** The page itself (editor or reader). */
   children: React.ReactNode;
 }
@@ -115,6 +118,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   onOpenDownload,
   onOpenSettings,
   onAddStoryNote,
+  onApplyStoryUpdate,
   children,
 }) => {
   const vi = lang === 'vi';
@@ -568,6 +572,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
             book={currentBook}
             onClose={() => togglePanel('chat')}
             onAddStoryNote={onAddStoryNote}
+            onApplyStoryUpdate={onApplyStoryUpdate}
           />
         )}
         {panels.right && !panels.chat && (

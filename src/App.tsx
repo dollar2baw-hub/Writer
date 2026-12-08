@@ -34,6 +34,7 @@ import { syncSystemBars } from './native/systemBars';
 import { applyUiScale, loadUiScale, saveUiScale } from './utils/uiScale';
 import { isDesktop } from './desktop/env';
 import { DesktopShell } from './desktop/DesktopShell';
+import { applyStoryUpdate, type StoryUpdate } from './desktop/chat/storyUpdate';
 import { RelationshipMapModal } from './components/RelationshipMapModal';
 import { buildRelationshipsContext } from './utils/relationships';
 import type { ChapterMemory, Character, RelationshipMap } from './types/story';
@@ -238,6 +239,14 @@ export default function App() {
       )
     );
     showToast(lang === 'vi' ? 'Đã thêm vào ghi chú truyện' : 'Added to story notes');
+  };
+
+  // Chat box "Apply": a setup change the chat model proposed and the author confirmed.
+  const handleApplyStoryUpdate = (update: StoryUpdate) => {
+    if (!currentBook) return;
+    const bookId = currentBook.id;
+    setBooks((prev) => prev.map((b) => (b.id === bookId ? applyStoryUpdate(b, update) : b)));
+    showToast(lang === 'vi' ? 'Đã cập nhật thiết lập truyện' : 'Story setup updated');
   };
 
   // Android back leaves fullscreen first (sheets and the drawer register themselves)
@@ -724,6 +733,7 @@ export default function App() {
           onOpenDownload={() => setIsDownloadModalOpen(true)}
           onOpenSettings={() => setIsSettingsOpen(true)}
           onAddStoryNote={handleAddStoryNote}
+          onApplyStoryUpdate={handleApplyStoryUpdate}
         >
           {pageView}
         </DesktopShell>

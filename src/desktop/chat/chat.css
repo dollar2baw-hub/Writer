@@ -213,3 +213,26 @@
 .dk-chat-name-xmas { display: none; }
 html.skin-xmas .dk-chat-name-xmas { display: inline; }
 html.skin-xmas .dk-chat-name-tt { display: none; }
+
+/* Proposed story-setup change: preview card inside the reply. */
+.dk-chat-update {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--chat-line);
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.07);
+  font-size: 12.5px;
+}
+.dk-chat-update.is-pending { opacity: 0.75; font-style: italic; }
+.dk-chat-update.is-dismissed { opacity: 0.6; }
+.dk-chat-update-title { font-weight: 700; margin-bottom: 6px; font-family: var(--font-serif, serif); }
+.dk-chat-update ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.dk-chat-update li { display: flex; gap: 6px; padding: 2px 0; line-height: 1.45; }
+.dk-chat-update li > span { flex-shrink: 0; width: 12px; font-weight: 700; text-align: center; }
+.dk-chat-update li.is-add > span { color: #2f7a4f; }
+.dk-chat-update li.is-edit > span { color: #b8432f; }
+.dk-chat-update li.is-skip { opacity: 0.55; text-decoration: line-through; }
+.dk-chat-update-actions { display: flex; gap: 8px; }
+.dk-chat-update-actions .dk-btn { flex: 1; }
+.dk-chat-update-state { display: flex; align-items: center; gap: 6px; font-weight: 600; opacity: 0.8; }
+.dk-chat-update-state svg { width: 14px; height: 14px; }

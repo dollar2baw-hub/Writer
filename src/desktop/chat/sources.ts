@@ -3,6 +3,7 @@ import { buildRelationshipsContext } from '../../utils/relationships';
 import { apiFetch } from '../../utils/apiKey';
 import type { ChatImage } from '../../ai/chat';
 import { desktopBridge, type FolderFile } from '../env';
+import { updateInstructions } from './storyUpdate';
 
 /**
  * Reference material for the chat box: files the author attached and folders on the computer.
@@ -166,7 +167,12 @@ function storyBlock(book: BookProject, withChapters: boolean): string {
   if (book.lorebook?.length) {
     out.push(
       '## Thế giới / lore\n' +
-        book.lorebook.map((l) => `- [${l.category}] ${l.title}: ${l.summary || l.description || ''}`).join('\n')
+        book.lorebook
+          .map((l) => {
+            const head = `- [${l.category}] ${l.title}: ${l.summary || ''}`;
+            return l.description && l.description !== l.summary ? `${head}\n  ${l.description}` : head;
+          })
+          .join('\n')
     );
   }
   if (book.chapters?.length) {
@@ -225,6 +231,7 @@ Chat, answer questions, and synthesise the reference material the author attache
     return t + (text.length > limit ? '\n[…đã cắt bớt…]' : '');
   };
 
+  if (book) parts.push(updateInstructions(options.lang === 'vi'));
   if (book) parts.push(`<truyen>\n${clip(storyBlock(book, options.withChapters), 400_000)}\n</truyen>`);
 
   const docs = sources.filter((s) => s.status === 'ready').flatMap((s) =>
