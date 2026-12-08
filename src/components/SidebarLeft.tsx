@@ -35,6 +35,8 @@ interface SidebarLeftProps {
   onOpenRelationships: () => void;
   onOpenDownload: () => void;
   onOpenChapterSetup: (autoScan: boolean) => void;
+  /** Chapter open in the editor, for the "this chapter" stats (same numbers as the desktop right panel). */
+  activeChapterId?: string;
   lang: AppLanguage;
   themeMode: AppThemeMode;
 }
@@ -52,6 +54,7 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
   onOpenRelationships,
   onOpenDownload,
   onOpenChapterSetup,
+  activeChapterId,
   lang,
   themeMode,
 }) => {
@@ -59,6 +62,15 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
   const isLight = themeMode === 'light';
   const currentBook = books.find((b) => b.id === currentBookId);
   useBackHandler(isOpen, onClose);
+
+  const countWords = (text?: string) => (text ? text.trim().split(/\s+/).filter(Boolean).length : 0);
+  const activeChapter =
+    currentBook?.chapters?.find((ch) => ch.id === activeChapterId) || currentBook?.chapters?.[0];
+  const chapterWords = countWords(activeChapter?.content);
+  const chapterChars = activeChapter?.content?.length || 0;
+  const bookWords = (currentBook?.chapters || []).reduce((sum, ch) => sum + countWords(ch.content), 0);
+  const targetWords = activeChapter?.targetWords || 0;
+  const progress = targetWords > 0 ? Math.min(100, Math.round((chapterWords / targetWords) * 100)) : 0;
 
   const getMaturityBadgeStyle = (rating: MaturityRating) => {
     switch (rating) {
@@ -207,6 +219,60 @@ export const SidebarLeft: React.FC<SidebarLeftProps> = ({
                 </button>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* 2c. THÔNG TIN: số liệu chương đang mở + tóm tắt, nhân vật của truyện (như cột phải bản máy tính) */}
+        {currentBook && (
+          <div className="tt-m-info p-3 border-b border-neutral-200 dark:border-neutral-800/80 shrink-0 space-y-2.5">
+            {activeChapter && (
+              <>
+                <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 truncate">
+                  {lang === 'vi' ? 'Chương này' : 'This chapter'} · {activeChapter.title}
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  {[
+                    [chapterWords.toLocaleString(), lang === 'vi' ? 'từ' : 'words'],
+                    [chapterChars.toLocaleString(), lang === 'vi' ? 'kí tự' : 'chars'],
+                    [`${Math.max(1, Math.ceil(chapterWords / 220))}′`, lang === 'vi' ? 'phút đọc' : 'min read'],
+                  ].map(([value, label]) => (
+                    <div key={label} className="tt-m-stat py-1.5">
+                      <div className="font-serif font-bold text-base text-amber-500 leading-tight">{value}</div>
+                      <div className="text-[10px] text-neutral-500 dark:text-neutral-400">{label}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="px-1 text-[11px] text-neutral-500 dark:text-neutral-400">
+                  {targetWords > 0 && (
+                    <>
+                      <div className="tt-m-progress h-1.5 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-1.5">
+                        <div className="h-full bg-amber-500" style={{ width: `${progress}%` }} />
+                      </div>
+                      {progress}% {lang === 'vi' ? 'mục tiêu' : 'of target'} {targetWords.toLocaleString()} ·{' '}
+                    </>
+                  )}
+                  {lang === 'vi' ? 'Cả truyện' : 'Whole story'} {bookWords.toLocaleString()} {lang === 'vi' ? 'từ' : 'words'}
+                </div>
+              </>
+            )}
+            {currentBook.synopsis && (
+              <p className="px-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300 line-clamp-4 font-serif">
+                {currentBook.synopsis}
+              </p>
+            )}
+            {(currentBook.characters?.length || 0) > 0 && (
+              <div className="px-1 flex flex-wrap gap-1.5">
+                {currentBook.characters!.map((character) => (
+                  <span
+                    key={character.id}
+                    title={character.traits || undefined}
+                    className="tt-m-chip text-[11px] font-semibold px-2 py-0.5 rounded-md border border-amber-500/30 text-amber-500"
+                  >
+                    {character.name}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

@@ -1,5 +1,15 @@
 apply plugin: 'com.android.application'
 
+// Every build must carry a higher versionCode than the one installed, or Android refuses the
+// update. CI passes its run number (WRITREE_VERSION_CODE); local builds fall back to 1.
+def writreeVersionCode = (System.getenv('WRITREE_VERSION_CODE') ?: '1') as Integer
+def writreeVersionName = System.getenv('WRITREE_VERSION_NAME') ?: '1.0.CG'
+
+// One fixed release key, so a new APK installs over the old one and keeps the user's stories.
+// CI decodes it from GitHub Secrets; it is never committed (see docs/BUILD-APK.md).
+def writreeKeystore = System.getenv('WRITREE_KEYSTORE_FILE')
+def writreeSigned = writreeKeystore && file(writreeKeystore).exists()
+
 android {
     namespace = "com.inkbound.studio"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +17,8 @@ android {
         applicationId "com.inkbound.studio"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.CG"
+        versionCode writreeVersionCode
+        versionName writreeVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +26,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (writreeSigned) {
+            release {
+                storeFile file(writreeKeystore)
+                storePassword System.getenv('WRITREE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('WRITREE_KEY_ALIAS')
+                keyPassword System.getenv('WRITREE_KEY_PASSWORD') ?: System.getenv('WRITREE_KEYSTORE_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (writreeSigned) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

@@ -376,7 +376,7 @@ export const StorySetupModal: React.FC<StorySetupModalProps> = ({
 
             {/* 5. Độ tuổi độc giả: PG / 13+ / 18+ / 21+ - chỉ hiện số độ tuổi, không chiếm diện tích */}
             <div
-              className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${
+              className={`tt-age-row p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${
                 isLight ? 'bg-neutral-50/70 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
               }`}
             >

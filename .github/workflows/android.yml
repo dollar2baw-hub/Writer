@@ -11,6 +11,12 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # versionCode must grow with every build or Android refuses to install over the old app.
+      # run_number counts up for this workflow file, so keep the file name (android.yml) as is.
+      WRITREE_VERSION_CODE: ${{ github.run_number }}
+      WRITREE_VERSION_NAME: 1.0.${{ github.run_number }}
+      VITE_APP_VERSION: 1.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,12 +43,49 @@ jobs:
       - name: Build web bundle and sync into the Android project
         run: npm run android:sync
 
-      - name: Build debug APK
+      # The fixed release key lives only in GitHub Secrets (see docs/BUILD-APK.md).
+      - name: Restore signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.WRITREE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=APK chưa ký bằng key cố định::Chưa có secret WRITREE_KEYSTORE_BASE64, nên chỉ build bản debug. Bản này KHÔNG cài đè được lên bản khác. Xem docs/BUILD-APK.md."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/writree.keystore"
+          echo "WRITREE_KEYSTORE_FILE=$RUNNER_TEMP/writree.keystore" >> "$GITHUB_ENV"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build signed release APK
+        if: steps.key.outputs.signed == 'true'
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        env:
+          WRITREE_KEYSTORE_PASSWORD: ${{ secrets.WRITREE_KEYSTORE_PASSWORD }}
+          WRITREE_KEY_ALIAS: ${{ secrets.WRITREE_KEY_ALIAS }}
+          WRITREE_KEY_PASSWORD: ${{ secrets.WRITREE_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/out/Writree-v$WRITREE_VERSION_NAME.apk"
+          # Show which key signed it, so a changed key is easy to spot in the log.
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner verify --print-certs "$RUNNER_TEMP/out/Writree-v$WRITREE_VERSION_NAME.apk" | grep -i "SHA-256"
+
+      - name: Build debug APK (no signing key yet)
+        if: steps.key.outputs.signed != 'true'
+        working-directory: android
+        run: |
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out/Writree-v$WRITREE_VERSION_NAME-debug.apk"
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/writree.keystore"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Writree-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Writree-v${{ env.WRITREE_VERSION_NAME }}${{ steps.key.outputs.signed != 'true' && '-debug' || '' }}
+          path: ${{ runner.temp }}/out/*.apk
           if-no-files-found: error

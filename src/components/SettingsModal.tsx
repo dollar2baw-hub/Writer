@@ -19,7 +19,10 @@ import {
   Scaling,
   Minus,
   Plus,
+  Download,
+  RotateCcw,
 } from 'lucide-react';
+import { applyBackup, exportBackup, readBackup } from '../utils/backup';
 import { AppLanguage, AppThemeMode } from '../types/story';
 import { getTranslation } from '../i18n/translations';
 import { getCustomApiKey, setCustomApiKey, clearCustomApiKey, apiFetch } from '../utils/apiKey';
@@ -75,6 +78,43 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   }, [isOpen]);
 
   useBackHandler(isOpen, onClose);
+
+  const restoreInputRef = React.useRef<HTMLInputElement>(null);
+  const [backupMessage, setBackupMessage] = React.useState<string | null>(null);
+
+  const handleBackup = async () => {
+    try {
+      const result = await exportBackup();
+      setBackupMessage(
+        lang === 'vi'
+          ? `Đã sao lưu${result.location ? `: ${result.location}` : ''}`
+          : `Backed up${result.location ? `: ${result.location}` : ''}`
+      );
+    } catch (err) {
+      console.error('Backup failed', err);
+      setBackupMessage(lang === 'vi' ? 'Không sao lưu được' : 'Backup failed');
+    }
+  };
+
+  const handleRestoreFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const { file: backup, storyCount } = readBackup(await file.text());
+      const ok = window.confirm(
+        lang === 'vi'
+          ? `Khôi phục ${storyCount} truyện từ file này? Truyện hiện có trong app sẽ được thay bằng bản sao lưu.`
+          : `Restore ${storyCount} stories from this file? The stories now in the app will be replaced.`
+      );
+      if (!ok) return;
+      applyBackup(backup);
+      window.location.reload();
+    } catch (err) {
+      console.error('Restore failed', err);
+      setBackupMessage(lang === 'vi' ? 'File này không phải bản sao lưu Writree' : 'This is not a Writree backup file');
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -351,6 +391,50 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <Plus className="w-4 h-4" />
               </button>
             </div>
+          </div>
+
+          {/* Dữ liệu: sao lưu toàn bộ truyện ra một file, khôi phục từ file đó (dùng khi đổi máy / cài lại) */}
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 ${
+              isLight ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-950/60 border-neutral-800'
+            }`}
+          >
+            <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 min-h-[24px]">
+              <Save className="w-4 h-4 text-amber-500" />
+              <span>{lang === 'vi' ? 'Dữ liệu' : 'Data'}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleBackup}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] whitespace-nowrap flex items-center justify-center gap-1.5 ${
+                  isLight ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100' : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
+                }`}
+              >
+                <Download className="w-3.5 h-3.5" />
+                {lang === 'vi' ? 'Sao lưu' : 'Back up'}
+              </button>
+              <button
+                type="button"
+                onClick={() => restoreInputRef.current?.click()}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer min-h-[44px] whitespace-nowrap flex items-center justify-center gap-1.5 ${
+                  isLight ? 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100' : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800'
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                {lang === 'vi' ? 'Khôi phục' : 'Restore'}
+              </button>
+              <input
+                ref={restoreInputRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={handleRestoreFile}
+              />
+            </div>
+            {backupMessage && (
+              <p className="text-center text-[11px] font-semibold text-amber-500">{backupMessage}</p>
+            )}
           </div>
 
           {/* 4. API cá nhân: Nhập API riêng, lưu localStorage, dùng hạn mức riêng */}
