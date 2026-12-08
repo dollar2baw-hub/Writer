@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  BookOpen,
   BookmarkPlus,
   Check,
   Copy,
@@ -383,7 +384,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
         void addFiles(Array.from(e.dataTransfer.files || []));
       }}
     >
-      <section className="dk-card dk-chat-head">
+      <section className="dk-card dk-chat-main">
         <div className="dk-card-title">
           <span>
             <span className="dk-chat-name-tt">{tr('Đàm đạo', 'Chat')}</span>
@@ -411,86 +412,6 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
             <X />
           </button>
         </div>
-      </section>
-
-      <section className="dk-card dk-chat-sources">
-        <div className="dk-card-title">
-          <span>{tr('Tư liệu', 'Material')}</span>
-        </div>
-        {sources.length > 0 && (
-          <div className="dk-chat-source-list">
-            {sources.map((s) => (
-              <div
-                key={s.id}
-                className={`dk-chat-source is-${s.status}`}
-                title={s.path || s.name}
-              >
-                {s.kind === 'folder' ? <FolderOpen /> : s.images.length && !s.docs.length ? <ImageIcon /> : <FileText />}
-                <span className="dk-chat-source-name">{s.name}</span>
-                <span className="dk-chat-source-meta">
-                  {s.status === 'loading'
-                    ? '…'
-                    : s.status === 'error'
-                    ? s.error
-                    : s.kind === 'folder'
-                    ? `${s.docs.length + s.images.length} ${tr('tệp', 'files')}`
-                    : s.docs.length
-                    ? formatChars(sourceChars(s))
-                    : tr('ảnh', 'image')}
-                </span>
-                {s.kind === 'folder' && s.status !== 'loading' && (
-                  <button type="button" onClick={() => s.path && void loadFolder(s.path)} title={tr('Đọc lại', 'Read again')}>
-                    <RefreshCw />
-                  </button>
-                )}
-                <button type="button" onClick={() => removeSource(s.id)} title={tr('Bỏ', 'Remove')}>
-                  <X />
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-        <div className="dk-chat-source-actions">
-          <button type="button" className="dk-btn" onClick={() => fileRef.current?.click()}>
-            <Paperclip />
-            {tr('Gắn file', 'Attach')}
-          </button>
-          {canPickFolder() && (
-            <button type="button" className="dk-btn" onClick={addFolder}>
-              <FolderOpen />
-              {tr('Thư mục', 'Folder')}
-            </button>
-          )}
-        </div>
-        {book && (
-          <div className="dk-segment is-fill" title={tr('Gửi kèm cho AI', 'Sent to the AI')}>
-            <button type="button" className={!withChapters ? 'is-on' : ''} onClick={() => setWithChapters(false)}>
-              {tr('Thiết lập', 'Setup')}
-            </button>
-            <button type="button" className={withChapters ? 'is-on' : ''} onClick={() => setWithChapters(true)}>
-              {tr('Cả nội dung chương', 'Full chapters')}
-            </button>
-          </div>
-        )}
-        {totalChars > 0 && (
-          <p className="dk-note dk-chat-total">
-            {formatChars(totalChars)} {tr('kí tự tư liệu', 'characters of material')}
-          </p>
-        )}
-        <input
-          ref={fileRef}
-          type="file"
-          multiple
-          accept={ACCEPT_FILES}
-          hidden
-          onChange={(e) => {
-            void addFiles(Array.from(e.target.files || []));
-            e.target.value = '';
-          }}
-        />
-      </section>
-
-      <section className="dk-card dk-chat-log-card">
         <div className="dk-chat-log" ref={logRef}>
           {messages.length === 0 ? (
             <div className="dk-chat-empty">
@@ -593,6 +514,39 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
       </section>
 
       <section className="dk-card dk-chat-compose">
+        {sources.length > 0 && (
+          <div className="dk-chat-source-list">
+            {sources.map((s) => (
+              <div
+                key={s.id}
+                className={`dk-chat-source is-${s.status}`}
+                title={s.path || s.name}
+              >
+                {s.kind === 'folder' ? <FolderOpen /> : s.images.length && !s.docs.length ? <ImageIcon /> : <FileText />}
+                <span className="dk-chat-source-name">{s.name}</span>
+                <span className="dk-chat-source-meta">
+                  {s.status === 'loading'
+                    ? '…'
+                    : s.status === 'error'
+                    ? s.error
+                    : s.kind === 'folder'
+                    ? `${s.docs.length + s.images.length} ${tr('tệp', 'files')}`
+                    : s.docs.length
+                    ? formatChars(sourceChars(s))
+                    : tr('ảnh', 'image')}
+                </span>
+                {s.kind === 'folder' && s.status !== 'loading' && (
+                  <button type="button" onClick={() => s.path && void loadFolder(s.path)} title={tr('Đọc lại', 'Read again')}>
+                    <RefreshCw />
+                  </button>
+                )}
+                <button type="button" onClick={() => removeSource(s.id)} title={tr('Bỏ', 'Remove')}>
+                  <X />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
         <textarea
           ref={inputRef}
           className="dk-textarea"
@@ -607,22 +561,54 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ lang, book, onClose, onAdd
           }}
           placeholder={tr('Hỏi về truyện hoặc tư liệu…', 'Ask about the story or material…')}
         />
-        {busy ? (
-          <button type="button" className="dk-btn" onClick={stop}>
-            <Square />
-            {tr('Dừng', 'Stop')}
+        <div className="dk-chat-tools">
+          <button type="button" className="dk-icon-btn is-small" onClick={() => fileRef.current?.click()} title={tr('Gắn file', 'Attach files')}>
+            <Paperclip />
           </button>
-        ) : (
-          <button
-            type="button"
-            className="dk-btn is-primary"
-            onClick={() => void send()}
-            disabled={!input.trim() || loadingSources}
-          >
-            <Send />
-            {tr('Gửi', 'Send')}
-          </button>
-        )}
+          {canPickFolder() && (
+            <button type="button" className="dk-icon-btn is-small" onClick={addFolder} title={tr('Chọn thư mục tư liệu', 'Pick a material folder')}>
+              <FolderOpen />
+            </button>
+          )}
+          {book && (
+            <button
+              type="button"
+              className={`dk-icon-btn is-small ${withChapters ? 'is-on' : ''}`}
+              onClick={() => setWithChapters((v) => !v)}
+              title={withChapters ? tr('Đang gửi kèm cả nội dung chương', 'Sending full chapter text') : tr('Gửi kèm cả nội dung chương', 'Also send full chapter text')}
+            >
+              <BookOpen />
+            </button>
+          )}
+          {totalChars > 0 && <span className="dk-chat-total">{formatChars(totalChars)}</span>}
+          {busy ? (
+            <button type="button" className="dk-btn dk-chat-send" onClick={stop}>
+              <Square />
+              {tr('Dừng', 'Stop')}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="dk-btn is-primary dk-chat-send"
+              onClick={() => void send()}
+              disabled={!input.trim() || loadingSources}
+            >
+              <Send />
+              {tr('Gửi', 'Send')}
+            </button>
+          )}
+        </div>
+        <input
+          ref={fileRef}
+          type="file"
+          multiple
+          accept={ACCEPT_FILES}
+          hidden
+          onChange={(e) => {
+            void addFiles(Array.from(e.target.files || []));
+            e.target.value = '';
+          }}
+        />
       </section>
       {dragging && <div className="dk-chat-drop">{tr('Thả file vào đây', 'Drop files here')}</div>}
     </aside>

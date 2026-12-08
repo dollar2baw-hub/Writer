@@ -65,25 +65,20 @@ html.skin-xmas.skin-xmas.writree .fixed.inset-0 button.bg-amber-500 { border-ima
 
 /* Chat box: snow-white reply cards with red ink, pine-green slips for the author's lines. */
 html.skin-xmas.skin-xmas.desktop .dk-chat {
-  --chat-ai-bg: #fffaf3;
-  --chat-ai-text: #3a2420;
+  --chat-ai-text: #fff3e2;
   --chat-user-bg: linear-gradient(180deg, #2f7a4f, #215c3b);
   --chat-user-text: #fff8f0;
   --chat-line: rgba(196, 40, 48, 0.45);
-}
-html.skin-xmas.skin-xmas.desktop .dk-chat-msg.is-assistant .dk-chat-bubble {
-  border-radius: 12px;
-  border-top-left-radius: 4px;
-  box-shadow: 0 2px 6px rgba(60, 0, 10, 0.3), inset 0 0 0 3px #fffaf3, inset 0 0 0 4px rgba(196, 40, 48, 0.3);
 }
 html.skin-xmas.skin-xmas.desktop .dk-chat-msg.is-user .dk-chat-bubble {
   border-radius: 12px;
   border-top-right-radius: 4px;
   border-color: rgba(255, 220, 150, 0.6);
 }
-html.skin-xmas.skin-xmas.desktop .dk-chat-md :is(h3, h4, h5, h6) { color: #b3202c; }
-html.skin-xmas.skin-xmas.desktop .dk-chat-md strong { color: #8a1620; }
-html.skin-xmas.skin-xmas.desktop .dk-chat-md blockquote { border-left-color: #2f7a4f; }
+html.skin-xmas.skin-xmas.desktop .dk-chat-md :is(h3, h4, h5, h6) { color: #ffd77a; }
+html.skin-xmas.skin-xmas.desktop .dk-chat-md strong { color: #ffe9b8; }
+html.skin-xmas.skin-xmas.desktop .dk-chat-md blockquote { border-left-color: #6fcf97; }
+html.skin-xmas.skin-xmas.desktop .dk-chat-update { border-color: rgba(255, 215, 122, 0.5); }
 html.skin-xmas.skin-xmas.desktop .dk-chat-select,
 html.skin-xmas.skin-xmas.desktop .dk-chat-source {
   border-color: rgba(255, 220, 150, 0.5);

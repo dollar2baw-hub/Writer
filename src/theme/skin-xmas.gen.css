@@ -2354,8 +2354,8 @@ html.skin-xmas.writree.writree.writree:not(.desktop) button.float-safe-tr {
 html.skin-xmas.writree:not(.desktop) button.float-safe-tr svg { color: inherit !important
 }
 html.skin-xmas.desktop .dk-chat {
-  --chat-ai-bg: rgba(247, 240, 224, 0.96);
-  --chat-ai-text: #2a2621;
+  --chat-ai-text: #f3e9d4;
+  --chat-error: #ff9d8c;
   --chat-user-bg: linear-gradient(180deg, rgba(166, 52, 36, 0.94), rgba(128, 34, 24, 0.94));
   --chat-user-text: #fbeedd;
   --chat-line: rgba(216, 178, 90, 0.55);
@@ -2365,7 +2365,7 @@ html.skin-xmas.desktop .dk-chat {
 }
 html.skin-xmas.desktop .dk-chat .dk-card { margin-bottom: 10px
 }
-html.skin-xmas.desktop .dk-chat .dk-chat-log-card { padding: 30px 14px 18px
+html.skin-xmas.desktop .dk-chat .dk-chat-main { padding: 30px 16px 18px
 }
 html.skin-xmas.desktop .dk-chat .dk-chat-log { padding: 2px 6px 4px
 }
@@ -2391,11 +2391,7 @@ html.skin-xmas.desktop .dk-chat-source {
 }
 html.skin-xmas.desktop .dk-chat-source > svg { color: #f0c86a
 }
-html.skin-xmas.desktop .dk-chat-msg.is-assistant .dk-chat-bubble {
-  border: 1px solid var(--chat-line);
-  border-radius: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(247, 240, 224, 0.96), inset 0 0 0 4px rgba(196, 154, 69, 0.45);
-  padding: 11px 14px
+html.skin-xmas.desktop .dk-chat-msg.is-assistant .dk-chat-bubble { font-size: 14px; line-height: 1.7
 }
 html.skin-xmas.desktop .dk-chat-msg.is-user .dk-chat-bubble {
   border-radius: 2px;
@@ -2405,13 +2401,22 @@ html.skin-xmas.desktop .dk-chat-msg.is-user .dk-chat-bubble {
 html.skin-xmas.desktop .dk-chat-md h3,
 html.skin-xmas.desktop .dk-chat-md h4,
 html.skin-xmas.desktop .dk-chat-md h5,
-html.skin-xmas.desktop .dk-chat-md h6 { color: #8f2f20
+html.skin-xmas.desktop .dk-chat-md h6 { color: #f0c86a
 }
-html.skin-xmas.desktop .dk-chat-md strong { color: #5b1e14
+html.skin-xmas.desktop .dk-chat-md strong { color: #ffe0a3
 }
-html.skin-xmas.desktop .dk-chat-md blockquote { border-left-color: #b8432f
+html.skin-xmas.desktop .dk-chat-md blockquote { border-left-color: #d2553c
 }
-html.skin-xmas.desktop .dk-chat-msg.is-assistant .dk-chat-actions button:hover { background: rgba(90, 60, 30, 0.12)
+html.skin-xmas.desktop .dk-chat-md :is(code,
+html.skin-xmas pre) { background: rgba(0, 0, 0, 0.3)
+}
+html.skin-xmas.desktop .dk-chat-msg.is-assistant .dk-chat-actions button:hover { background: rgba(255, 240, 210, 0.1)
+}
+html.skin-xmas.desktop .dk-chat-update { border-color: rgba(240, 200, 106, 0.5); background: rgba(0, 0, 0, 0.22)
+}
+html.skin-xmas.desktop .dk-chat-update li.is-add > span { color: #8fd6a8
+}
+html.skin-xmas.desktop .dk-chat-update li.is-edit > span { color: #f0c86a
 }
 html.skin-xmas.desktop .dk-chat-avatar {
   width: 38px;
@@ -2428,5 +2433,5 @@ html.skin-xmas.desktop .dk-chat-empty .dk-btn { justify-content: flex-start; pad
 }
 html.skin-xmas.desktop .dk-chat-drop { border-color: #f0c86a; border-radius: 4px; font-family: var(--font-serif)
 }
-html.skin-xmas.desktop .dk-chat-total { color: rgba(241, 231, 210, 0.7) !important
+html.skin-xmas.desktop .dk-chat-total { color: rgba(241, 231, 210, 0.7)
 }
